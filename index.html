@@ -18,12 +18,13 @@ a{color:inherit}
 img{display:block;max-width:100%}
 header{position:sticky;top:0;z-index:50;background:var(--brown);color:var(--cream);box-shadow:0 4px 20px rgba(43,29,18,.25)}
 .header-inner{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 20px 26px;position:relative}
-nav{display:flex;gap:26px}
-nav a{text-decoration:none;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;opacity:.92}
+nav{display:flex;gap:26px;align-items:center}
+.header-right{display:flex;gap:26px;align-items:center}
+nav a{text-decoration:none;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;opacity:.92;display:inline-flex;align-items:center;height:40px;line-height:1}
 nav a:hover{color:#e8c98f}
 .logo-dip{position:absolute;left:50%;top:8px;transform:translateX(-50%);width:92px;height:92px;background:var(--brown);border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid rgba(239,223,207,.55);overflow:hidden;z-index:2}
 .logo-dip img{width:64px;height:64px;object-fit:cover;border-radius:50%}
-.cart-btn{position:relative;background:none;border:1px solid rgba(239,223,207,.5);color:var(--cream);border-radius:999px;padding:7px 14px;cursor:pointer;font-family:inherit;font-size:.85rem;z-index:3}
+.cart-btn{position:relative;background:none;border:1px solid rgba(239,223,207,.5);color:var(--cream);border-radius:999px;padding:0 14px;height:40px;display:inline-flex;align-items:center;line-height:1;cursor:pointer;font-family:inherit;font-size:.85rem;z-index:3}
 .cart-count{background:var(--gold);color:#fff;border-radius:50%;padding:0 7px;margin-left:6px;font-weight:600}
 .mobile-nav{display:none}
 section{max-width:1200px;margin:auto;padding:84px 20px 30px}
@@ -129,8 +130,43 @@ form input,form textarea{width:100%;padding:12px 14px;border:1px solid #d9c3a5;b
 .chat-input{display:flex;gap:8px;padding:0 16px 16px}
 .chat-input input{flex:1;padding:10px 14px;border:1px solid #d9c3a5;border-radius:999px;font-family:inherit}
 .chat-input button{background:var(--brown);color:var(--cream);border:none;border-radius:999px;padding:10px 18px;cursor:pointer;font-family:inherit}
+
+.reels-section{background:var(--dark);color:var(--cream);max-width:none;padding-left:0;padding-right:0}
+.reels-inner{max-width:1200px;margin:auto;padding:0 20px}
+.reels-section .section-head .sub{color:#d9b77c}
+.reels-wrap{position:relative}
+.reels-row{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.reels-row::-webkit-scrollbar{display:none}
+.reel-card{flex:0 0 218px;scroll-snap-align:start;cursor:pointer}
+.reel-media{position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#1c120a}
+.reel-media video,.reel-media img{width:100%;height:100%;object-fit:cover;display:block}
+.reel-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity .25s}
+.reel-play span{width:54px;height:54px;border-radius:50%;background:rgba(43,29,18,.55);color:var(--cream);display:flex;align-items:center;justify-content:center;font-size:1.15rem;padding-left:4px}
+.reel-card.playing .reel-play{opacity:0}
+.reel-mute{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(239,223,207,.6);background:rgba(43,29,18,.65);color:var(--cream);cursor:pointer;font-size:.95rem;display:flex;align-items:center;justify-content:center;z-index:3}
+.reel-title{font-family:'Cormorant Garamond',serif;font-size:1.18rem;line-height:1.25;margin-top:10px;color:var(--cream)}
+.reels-arrow{position:absolute;top:38%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(239,223,207,.5);background:rgba(75,54,33,.92);color:var(--cream);font-size:1.35rem;cursor:pointer;z-index:5;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.reels-arrow.prev{left:-14px}.reels-arrow.next{right:-14px}
+.reels-arrow:disabled{opacity:.3;cursor:default}
+.reel-lightbox{position:fixed;inset:0;background:rgba(20,12,6,.96);z-index:90;display:none;align-items:center;justify-content:center;padding:20px}
+.reel-lightbox.open{display:flex}
+.reel-stage{display:flex;flex-direction:column;align-items:center;gap:14px;max-height:100%}
+.reel-stage video{height:min(78vh,720px);aspect-ratio:9/16;max-width:92vw;border-radius:20px;background:#000;object-fit:cover}
+.reel-stage .reel-title{margin:0;text-align:center;font-size:1.4rem}
+.reel-controls{display:flex;gap:16px;align-items:center}
+.reel-controls button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(239,223,207,.55);background:rgba(75,54,33,.9);color:var(--cream);font-size:1.3rem;cursor:pointer}
+.reel-close{position:absolute;top:18px;right:20px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(239,223,207,.55);background:rgba(75,54,33,.9);color:var(--cream);font-size:1.25rem;cursor:pointer;z-index:2}
 @media(max-width:860px){
-  .header-inner{padding:12px 14px 8px}
+  .reel-card{flex-basis:158px}
+  .reels-arrow{width:40px;height:40px}
+  .reels-arrow.prev{left:-6px}.reels-arrow.next{right:-6px}
+  .reels-inner{padding:0 16px}
+}
+@media(max-width:860px){
+  .header-inner{padding:12px 14px 8px;align-items:center;min-height:58px;justify-content:flex-end}
+  .cart-btn{height:36px}
+  .mobile-nav{align-items:center}
+  .mobile-nav a{display:inline-flex;align-items:center;height:32px;line-height:1}
   .header-inner nav{display:none}
   .logo-dip{width:72px;height:72px;top:4px}
   .logo-dip img{width:50px;height:50px}
@@ -153,7 +189,7 @@ form input,form textarea{width:100%;padding:12px 14px;border:1px solid #d9c3a5;b
       <a href="#home">Home</a><a href="#products">Our Products</a><a href="#customization">Customization</a>
     </nav>
     <a class="logo-dip" href="#home" aria-label="Rivaah Box home"><img src="images/rivaahbox-logo-mark.jpg" alt="Rivaah Box logo"></a>
-    <div style="display:flex;gap:26px;align-items:center">
+    <div class="header-right">
       <nav><a href="#founders">Founders</a><a href="#blog">Blog</a><a href="#contact">Contact</a></nav>
       <button class="cart-btn" onclick="openCart()">🛒 Cart<span class="cart-count" id="cartCount">0</span></button>
     </div>
@@ -179,6 +215,59 @@ form input,form textarea{width:100%;padding:12px 14px;border:1px solid #d9c3a5;b
   <div class="sub" style="text-transform:uppercase;letter-spacing:.28em;font-size:.75rem;color:var(--gold);margin:-12px 0 30px">Loved most</div>
   <div class="grid" id="homeBest"></div>
 </section>
+
+
+<section class="reels-section" id="reels">
+  <div class="reels-inner">
+    <div class="section-head">
+      <h2>Our Reels</h2>
+      <div class="sub">From our Instagram</div>
+    </div>
+    <div class="reels-wrap">
+      <button class="reels-arrow prev" id="reelsPrev" onclick="scrollReels(-1)" aria-label="Scroll reels back">‹</button>
+      <div class="reels-row" id="reelsRow">
+      <div class="reel-card" data-reel="0" onclick="openReel(0)" role="button" aria-label="Play reel: Gulnaar — a bouquet that never wilts"><div class="reel-media"><video muted loop playsinline preload="none" poster="reels/Dhaz-LLhSbg.jpg" data-src="reels/preview/Dhaz-LLhSbg.mp4"></video><div class="reel-play"><span>▶</span></div><button class="reel-mute" onclick="toggleReelMute(event,0)" aria-label="Unmute reel: Gulnaar — a bouquet that never wilts">🔇</button></div><div class="reel-title">Gulnaar — a bouquet that never wilts</div></div>
+      <div class="reel-card" data-reel="1" onclick="openReel(1)" role="button" aria-label="Play reel: A little Christmas magic"><div class="reel-media"><video muted loop playsinline preload="none" poster="reels/DhQTJfXIXRs.jpg" data-src="reels/preview/DhQTJfXIXRs.mp4"></video><div class="reel-play"><span>▶</span></div><button class="reel-mute" onclick="toggleReelMute(event,1)" aria-label="Unmute reel: A little Christmas magic">🔇</button></div><div class="reel-title">A little Christmas magic</div></div>
+      <div class="reel-card" data-reel="2" onclick="openReel(2)" role="button" aria-label="Play reel: Blooms too beautiful to fade"><div class="reel-media"><video muted loop playsinline preload="none" poster="reels/DhGGQiehxMr.jpg" data-src="reels/preview/DhGGQiehxMr.mp4"></video><div class="reel-play"><span>▶</span></div><button class="reel-mute" onclick="toggleReelMute(event,2)" aria-label="Unmute reel: Blooms too beautiful to fade">🔇</button></div><div class="reel-title">Blooms too beautiful to fade</div></div>
+      <div class="reel-card" data-reel="3" onclick="openReel(3)" role="button" aria-label="Play reel: Born to be graceful"><div class="reel-media"><video muted loop playsinline preload="none" poster="reels/DhAu9r2Cm6p.jpg" data-src="reels/preview/DhAu9r2Cm6p.mp4"></video><div class="reel-play"><span>▶</span></div><button class="reel-mute" onclick="toggleReelMute(event,3)" aria-label="Unmute reel: Born to be graceful">🔇</button></div><div class="reel-title">Born to be graceful</div></div>
+      <div class="reel-card" data-reel="4" onclick="openReel(4)" role="button" aria-label="Play reel: Beauty that needs no bloom"><div class="reel-media"><video muted loop playsinline preload="none" poster="reels/Dg22cGXzyFb.jpg" data-src="reels/preview/Dg22cGXzyFb.mp4"></video><div class="reel-play"><span>▶</span></div><button class="reel-mute" onclick="toggleReelMute(event,4)" aria-label="Unmute reel: Beauty that needs no bloom">🔇</button></div><div class="reel-title">Beauty that needs no bloom</div></div>
+      <div class="reel-card" data-reel="5" onclick="openReel(5)" role="button" aria-label="Play reel: Simply steals your heart"><div class="reel-media"><video muted loop playsinline preload="none" poster="reels/DgsZKPphIXH.jpg" data-src="reels/preview/DgsZKPphIXH.mp4"></video><div class="reel-play"><span>▶</span></div><button class="reel-mute" onclick="toggleReelMute(event,5)" aria-label="Unmute reel: Simply steals your heart">🔇</button></div><div class="reel-title">Simply steals your heart</div></div>
+      <div class="reel-card" data-reel="6" onclick="openReel(6)" role="button" aria-label="Play reel: Let the warmth linger"><div class="reel-media"><video muted loop playsinline preload="none" poster="reels/Dgm2k_xhsCX.jpg" data-src="reels/preview/Dgm2k_xhsCX.mp4"></video><div class="reel-play"><span>▶</span></div><button class="reel-mute" onclick="toggleReelMute(event,6)" aria-label="Unmute reel: Let the warmth linger">🔇</button></div><div class="reel-title">Let the warmth linger</div></div>
+      <div class="reel-card" data-reel="7" onclick="openReel(7)" role="button" aria-label="Play reel: Flowers that never fade"><div class="reel-media"><video muted loop playsinline preload="none" poster="reels/DgiHzioMzOn.jpg" data-src="reels/preview/DgiHzioMzOn.mp4"></video><div class="reel-play"><span>▶</span></div><button class="reel-mute" onclick="toggleReelMute(event,7)" aria-label="Unmute reel: Flowers that never fade">🔇</button></div><div class="reel-title">Flowers that never fade</div></div>
+      <div class="reel-card" data-reel="8" onclick="openReel(8)" role="button" aria-label="Play reel: A little sweetness & warmth"><div class="reel-media"><video muted loop playsinline preload="none" poster="reels/Dgc3hwZTIyz.jpg" data-src="reels/preview/Dgc3hwZTIyz.mp4"></video><div class="reel-play"><span>▶</span></div><button class="reel-mute" onclick="toggleReelMute(event,8)" aria-label="Unmute reel: A little sweetness & warmth">🔇</button></div><div class="reel-title">A little sweetness & warmth</div></div>
+      <div class="reel-card" data-reel="9" onclick="openReel(9)" role="button" aria-label="Play reel: Seven stages of love"><div class="reel-media"><video muted loop playsinline preload="none" poster="reels/DfulG5ZiNpN.jpg" data-src="reels/preview/DfulG5ZiNpN.mp4"></video><div class="reel-play"><span>▶</span></div><button class="reel-mute" onclick="toggleReelMute(event,9)" aria-label="Unmute reel: Seven stages of love">🔇</button></div><div class="reel-title">Seven stages of love</div></div>
+      <div class="reel-card" data-reel="10" onclick="openReel(10)" role="button" aria-label="Play reel: Colours that touch the soul"><div class="reel-media"><video muted loop playsinline preload="none" poster="reels/Dfr56xbzmG-.jpg" data-src="reels/preview/Dfr56xbzmG-.mp4"></video><div class="reel-play"><span>▶</span></div><button class="reel-mute" onclick="toggleReelMute(event,10)" aria-label="Unmute reel: Colours that touch the soul">🔇</button></div><div class="reel-title">Colours that touch the soul</div></div>
+      <div class="reel-card" data-reel="11" onclick="openReel(11)" role="button" aria-label="Play reel: A little piece of nature"><div class="reel-media"><video muted loop playsinline preload="none" poster="reels/DfpNvkgTcmN.jpg" data-src="reels/preview/DfpNvkgTcmN.mp4"></video><div class="reel-play"><span>▶</span></div><button class="reel-mute" onclick="toggleReelMute(event,11)" aria-label="Unmute reel: A little piece of nature">🔇</button></div><div class="reel-title">A little piece of nature</div></div>
+      <div class="reel-card" data-reel="12" onclick="openReel(12)" role="button" aria-label="Play reel: Flames meant to be felt"><div class="reel-media"><video muted loop playsinline preload="none" poster="reels/DfmkfmgTlBh.jpg" data-src="reels/preview/DfmkfmgTlBh.mp4"></video><div class="reel-play"><span>▶</span></div><button class="reel-mute" onclick="toggleReelMute(event,12)" aria-label="Unmute reel: Flames meant to be felt">🔇</button></div><div class="reel-title">Flames meant to be felt</div></div>
+      <div class="reel-card" data-reel="13" onclick="openReel(13)" role="button" aria-label="Play reel: Between the sky and the sea"><div class="reel-media"><video muted loop playsinline preload="none" poster="reels/DfkRr_EzgYN.jpg" data-src="reels/preview/DfkRr_EzgYN.mp4"></video><div class="reel-play"><span>▶</span></div><button class="reel-mute" onclick="toggleReelMute(event,13)" aria-label="Unmute reel: Between the sky and the sea">🔇</button></div><div class="reel-title">Between the sky and the sea</div></div>
+      <div class="reel-card" data-reel="14" onclick="openReel(14)" role="button" aria-label="Play reel: Rivaah Box, now in store"><div class="reel-media"><video muted loop playsinline preload="none" poster="reels/Dfbc_lzTRdt.jpg" data-src="reels/preview/Dfbc_lzTRdt.mp4"></video><div class="reel-play"><span>▶</span></div><button class="reel-mute" onclick="toggleReelMute(event,14)" aria-label="Unmute reel: Rivaah Box, now in store">🔇</button></div><div class="reel-title">Rivaah Box, now in store</div></div>
+      <div class="reel-card" data-reel="15" onclick="openReel(15)" role="button" aria-label="Play reel: Between the sky and a dream"><div class="reel-media"><video muted loop playsinline preload="none" poster="reels/DfXIednz897.jpg" data-src="reels/preview/DfXIednz897.mp4"></video><div class="reel-play"><span>▶</span></div><button class="reel-mute" onclick="toggleReelMute(event,15)" aria-label="Unmute reel: Between the sky and a dream">🔇</button></div><div class="reel-title">Between the sky and a dream</div></div>
+      <div class="reel-card" data-reel="16" onclick="openReel(16)" role="button" aria-label="Play reel: Embraces that need no words"><div class="reel-media"><video muted loop playsinline preload="none" poster="reels/DfHwRKpz8iK.jpg" data-src="reels/preview/DfHwRKpz8iK.mp4"></video><div class="reel-play"><span>▶</span></div><button class="reel-mute" onclick="toggleReelMute(event,16)" aria-label="Unmute reel: Embraces that need no words">🔇</button></div><div class="reel-title">Embraces that need no words</div></div>
+      <div class="reel-card" data-reel="17" onclick="openReel(17)" role="button" aria-label="Play reel: A celebration of colour"><div class="reel-media"><video muted loop playsinline preload="none" poster="reels/DfFh166TugI.jpg" data-src="reels/preview/DfFh166TugI.mp4"></video><div class="reel-play"><span>▶</span></div><button class="reel-mute" onclick="toggleReelMute(event,17)" aria-label="Unmute reel: A celebration of colour">🔇</button></div><div class="reel-title">A celebration of colour</div></div>
+      <div class="reel-card" data-reel="18" onclick="openReel(18)" role="button" aria-label="Play reel: Colour, crafted into light"><div class="reel-media"><video muted loop playsinline preload="none" poster="reels/DfCeui9zhpn.jpg" data-src="reels/preview/DfCeui9zhpn.mp4"></video><div class="reel-play"><span>▶</span></div><button class="reel-mute" onclick="toggleReelMute(event,18)" aria-label="Unmute reel: Colour, crafted into light">🔇</button></div><div class="reel-title">Colour, crafted into light</div></div>
+      <div class="reel-card" data-reel="19" onclick="openReel(19)" role="button" aria-label="Play reel: Grace, wrapped in gold"><div class="reel-media"><video muted loop playsinline preload="none" poster="reels/De4fkklzPKj.jpg" data-src="reels/preview/De4fkklzPKj.mp4"></video><div class="reel-play"><span>▶</span></div><button class="reel-mute" onclick="toggleReelMute(event,19)" aria-label="Unmute reel: Grace, wrapped in gold">🔇</button></div><div class="reel-title">Grace, wrapped in gold</div></div>
+      <div class="reel-card" data-reel="20" onclick="openReel(20)" role="button" aria-label="Play reel: Not just a candle — art"><div class="reel-media"><video muted loop playsinline preload="none" poster="reels/Deznf0Lzcjc.jpg" data-src="reels/preview/Deznf0Lzcjc.mp4"></video><div class="reel-play"><span>▶</span></div><button class="reel-mute" onclick="toggleReelMute(event,20)" aria-label="Unmute reel: Not just a candle — art">🔇</button></div><div class="reel-title">Not just a candle — art</div></div>
+      <div class="reel-card" data-reel="21" onclick="openReel(21)" role="button" aria-label="Play reel: An heirloom of light"><div class="reel-media"><video muted loop playsinline preload="none" poster="reels/DeuMyBLTSQV.jpg" data-src="reels/preview/DeuMyBLTSQV.mp4"></video><div class="reel-play"><span>▶</span></div><button class="reel-mute" onclick="toggleReelMute(event,21)" aria-label="Unmute reel: An heirloom of light">🔇</button></div><div class="reel-title">An heirloom of light</div></div>
+      <div class="reel-card" data-reel="22" onclick="openReel(22)" role="button" aria-label="Play reel: कुछ सुनहरे पल"><div class="reel-media"><video muted loop playsinline preload="none" poster="reels/Derzt5lzc9S.jpg" data-src="reels/preview/Derzt5lzc9S.mp4"></video><div class="reel-play"><span>▶</span></div><button class="reel-mute" onclick="toggleReelMute(event,22)" aria-label="Unmute reel: कुछ सुनहरे पल">🔇</button></div><div class="reel-title">कुछ सुनहरे पल</div></div>
+      <div class="reel-card" data-reel="23" onclick="openReel(23)" role="button" aria-label="Play reel: ख़ूबसूरती, जो महसूस हो"><div class="reel-media"><video muted loop playsinline preload="none" poster="reels/DepUTIWzsgd.jpg" data-src="reels/preview/DepUTIWzsgd.mp4"></video><div class="reel-play"><span>▶</span></div><button class="reel-mute" onclick="toggleReelMute(event,23)" aria-label="Unmute reel: ख़ूबसूरती, जो महसूस हो">🔇</button></div><div class="reel-title">ख़ूबसूरती, जो महसूस हो</div></div>
+      <div class="reel-card" data-reel="24" onclick="openReel(24)" role="button" aria-label="Play reel: From an idea, built together"><div class="reel-media"><video muted loop playsinline preload="none" poster="reels/DbyRwYDzL1G.jpg" data-src="reels/preview/DbyRwYDzL1G.mp4"></video><div class="reel-play"><span>▶</span></div><button class="reel-mute" onclick="toggleReelMute(event,24)" aria-label="Unmute reel: From an idea, built together">🔇</button></div><div class="reel-title">From an idea, built together</div></div>
+      <div class="reel-card" data-reel="25" onclick="openReel(25)" role="button" aria-label="Play reel: Every gift tells a story"><div class="reel-media"><video muted loop playsinline preload="none" poster="reels/DbEE8t1zbaN.jpg" data-src="reels/preview/DbEE8t1zbaN.mp4"></video><div class="reel-play"><span>▶</span></div><button class="reel-mute" onclick="toggleReelMute(event,25)" aria-label="Unmute reel: Every gift tells a story">🔇</button></div><div class="reel-title">Every gift tells a story</div></div>
+      </div>
+      <button class="reels-arrow next" id="reelsNext" onclick="scrollReels(1)" aria-label="Scroll reels forward">›</button>
+    </div>
+  </div>
+</section>
+<div class="reel-lightbox" id="reelLightbox" onclick="if(event.target===this)closeReel()">
+  <button class="reel-close" onclick="closeReel()" aria-label="Close reel">✕</button>
+  <div class="reel-stage">
+    <video id="reelPlayer" controls playsinline></video>
+    <div class="reel-title" id="reelPlayerTitle"></div>
+    <div class="reel-controls">
+      <button onclick="stepReel(-1)" aria-label="Previous reel">‹</button>
+      <button onclick="stepReel(1)" aria-label="Next reel">›</button>
+    </div>
+  </div>
+</div>
 
 <section id="products">
   <div class="section-head">
@@ -521,6 +610,73 @@ function sendChat(){
   setTimeout(()=>addMsg(ans||'For that, DM us on Instagram @rivaahbox, WhatsApp or call +91 9587224746 — we will help you personally.'),250);
 }
 saveCart();renderAll();
+
+const REELS=[{"code": "Dhaz-LLhSbg", "title": "Gulnaar — a bouquet that never wilts"}, {"code": "DhQTJfXIXRs", "title": "A little Christmas magic"}, {"code": "DhGGQiehxMr", "title": "Blooms too beautiful to fade"}, {"code": "DhAu9r2Cm6p", "title": "Born to be graceful"}, {"code": "Dg22cGXzyFb", "title": "Beauty that needs no bloom"}, {"code": "DgsZKPphIXH", "title": "Simply steals your heart"}, {"code": "Dgm2k_xhsCX", "title": "Let the warmth linger"}, {"code": "DgiHzioMzOn", "title": "Flowers that never fade"}, {"code": "Dgc3hwZTIyz", "title": "A little sweetness & warmth"}, {"code": "DfulG5ZiNpN", "title": "Seven stages of love"}, {"code": "Dfr56xbzmG-", "title": "Colours that touch the soul"}, {"code": "DfpNvkgTcmN", "title": "A little piece of nature"}, {"code": "DfmkfmgTlBh", "title": "Flames meant to be felt"}, {"code": "DfkRr_EzgYN", "title": "Between the sky and the sea"}, {"code": "Dfbc_lzTRdt", "title": "Rivaah Box, now in store"}, {"code": "DfXIednz897", "title": "Between the sky and a dream"}, {"code": "DfHwRKpz8iK", "title": "Embraces that need no words"}, {"code": "DfFh166TugI", "title": "A celebration of colour"}, {"code": "DfCeui9zhpn", "title": "Colour, crafted into light"}, {"code": "De4fkklzPKj", "title": "Grace, wrapped in gold"}, {"code": "Deznf0Lzcjc", "title": "Not just a candle — art"}, {"code": "DeuMyBLTSQV", "title": "An heirloom of light"}, {"code": "Derzt5lzc9S", "title": "कुछ सुनहरे पल"}, {"code": "DepUTIWzsgd", "title": "ख़ूबसूरती, जो महसूस हो"}, {"code": "DbyRwYDzL1G", "title": "From an idea, built together"}, {"code": "DbEE8t1zbaN", "title": "Every gift tells a story"}];
+const reelsRow=document.getElementById('reelsRow');
+const reelCards=[...document.querySelectorAll('.reel-card')];
+const reelVideos=reelCards.map(c=>c.querySelector('video'));
+const noAutoplay=window.matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData);
+let audibleReel=-1,currentReel=-1;
+function scrollReels(dir){reelsRow.scrollBy({left:dir*reelsRow.clientWidth*.8,behavior:'smooth'})}
+function updateReelArrows(){
+  document.getElementById('reelsPrev').disabled=reelsRow.scrollLeft<=4;
+  document.getElementById('reelsNext').disabled=reelsRow.scrollLeft>=reelsRow.scrollWidth-reelsRow.clientWidth-4;
+}
+function refreshReelPlayback(){
+  if(noAutoplay||document.getElementById('reelLightbox').classList.contains('open'))return;
+  const rowRect=reelsRow.getBoundingClientRect();
+  reelCards.forEach((card,i)=>{
+    const r=card.getBoundingClientRect(),v=reelVideos[i];
+    const visible=r.right>rowRect.left+20&&r.left<rowRect.right-20&&r.bottom>0&&r.top<window.innerHeight;
+    if(visible){
+      if(!v.src)v.src=v.dataset.src;
+      v.muted=i!==audibleReel;
+      const pr=v.play();if(pr)pr.catch(()=>{});
+      card.classList.add('playing');
+    }else{
+      v.pause();card.classList.remove('playing');
+    }
+  });
+}
+function toggleReelMute(e,i){
+  e.stopPropagation();
+  audibleReel=(audibleReel===i)?-1:i;
+  reelCards.forEach((card,j)=>{
+    reelVideos[j].muted=j!==audibleReel;
+    card.querySelector('.reel-mute').textContent=j===audibleReel?'🔊':'🔇';
+    card.querySelector('.reel-mute').setAttribute('aria-label',(j===audibleReel?'Mute reel: ':'Unmute reel: ')+REELS[j].title);
+  });
+  refreshReelPlayback();
+}
+function openReel(i){
+  currentReel=i;
+  reelVideos.forEach(v=>v.pause());
+  const player=document.getElementById('reelPlayer');
+  player.src='reels/'+REELS[i].code+'.mp4';
+  player.poster='reels/'+REELS[i].code+'.jpg';
+  document.getElementById('reelPlayerTitle').textContent=REELS[i].title;
+  document.getElementById('reelLightbox').classList.add('open');
+  document.body.style.overflow='hidden';
+  const pr=player.play();if(pr)pr.catch(()=>{});
+}
+function stepReel(d){openReel((currentReel+d+REELS.length)%REELS.length)}
+function closeReel(){
+  const player=document.getElementById('reelPlayer');
+  player.pause();player.removeAttribute('src');player.load();
+  document.getElementById('reelLightbox').classList.remove('open');
+  document.body.style.overflow='';
+  currentReel=-1;refreshReelPlayback();
+}
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('reelLightbox').classList.contains('open'))return;
+  if(e.key==='Escape')closeReel();
+  if(e.key==='ArrowRight')stepReel(1);
+  if(e.key==='ArrowLeft')stepReel(-1);
+});
+reelsRow.addEventListener('scroll',()=>{updateReelArrows();refreshReelPlayback()},{passive:true});
+window.addEventListener('scroll',refreshReelPlayback,{passive:true});
+window.addEventListener('resize',()=>{updateReelArrows();refreshReelPlayback()});
+updateReelArrows();refreshReelPlayback();
 </script>
 </body>
 </html>
