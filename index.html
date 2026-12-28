@@ -364,6 +364,67 @@ section{padding-top:96px}
 .founders-letter .eyebrow{text-align:center}
 .founders-letter .two-col{margin-top:40px}
 .founders-letter-img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;border:1px solid var(--border);display:block}
+
+/* founders envelope letter */
+.letter-stage{position:relative;margin-top:40px}
+.founders-letter .letter-content{margin-top:0}
+.letter-envelope{display:none}
+.letter-actions{display:flex;justify-content:center;gap:10px;margin-top:22px;min-height:38px}
+.letter-actions button{white-space:nowrap;min-height:38px;border-radius:999px;border:1px solid rgba(205,169,106,.75);background:transparent;padding:8px 18px;font-size:12.5px;color:var(--text);cursor:pointer}
+.letter-actions button:hover{background:var(--brown);color:var(--cream)}
+.letter-actions button[hidden]{display:none!important}
+.letter-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.js-letter .letter-envelope{display:block;position:absolute;z-index:5;left:50%;top:50%;width:min(660px,94%);aspect-ratio:1.58;transform:translate(-50%,-50%);background:none;border:0;padding:0;cursor:pointer;color:var(--cream);animation:envFloat 4.5s ease-in-out infinite;transition:transform 1s cubic-bezier(.2,.7,.25,1),opacity .8s ease .15s,visibility 0s linear 1.1s}
+@keyframes envFloat{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,calc(-50% - 9px))}}
+.letter-envelope:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:20px}
+.env-visual{position:absolute;inset:0;display:block;transition:transform .35s ease}
+.letter-envelope:hover .env-visual{transform:scale(1.015)}
+.env-body{position:absolute;inset:0;display:block;border-radius:18px;background:linear-gradient(145deg,#5d432a,#4b3621 55%,#3b2a1a);border:1px solid rgba(205,169,106,.6);box-shadow:0 34px 70px rgba(0,0,0,.45),inset 0 0 0 6px rgba(239,223,207,.05);overflow:hidden}
+.env-body:before{content:"";position:absolute;inset:0;background:linear-gradient(32deg,transparent 49.6%,rgba(239,223,207,.16) 50%,transparent 50.6%),linear-gradient(-32deg,transparent 49.6%,rgba(239,223,207,.16) 50%,transparent 50.6%)}
+.env-body:after{content:"";position:absolute;left:0;right:0;bottom:0;height:58%;background:linear-gradient(180deg,rgba(239,223,207,.05),rgba(0,0,0,.16));clip-path:polygon(0 100%,50% 18%,100% 100%)}
+.env-flap{position:absolute;z-index:3;left:0;right:0;top:0;height:54%;display:block;background:linear-gradient(180deg,#6a4d2f,#513a23);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform .8s cubic-bezier(.3,.7,.3,1);filter:drop-shadow(0 10px 14px rgba(0,0,0,.28))}
+.env-seal{position:absolute;z-index:4;left:50%;top:54%;width:88px;height:88px;transform:translate(-50%,-50%);border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 34% 30%,#ecd29a,#cda96a 52%,#9a7439);box-shadow:0 10px 24px rgba(0,0,0,.4),inset 0 0 0 3px rgba(75,54,33,.35);transition:opacity .45s ease,transform .45s ease}
+.env-seal img{width:60px;height:60px;object-fit:cover;border-radius:50%;opacity:.94}
+.env-caption{position:absolute;z-index:4;left:16px;right:16px;bottom:30px;display:block;text-align:center;transition:opacity .4s ease}
+.env-caption strong{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:31px;line-height:1.15;color:var(--cream)}
+.env-caption span{display:block;margin-top:7px;font-size:11px;text-transform:uppercase;letter-spacing:.3em;color:var(--accent)}
+.js-letter .letter-content{visibility:hidden;opacity:0}
+.js-letter .founders-letter-img{opacity:0;transform:translate(42%,15%) scale(.84);transition:transform 1.05s cubic-bezier(.2,.7,.25,1),opacity .7s ease}
+.js-letter .letter-content .founders-name,.js-letter .letter-content .side-text>.eyebrow{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.js-letter .letter-content .para{opacity:0}
+.js-letter .letter-content .para.typing,.js-letter .letter-content .para.typed{opacity:1}
+.js-letter .letter-content .para.typing:after{content:"|";color:var(--accent);margin-left:2px;animation:letterCaret .8s steps(1) infinite}
+@keyframes letterCaret{50%{opacity:0}}
+.js-letter .letter-fade{opacity:0;transform:translateY(12px);transition:opacity .65s ease,transform .65s ease}
+.letter-stage.is-opening .letter-envelope{animation:none}
+.letter-stage.is-opening .env-flap{transform:rotateX(178deg)}
+.letter-stage.is-opening .env-seal{opacity:0;transform:translate(-50%,-50%) scale(.55) rotate(-14deg)}
+.letter-stage.is-opening .env-caption{opacity:0}
+.letter-stage.is-revealing .letter-envelope{transform:translate(calc(-50% - 36vw),-50%) scale(.66);opacity:0;pointer-events:none}
+.letter-stage.is-revealing .letter-content,.letter-stage.is-open .letter-content{visibility:visible;opacity:1;transition:opacity .5s ease}
+.letter-stage.is-revealing .founders-letter-img,.letter-stage.is-open .founders-letter-img{opacity:1;transform:none}
+.letter-stage.is-revealing .letter-content .founders-name,.letter-stage.is-open .letter-content .founders-name{opacity:1;transform:none;transition-delay:.35s}
+.letter-stage.is-revealing .letter-content .side-text>.eyebrow,.letter-stage.is-open .letter-content .side-text>.eyebrow{opacity:1;transform:none;transition-delay:.48s}
+.letter-stage.is-done .letter-fade{opacity:1;transform:none}
+.letter-stage.is-done .motto.letter-fade{transition-delay:.12s}
+.letter-stage.is-done .pills.letter-fade{transition-delay:.24s}
+.letter-stage.is-open .letter-envelope{visibility:hidden}
+@media(max-width:639px){
+  .js-letter .letter-envelope{width:94%;aspect-ratio:1.42}
+  .env-seal{width:72px;height:72px}
+  .env-seal img{width:49px;height:49px}
+  .env-caption{bottom:20px}
+  .env-caption strong{font-size:26px}
+  .letter-stage.is-revealing .letter-envelope{transform:translate(-50%,calc(-50% - 34vh)) scale(.68)}
+  .js-letter .founders-letter-img{transform:translateY(12%) scale(.88)}
+  .letter-stage.is-revealing .founders-letter-img,.letter-stage.is-open .founders-letter-img{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .js-letter .letter-envelope{display:none!important}
+  .js-letter .letter-content{visibility:visible;opacity:1}
+  .js-letter .founders-letter-img,.js-letter .letter-content .founders-name,.js-letter .letter-content .side-text>.eyebrow,.js-letter .letter-fade{opacity:1;transform:none;transition:none}
+  .js-letter .letter-content .para{opacity:1}
+}
 .founders-sign{margin-top:36px;text-align:center;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:24px}
 .founders-sign .motto{margin-top:8px}
 .founders-story-link{margin-top:18px;text-align:center}
@@ -705,21 +766,37 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
       </div>
     </div>
   </div>
+  <script>document.documentElement.classList.add('js-letter')</script>
   <div class="founders-letter">
     <h3>A Letter From Us</h3>
     <div class="eyebrow">From our hearts to yours</div>
-    <div class="two-col">
-      <img class="founders-letter-img" src="images/founders-letter.jpg" alt="A letter from Mahek and Vanshika">
-      <div class="side-text">
-        <h3 class="founders-name">Mahek <span class="amp">&amp;</span> Vanshika</h3>
-        <div class="eyebrow">Two girls, one shared dream · From 9–5 to Rivaah Box</div>
-        <p class="para">We are the hearts behind Rivaah Box. This brand was born from our love for thoughtful gestures, meaningful celebrations, and the little moments that become beautiful memories.</p>
-        <p class="para">Every gift is thoughtfully curated and beautifully presented, with carefully chosen details that bring joy, warmth, and connection to life's special moments. Even our name carries that belief — Rivaah, a precious gift from God.</p>
-        <p class="para">Thank you for being here and supporting this dream. It truly means the world.</p>
-        <p class="xoxo">xoxo, Mahek &amp; Vanshika</p>
-        <div class="motto">Curated · Crafted · Cherished</div>
-        <div class="pills" style="margin-top:24px"><a href="https://www.instagram.com/p/DeUXIptE03T/" target="_blank" rel="noopener">See our story on Instagram ↗</a></div>
+    <div class="letter-stage" id="letterStage">
+      <button type="button" class="letter-envelope" id="letterEnvelope" aria-expanded="false" aria-controls="letterContent" aria-label="Open a letter from Mahek and Vanshika">
+        <span class="env-visual" aria-hidden="true">
+          <span class="env-body"></span>
+          <span class="env-flap"></span>
+          <span class="env-seal"><img src="images/rivaahbox-logo-mark.jpg" alt=""></span>
+          <span class="env-caption"><strong>A letter for you</strong><span>Tap to read</span></span>
+        </span>
+      </button>
+      <div class="two-col letter-content" id="letterContent">
+        <img class="founders-letter-img" src="images/founders-letter.jpg" alt="A letter from Mahek and Vanshika">
+        <div class="side-text">
+          <h3 class="founders-name">Mahek <span class="amp">&amp;</span> Vanshika</h3>
+          <div class="eyebrow">Two girls, one shared dream · From 9–5 to Rivaah Box</div>
+          <p class="para">We are the hearts behind Rivaah Box. This brand was born from our love for thoughtful gestures, meaningful celebrations, and the little moments that become beautiful memories.</p>
+          <p class="para">Every gift is thoughtfully curated and beautifully presented, with carefully chosen details that bring joy, warmth, and connection to life's special moments. Even our name carries that belief — Rivaah, a precious gift from God.</p>
+          <p class="para">Thank you for being here and supporting this dream. It truly means the world.</p>
+          <p class="xoxo letter-fade">xoxo, Mahek &amp; Vanshika</p>
+          <div class="motto letter-fade">Curated · Crafted · Cherished</div>
+          <div class="pills letter-fade" style="margin-top:24px"><a href="https://www.instagram.com/p/DeUXIptE03T/" target="_blank" rel="noopener">See our story on Instagram ↗</a></div>
+        </div>
       </div>
+      <div class="letter-actions">
+        <button type="button" id="letterSkip" hidden>Skip</button>
+        <button type="button" id="letterAgain" hidden>Read again ↻</button>
+      </div>
+      <span class="letter-status" id="letterStatus" aria-live="polite"></span>
     </div>
   </div>
 
@@ -1504,6 +1581,79 @@ function renderFavourites(){
   }
   const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.25});
   steps.forEach(el=>io.observe(el));
+})();
+
+/* founders envelope letter */
+(function(){
+  const stage=document.getElementById('letterStage');
+  if(!stage)return;
+  const envelope=document.getElementById('letterEnvelope');
+  const skip=document.getElementById('letterSkip');
+  const again=document.getElementById('letterAgain');
+  const status=document.getElementById('letterStatus');
+  const paras=Array.from(stage.querySelectorAll('.letter-content .para'));
+  const fullText=paras.map(el=>el.textContent);
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timers=[],typingTimer=null,state='closed';
+  document.documentElement.classList.add('js-letter');
+  function later(fn,ms){timers.push(setTimeout(fn,ms))}
+  function clearTimers(){timers.forEach(clearTimeout);timers=[];clearInterval(typingTimer);typingTimer=null}
+  function reserveHeights(){
+    paras.forEach((el,i)=>{el.textContent=fullText[i];el.style.minHeight='';el.style.minHeight=el.offsetHeight+'px'});
+  }
+  function finish(){
+    if(state==='open')return;
+    clearTimers();state='open';
+    paras.forEach((el,i)=>{el.textContent=fullText[i];el.classList.remove('typing');el.classList.add('typed')});
+    stage.classList.add('is-revealing','is-done','is-open');
+    envelope.setAttribute('aria-expanded','true');
+    skip.hidden=true;again.hidden=reduced;
+    status.textContent='Letter from Mahek and Vanshika opened.';
+  }
+  function typeParas(index){
+    if(index>=paras.length){finish();return}
+    const el=paras[index],full=fullText[index];
+    el.classList.add('typing');el.textContent='';
+    let n=0;
+    typingTimer=setInterval(()=>{
+      n=Math.min(full.length,n+3);
+      el.textContent=full.slice(0,n);
+      if(n>=full.length){
+        clearInterval(typingTimer);typingTimer=null;
+        el.classList.remove('typing');el.classList.add('typed');
+        later(()=>typeParas(index+1),260);
+      }
+    },16);
+  }
+  function openLetter(){
+    if(state!=='closed')return;
+    if(reduced){finish();return}
+    state='opening';reserveHeights();
+    paras.forEach(el=>{el.textContent='';el.classList.remove('typing','typed')});
+    stage.classList.add('is-opening');
+    envelope.setAttribute('aria-expanded','true');
+    later(()=>{
+      state='typing';
+      stage.classList.add('is-revealing');
+      skip.hidden=false;
+      later(()=>typeParas(0),650);
+    },820);
+  }
+  function resetLetter(){
+    clearTimers();state='closed';
+    stage.classList.remove('is-opening','is-revealing','is-done','is-open');
+    envelope.setAttribute('aria-expanded','false');
+    skip.hidden=true;again.hidden=true;status.textContent='';
+    paras.forEach((el,i)=>{el.textContent=fullText[i];el.classList.remove('typing','typed');el.style.minHeight=''});
+    envelope.focus({preventScroll:true});
+  }
+  envelope.addEventListener('click',openLetter);
+  skip.addEventListener('click',finish);
+  again.addEventListener('click',resetLetter);
+  stage.addEventListener('click',e=>{
+    if(state==='typing'&&!e.target.closest('a,button'))finish();
+  });
+  if(reduced)finish();
 })();
 const FOUNDER_QA=[
  {q:'How did you start making candles?',a:'For both of us, it was a shared dream — to step away from the 9–5 and build something of our own, straight from the heart. Rivaah Box began with our love for thoughtful gestures and meaningful celebrations. Every candle is handcrafted, so that every gift becomes a memory. 🕯️'},
