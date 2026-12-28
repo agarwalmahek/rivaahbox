@@ -260,6 +260,24 @@ section{padding-top:96px}
 .tier .off{font-family:'Cormorant Garamond',Georgia,serif;font-size:30px}
 .tier .pieces{margin-top:auto;padding-top:8px;font-size:11px;text-transform:uppercase;letter-spacing:.25em;color:var(--dim)}
 .bulk .note{margin-top:24px;font-size:14px;color:var(--dim)}
+.quote-btn{margin-top:24px;background:var(--accent);color:var(--on-accent);font-weight:600;min-height:48px;padding:12px 36px;border:none}
+.quote-btn:hover{filter:brightness(1.06)}
+/* bulk quote modal */
+.quote-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:80;display:none;align-items:center;justify-content:center}
+.quote-overlay.open{display:flex}
+.quote-modal{width:min(520px,100vw);max-height:92dvh;overflow-y:auto;background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.quote-modal .drawer-head{border-radius:20px 20px 0 0;position:sticky;top:0;z-index:1}
+.quote-form select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:16px;background:var(--bg);color:var(--text);min-height:46px}
+.quote-form .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quote-form .tier-hint{margin-top:6px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:17px;color:var(--accent);min-height:24px}
+.quote-form .err{display:none;margin-top:4px;font-size:12.5px;color:#e5a58a}
+.quote-form .err.show{display:block}
+.quote-form .invalid{border-color:#c97b5a!important}
+@media(max-width:767px){
+  .quote-modal{width:100vw;height:100dvh;max-height:100dvh;border-radius:0;border:none}
+  .quote-modal .drawer-head{border-radius:0}
+  .quote-form .field-row{grid-template-columns:1fr 1fr;gap:10px}
+}
 /* two col */
 .two-col{margin-top:48px;display:grid;grid-template-columns:1fr;gap:40px;align-items:center}
 @media(min-width:640px){.two-col{grid-template-columns:1fr 1fr}}
@@ -509,6 +527,7 @@ form input,form textarea{width:100%;padding:10px 12px;border:1px solid var(--bor
       <div class="tier"><div class="off">35% off</div><div class="pieces">100+ pieces</div></div>
     </div>
     <p class="note">Shipping extra. Tell us the quantity and design you like, and we'll share the total.</p>
+    <button class="btn quote-btn" type="button" onclick="openQuote()">Get a Quote</button>
     <div class="pills">
       <a href="https://www.instagram.com/rivaahbox/" target="_blank" rel="noopener">Instagram DM ↗</a>
       <a href="https://wa.me/919587224746?text=Hi+Rivaah+Box" target="_blank" rel="noopener">WhatsApp ↗</a>
@@ -602,6 +621,7 @@ form input,form textarea{width:100%;padding:10px 12px;border:1px solid var(--bor
       <div class="tier"><div class="off">35% off</div><div class="pieces">100+ pieces</div></div>
     </div>
     <p class="note">Shipping extra. Tell us the quantity and design you like, and we'll share the total.</p>
+    <button class="btn quote-btn" type="button" onclick="openQuote()">Get a Quote</button>
     <div class="pills">
       <a href="https://www.instagram.com/rivaahbox/" target="_blank" rel="noopener">Instagram DM ↗</a>
       <a href="https://wa.me/919587224746?text=Hi+Rivaah+Box" target="_blank" rel="noopener">WhatsApp ↗</a>
@@ -662,6 +682,69 @@ form input,form textarea{width:100%;padding:10px 12px;border:1px solid var(--bor
           <p>Thank you for choosing Rivaah Box 🕯️ We've received your order. We'll send the final amount including Shipping on WhatsApp in a few minutes.</p>
           <a class="btn primary" id="waAgain" href="#" target="_blank" rel="noopener">Open WhatsApp again</a><br><br>
           <button class="btn outline" onclick="closeCart()">Continue shopping</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="quote-overlay" id="quoteOverlay">
+  <div class="quote-modal" role="dialog" aria-modal="true" aria-labelledby="quoteTitle">
+    <div class="drawer-head">
+      <div><h2 id="quoteTitle">Get a Bulk Quote</h2><div class="sub">Weddings · Corporate · Return gifts</div></div>
+      <button class="close-x" onclick="closeQuote()" aria-label="Close quote form">✕</button>
+    </div>
+    <div class="drawer-body">
+      <form class="quote-form" id="quoteForm" novalidate onsubmit="submitQuote(event)">
+        <label for="qCandle">Which candle?</label>
+        <select id="qCandle"></select>
+        <span class="err" id="errCandle">Please select a candle.</span>
+        <label for="qQty">Quantity (pieces)</label>
+        <input id="qQty" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 50" oninput="updateTierHint()">
+        <div class="tier-hint" id="tierHint"></div>
+        <span class="err" id="errQty">Please enter a quantity.</span>
+        <div class="field-row">
+          <div>
+            <label for="qOccasion">Occasion</label>
+            <select id="qOccasion">
+              <option value="">Select (optional)</option>
+              <option>Wedding</option>
+              <option>Corporate</option>
+              <option>Return gifts</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="qDate">Needed by</label>
+            <input id="qDate" type="date">
+          </div>
+        </div>
+        <label for="qName">Your name</label>
+        <input id="qName" autocomplete="name">
+        <span class="err" id="errName">Please enter your name.</span>
+        <label for="qPhone">Phone number</label>
+        <input id="qPhone" type="tel" autocomplete="tel" inputmode="tel">
+        <span class="err" id="errPhone">Please enter a valid phone number.</span>
+        <div class="field-row">
+          <div>
+            <label for="qCity">City</label>
+            <input id="qCity" autocomplete="address-level2">
+          </div>
+          <div>
+            <label for="qPin">PIN code</label>
+            <input id="qPin" inputmode="numeric" maxlength="6" autocomplete="postal-code">
+            <span class="err" id="errPin">PIN code should be 6 digits.</span>
+          </div>
+        </div>
+        <label for="qDetails">Any other details?</label>
+        <textarea id="qDetails" rows="3" placeholder="Customisation, logo, packaging, colours…"></textarea>
+        <button class="place-btn" type="submit">Send on WhatsApp</button>
+      </form>
+      <div id="quoteThank" style="display:none">
+        <div class="thankyou">
+          <p>Thank you for choosing Rivaah Box 🕯️ Your bulk quote request is ready on WhatsApp — just press send there, and we'll confirm the total incl. Shipping.</p>
+          <a class="btn primary" id="qWaAgain" href="#" target="_blank" rel="noopener">Open WhatsApp again</a><br><br>
+          <button class="btn outline" onclick="closeQuote()">Close</button>
         </div>
       </div>
     </div>
@@ -855,6 +938,81 @@ function placeOrder(ev){
   cart={};saveCart();renderAll();
   document.getElementById('cartView').style.display='none';
   document.getElementById('thankView').style.display='block';
+}
+/* bulk quote form */
+let quoteSent=false;
+(function(){
+  const sel=document.getElementById('qCandle');
+  sel.innerHTML='<option value="">Select a candle</option>'
+    +PRODUCTS.map(p=>`<option value="${p.name}">${p.name} (${p.hindi})</option>`).join('')
+    +'<option value="Custom / Not sure yet">Custom / Not sure yet</option>';
+  ['qCandle','qQty','qName','qPhone','qPin'].forEach(id=>{
+    document.getElementById(id).addEventListener('input',()=>{
+      document.getElementById(id).classList.remove('invalid');
+      const err=document.getElementById('err'+id.slice(1));
+      if(err)err.classList.remove('show');
+    });
+  });
+})();
+function tierFor(q){return q>=100?35:q>=50?25:q>=25?15:0}
+function updateTierHint(){
+  const q=parseInt(document.getElementById('qQty').value,10);
+  const hint=document.getElementById('tierHint');
+  if(!q||q<1){hint.textContent='';return}
+  const t=tierFor(q);
+  hint.textContent=t?`That\u2019s the ${t}% off tier \u2726`:'Bulk discount starts at 25 pieces \u2014 you can still send your enquiry.';
+}
+function openQuote(){
+  if(quoteSent){document.getElementById('quoteForm').reset();document.getElementById('tierHint').textContent='';quoteSent=false}
+  document.getElementById('quoteForm').style.display='block';
+  document.getElementById('quoteThank').style.display='none';
+  document.getElementById('quoteOverlay').classList.add('open');
+  setTimeout(()=>document.getElementById('qCandle').focus(),50);
+}
+function closeQuote(){document.getElementById('quoteOverlay').classList.remove('open')}
+document.getElementById('quoteOverlay').addEventListener('click',e=>{if(e.target.id==='quoteOverlay')closeQuote()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeQuote()});
+function quoteError(id,bad){
+  document.getElementById(id).classList.toggle('invalid',bad);
+  document.getElementById('err'+id.slice(1)).classList.toggle('show',bad);
+  return bad;
+}
+function submitQuote(ev){
+  ev.preventDefault();
+  const val=id=>document.getElementById(id).value.trim();
+  const candle=val('qCandle'),qty=parseInt(val('qQty'),10),name=val('qName'),phone=val('qPhone'),pin=val('qPin');
+  const digits=phone.replace(/\D/g,'');
+  let firstBad=null;
+  const checks=[
+    ['qCandle',!candle],
+    ['qQty',!(qty>=1)],
+    ['qName',!name],
+    ['qPhone',digits.length<10||digits.length>13],
+    ['qPin',pin!==''&&!/^\d{6}$/.test(pin)]
+  ];
+  checks.forEach(([id,bad])=>{if(quoteError(id,bad)&&!firstBad)firstBad=id});
+  if(firstBad){document.getElementById(firstBad).focus();return}
+  const tier=tierFor(qty);
+  const lines=[
+    `\u2022 Candle: ${candle}`,
+    `\u2022 Quantity: ${qty} pieces${tier?` (${tier}% off tier)`:''}`
+  ];
+  if(val('qOccasion'))lines.push(`\u2022 Occasion: ${val('qOccasion')}`);
+  lines.push(`\u2022 Name: ${name}`,`\u2022 Phone: ${phone}`);
+  const city=val('qCity');
+  if(city||pin)lines.push(`\u2022 ${[city&&('City: '+city),pin&&('PIN code: '+pin)].filter(Boolean).join(' \u00b7 ')}`);
+  if(val('qDate')){
+    const d=new Date(val('qDate')+'T00:00:00');
+    lines.push(`\u2022 Needed by: ${d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}`);
+  }
+  if(val('qDetails'))lines.push(`\u2022 Details: ${val('qDetails')}`);
+  const msg=`Hi Rivaah Box, I want a bulk quote:\n\n${lines.join('\n')}\n\nPlease share the total incl. Shipping.`;
+  const url='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+  document.getElementById('qWaAgain').href=url;
+  window.open(url,'_blank');
+  quoteSent=true;
+  document.getElementById('quoteForm').style.display='none';
+  document.getElementById('quoteThank').style.display='block';
 }
 const POSTS=[
 {t:'Candle care, the gentle way',b:'Trim the wick, let the first burn melt to the edges, and keep your candle away from drafts.',m:'Before every burn, trim the wick to about 5 mm so the flame stays calm and clean. On the first burn, let the wax melt all the way to the edges — this prevents tunnelling and helps your candle last longer. Keep it away from fans and open windows, never leave a lit candle unattended, and snuff it out gently rather than blowing.'},
