@@ -34,16 +34,42 @@ nav a:hover{color:var(--cream)}
 .cart-btn svg{width:20px;height:20px}
 .cart-count{position:absolute;top:-6px;right:-6px;height:20px;min-width:20px;padding:0 5px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:600;display:none;align-items:center;justify-content:center}
 .mobile-bar{display:none}
+.mobile-menu{display:none}
 @media(max-width:767px){
   .header-inner{display:none}
-  .mobile-bar{display:flex;align-items:flex-start;height:72px;position:relative}
-  .mobile-nav{flex:1;display:flex;gap:24px;overflow-x:auto;padding:4px 20px 28px;scrollbar-width:none}
-  .mobile-nav::-webkit-scrollbar{display:none}
-  .mobile-nav a{text-decoration:none;text-transform:uppercase;letter-spacing:.22em;font-size:11px;color:rgba(239,223,207,.85);display:inline-flex;align-items:center;height:40px;white-space:nowrap}
+  .mobile-bar{display:flex;align-items:flex-start;justify-content:space-between;height:72px;position:relative}
+  .mobile-menu-btn{margin:4px 0 0 16px}
   .mobile-cart{padding:4px 16px 0 0}
   .logo-dip{width:80px;height:80px}
   .logo-dip img{height:40px}
   html{scroll-padding-top:130px}
+  .mobile-menu{position:absolute;top:100%;left:0;right:0;background:var(--brown);padding:52px 20px 14px;box-shadow:0 18px 30px rgba(0,0,0,.35);z-index:1}
+  .mobile-menu.open{display:block}
+  .mobile-menu a{display:flex;align-items:center;justify-content:center;min-height:48px;text-decoration:none;text-transform:uppercase;letter-spacing:.22em;font-size:12px;color:rgba(239,223,207,.9);border-top:1px solid rgba(239,223,207,.14)}
+  .mobile-menu a:first-child{border-top:none}
+  .mobile-menu a:active{color:var(--cream)}
+  /* buttons sized for phone: labels always on one line */
+  .cta-row{gap:10px}
+  .btn{padding:12px 22px;font-size:13.5px}
+  .pills{gap:6px}
+  .pills a{padding:8px 14px}
+  .best-card .add-btn{width:100%;padding:10px 6px;gap:5px;font-size:12px}
+  .best-card .add-btn svg{width:14px;height:14px}
+  .best-card .stepper{width:100%}
+  .best-card .stepper button{width:26px;flex-shrink:0}
+  .best-card .stepper .qty{flex:1;min-width:0;font-size:11px}
+  .toolbar{gap:6px}
+  .toolbar input[type=search]{min-width:0}
+  .view-toggle{padding:0 12px;font-size:11.5px}
+  .filters{gap:6px}
+  .filters button{padding:0 12px}
+  .secondary-pills{gap:6px}
+  .secondary-pills a{padding:8px 13px}
+  .list-row{gap:12px}
+  .list-row .add-btn{padding:10px 16px}
+  .list-row .stepper button{width:34px}
+  .list-row .stepper .qty{min-width:64px}
+  .cat-title h2{font-size:28px}
 }
 /* headings */
 .section-head{text-align:center}
@@ -67,9 +93,9 @@ section{padding-top:96px}
 .intro a{color:var(--text);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
 .hero-custom{margin:20px auto 0;max-width:512px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:18px;color:var(--text);display:flex;flex-direction:column;gap:8px}
 .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
-.pills a{min-height:36px;display:inline-flex;align-items:center;border-radius:999px;border:1px solid var(--accent);padding:8px 16px;font-size:12px;color:var(--text);text-decoration:none;background:transparent}
+.pills a{white-space:nowrap;min-height:36px;display:inline-flex;align-items:center;border-radius:999px;border:1px solid var(--accent);padding:8px 16px;font-size:12px;color:var(--text);text-decoration:none;background:transparent}
 .cta-row{margin-top:32px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 28px;border-radius:999px;font-size:14px;text-decoration:none;cursor:pointer;border:1px solid transparent}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 28px;border-radius:999px;font-size:14px;text-decoration:none;cursor:pointer;border:1px solid transparent}
 .btn.primary{background:var(--brown);color:var(--cream)}
 .btn.outline{background:transparent;border-color:var(--accent);color:var(--text)}
 /* bestsellers */
@@ -85,9 +111,9 @@ section{padding-top:96px}
 .best-card .price{margin-top:4px;font-family:'Cormorant Garamond',Georgia,serif;font-size:16px;color:var(--dim)}
 @media(min-width:640px){.best-card .price{font-size:18px}}
 /* add/stepper */
-.add-btn{margin-top:12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 24px;border-radius:999px;background:var(--brown);color:var(--cream);border:none;font-size:14px;cursor:pointer}
-.add-btn svg{width:16px;height:16px}
-.stepper{margin-top:12px;display:inline-flex;align-items:center;border-radius:999px;background:var(--accent);color:var(--on-accent);overflow:hidden;min-height:44px}
+.add-btn{white-space:nowrap;margin-top:12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 24px;border-radius:999px;background:var(--brown);color:var(--cream);border:none;font-size:14px;cursor:pointer}
+.add-btn svg{width:16px;height:16px;flex-shrink:0}
+.stepper{white-space:nowrap;margin-top:12px;display:inline-flex;align-items:center;border-radius:999px;background:var(--accent);color:var(--on-accent);overflow:hidden;min-height:44px}
 .stepper button{width:40px;height:44px;border:none;background:transparent;color:var(--on-accent);font-size:20px;cursor:pointer}
 .stepper .qty{min-width:72px;text-align:center;font-size:14px;font-weight:500}
 /* reels */
@@ -130,7 +156,7 @@ section{padding-top:96px}
 .toolbar input[type=search]{height:44px;border-radius:999px;background:var(--surface);border:1px solid var(--border);padding:0 16px;font-size:14px;font-family:inherit;color:var(--text);min-width:170px;flex:1}
 @media(min-width:640px){.toolbar input[type=search]{max-width:260px}}
 .toolbar input::placeholder{color:var(--dim)}
-.view-toggle{height:44px;border-radius:999px;background:var(--surface);border:1px solid var(--border);padding:0 16px;font-size:12px;color:var(--text);cursor:pointer}
+.view-toggle{white-space:nowrap;height:44px;border-radius:999px;background:var(--surface);border:1px solid var(--border);padding:0 16px;font-size:12px;color:var(--text);cursor:pointer}
 .filters{display:flex;flex-wrap:wrap;gap:8px}
 .filters button{height:40px;border-radius:999px;padding:0 14px;font-size:13px;white-space:nowrap;background:var(--surface);border:1px solid var(--border);color:var(--dim);cursor:pointer}
 @media(min-width:640px){.filters button{height:36px;font-size:12px}}
@@ -163,10 +189,10 @@ section{padding-top:96px}
 .card .price{margin-top:12px;font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;color:var(--text)}
 .card .add-btn,.card .stepper{margin-top:16px}
 .secondary-pills{margin-top:12px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.secondary-pills a{min-height:36px;display:inline-flex;align-items:center;border-radius:999px;border:1px solid var(--border);padding:8px 16px;font-size:12px;color:var(--dim);text-decoration:none}
+.secondary-pills a{white-space:nowrap;min-height:36px;display:inline-flex;align-items:center;border-radius:999px;border:1px solid var(--border);padding:8px 16px;font-size:12px;color:var(--dim);text-decoration:none}
 .colour-label{margin-top:16px;font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:var(--dim)}
 .chips{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
-.chip{min-height:36px;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:12px;color:var(--dim);display:inline-flex;align-items:center;gap:6px}
+.chip{white-space:nowrap;min-height:36px;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:12px;color:var(--dim);display:inline-flex;align-items:center;gap:6px}
 .chip .dot{width:10px;height:10px;border-radius:50%}
 .chip.on{background:var(--brown);border-color:var(--brown);color:var(--cream)}
 .chip .n{background:var(--accent);color:var(--on-accent);border-radius:999px;padding:0 6px;font-size:10px;font-weight:600}
@@ -222,7 +248,7 @@ section{padding-top:96px}
 .blog-card p{margin-top:8px;font-size:14px;color:var(--dim)}
 .blog-card .more{display:none}
 .blog-card.open .more{display:block}
-.blog-card button{margin-top:16px;border-radius:999px;border:1px solid var(--accent);background:transparent;padding:8px 20px;font-size:12px;color:var(--text);cursor:pointer}
+.blog-card button{white-space:nowrap;margin-top:16px;border-radius:999px;border:1px solid var(--accent);background:transparent;padding:8px 20px;font-size:12px;color:var(--text);cursor:pointer}
 /* contact */
 .contact-italic{margin:24px auto 0;max-width:448px;text-align:center;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:20px}
 .contact-body{margin-top:12px;text-align:center;font-size:14px;color:var(--dim)}
@@ -256,18 +282,18 @@ footer .small{margin-top:16px;font-size:12px;color:var(--dim)}
 .qty-stepper{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:999px;margin-top:8px}
 .qty-stepper button{width:36px;height:36px;border:none;background:transparent;color:var(--text);font-size:18px;cursor:pointer}
 .qty-stepper .q{min-width:28px;text-align:center;font-size:14px}
-.remove{background:none;border:none;color:var(--dim);cursor:pointer;font-size:12px;text-decoration:underline;margin-left:10px}
+.remove{white-space:nowrap;background:none;border:none;color:var(--dim);cursor:pointer;font-size:12px;text-decoration:underline;margin-left:10px}
 .totals{margin:20px 0;font-size:15px}
 .totals div{display:flex;justify-content:space-between;padding:4px 0}
 .totals .note{font-size:13px;color:var(--dim);margin-top:8px}
 form label{display:block;margin:14px 0 4px;font-size:13px;color:var(--dim)}
 form input,form textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:16px;background:var(--bg);color:var(--text)}
-.place-btn{width:100%;min-height:48px;margin-top:20px;border-radius:999px;background:var(--brown);color:var(--cream);border:none;font-size:15px;cursor:pointer}
+.place-btn{white-space:nowrap;width:100%;min-height:48px;margin-top:20px;border-radius:999px;background:var(--brown);color:var(--cream);border:none;font-size:15px;cursor:pointer}
 .thankyou{text-align:center;padding:10px 0}
 .thankyou p{font-size:16px;margin:14px 0}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translate(-50%,80px);background:var(--brown);color:var(--cream);border-radius:999px;padding:10px 12px 10px 20px;display:flex;gap:14px;align-items:center;z-index:85;transition:transform .3s;box-shadow:0 14px 34px rgba(0,0,0,.4);font-size:14px}
 .toast.show{transform:translate(-50%,0)}
-.toast button{background:var(--accent);color:var(--on-accent);border:none;border-radius:999px;padding:7px 16px;cursor:pointer;font-weight:600}
+.toast{white-space:nowrap}.toast button{white-space:nowrap;background:var(--accent);color:var(--on-accent);border:none;border-radius:999px;padding:7px 16px;cursor:pointer;font-weight:600}
 /* chatbot */
 .chat-wrap{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom) + 16px);z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 @media(min-width:640px){.chat-wrap{right:24px}}
@@ -286,10 +312,33 @@ form input,form textarea{width:100%;padding:10px 12px;border:1px solid var(--bor
 .msg{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:10px 14px;margin-bottom:10px;font-size:14px}
 .msg.me{background:var(--brown);color:var(--cream);border-color:var(--brown);margin-left:40px}
 .faq-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.faq-chips button{border:1px solid rgba(205,169,106,.7);background:transparent;border-radius:999px;padding:5px 12px;cursor:pointer;font-size:12px;color:var(--text)}
+.faq-chips button{white-space:nowrap;border:1px solid rgba(205,169,106,.7);background:transparent;border-radius:999px;padding:5px 12px;cursor:pointer;font-size:12px;color:var(--text)}
 .chat-input{display:flex;gap:8px;padding:12px 16px;background:var(--bg)}
 .chat-input input{flex:1;height:44px;padding:0 16px;border:1px solid var(--border);border-radius:999px;font-family:inherit;background:var(--bg);color:var(--text)}
 .chat-input button{background:var(--brown);color:var(--cream);border:none;border-radius:999px;padding:0 18px;cursor:pointer}
+/* phone button sizing (after base rules so it wins on mobile only) */
+@media(max-width:767px){
+  .cta-row{gap:10px}
+  .btn{padding:12px 22px;font-size:13.5px}
+  .pills{gap:6px}
+  .pills a{padding:8px 14px}
+  .toolbar{gap:6px}
+  .toolbar input[type=search]{min-width:0}
+  .view-toggle{padding:0 12px;font-size:11.5px}
+  .filters{gap:6px}
+  .filters button{padding:0 12px}
+  .secondary-pills{gap:6px}
+  .secondary-pills a{padding:8px 13px}
+  .list-row{gap:12px}
+  .list-row .add-btn{padding:10px 16px}
+  .list-row .stepper button{width:34px}
+  .list-row .stepper .qty{min-width:64px}
+  .cat-title h2{font-size:28px}
+}
+@media(max-width:380px){
+  .btn{padding:12px 17px;font-size:13px}
+  .pills a{padding:8px 11px;font-size:11.5px}
+}
 </style>
 </head>
 <body>
@@ -303,13 +352,18 @@ form input,form textarea{width:100%;padding:10px 12px;border:1px solid var(--bor
     </div>
   </div>
   <div class="mobile-bar">
-    <div class="mobile-nav">
-      <a href="#home">Home</a><a href="#products">Our Products</a><a href="#customization">Customization</a>
-      <a href="#founders">Founders</a><a href="#blog">Blog</a><a href="#contact">Contact</a>
-    </div>
+    <button class="cart-btn mobile-menu-btn" id="menuBtn" onclick="toggleMenu()" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg id="menuIconOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg><svg id="menuIconClose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button>
     <a class="logo-dip" href="#home" aria-label="Rivaah Box home"><img src="images/rivaahbox-logo-mark.jpg" alt="Rivaah Box"></a>
     <div class="mobile-cart"><button class="cart-btn" onclick="openCart()" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="cart-count" id="cartCountM">0</span></button></div>
   </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Menu">
+    <a href="#home" onclick="closeMenu()">Home</a>
+    <a href="#products" onclick="closeMenu()">Our Products</a>
+    <a href="#customization" onclick="closeMenu()">Customization</a>
+    <a href="#founders" onclick="closeMenu()">Founders</a>
+    <a href="#blog" onclick="closeMenu()">Blog</a>
+    <a href="#contact" onclick="closeMenu()">Contact</a>
+  </nav>
 </header>
 <main>
 <section class="hero" id="home">
@@ -851,6 +905,24 @@ reelsRow.addEventListener('scroll',()=>{updateReelArrows();refreshReelPlayback()
 window.addEventListener('scroll',refreshReelPlayback,{passive:true});
 window.addEventListener('resize',()=>{updateReelArrows();refreshReelPlayback()});
 updateReelArrows();refreshReelPlayback();
+
+/* mobile menu */
+function setMenu(open){
+  const menu=document.getElementById('mobileMenu'),btn=document.getElementById('menuBtn');
+  menu.classList.toggle('open',open);
+  btn.setAttribute('aria-expanded',open?'true':'false');
+  btn.setAttribute('aria-label',open?'Close menu':'Open menu');
+  document.getElementById('menuIconOpen').style.display=open?'none':'';
+  document.getElementById('menuIconClose').style.display=open?'':'none';
+}
+function toggleMenu(){setMenu(!document.getElementById('mobileMenu').classList.contains('open'))}
+function closeMenu(){setMenu(false)}
+document.addEventListener('click',e=>{
+  const menu=document.getElementById('mobileMenu');
+  if(menu.classList.contains('open')&&!e.target.closest('header'))closeMenu();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+window.addEventListener('resize',()=>{if(window.innerWidth>767)closeMenu()});
 </script>
 </body>
 </html>
