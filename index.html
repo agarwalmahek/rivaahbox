@@ -383,8 +383,8 @@ section{padding-top:96px}
 .env-letter{position:absolute;z-index:2;left:28%;top:8%;width:44%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:10px;border:1px solid rgba(154,116,57,.55);box-shadow:0 18px 36px rgba(75,54,33,.35);transform:translateY(74%) scale(.97);clip-path:inset(0 0 68% 0);transition:transform 1.05s cubic-bezier(.2,.7,.25,1),clip-path 1.05s cubic-bezier(.2,.7,.25,1)}
 .env-pocket{position:absolute;z-index:3;inset:0;display:block;border-radius:18px;background:linear-gradient(32deg,transparent 49.7%,rgba(75,54,33,.14) 50%,transparent 50.4%),linear-gradient(-32deg,transparent 49.7%,rgba(75,54,33,.14) 50%,transparent 50.4%),linear-gradient(180deg,#f3e4cf,#e9d6ba 58%,#dec39e);clip-path:polygon(0 32%,50% 64%,100% 32%,100% 100%,0 100%);filter:drop-shadow(0 -3px 5px rgba(75,54,33,.22))}
 .env-flap{position:absolute;z-index:4;left:0;right:0;top:0;height:54%;display:block;background:linear-gradient(180deg,#f9f0e1,#efdfcf 70%,#e6d2b4);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform .8s cubic-bezier(.3,.7,.3,1),z-index 0s linear .42s;filter:drop-shadow(0 10px 14px rgba(75,54,33,.3))}
-.env-seal{position:absolute;z-index:5;left:50%;top:54%;width:88px;height:88px;transform:translate(-50%,-50%);border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 34% 30%,#ecd29a,#cda96a 52%,#9a7439);box-shadow:0 10px 24px rgba(0,0,0,.4),inset 0 0 0 3px rgba(75,54,33,.35);transition:opacity .45s ease,transform .45s ease}
-.env-seal img{width:60px;height:60px;object-fit:cover;border-radius:50%;opacity:.94}
+.env-seal{position:absolute;z-index:5;left:50%;top:54%;width:104px;height:104px;transform:translate(-50%,-50%);display:block;transition:opacity .45s ease,transform .45s ease}
+.env-seal img{width:100%;height:100%;display:block;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(75,54,33,.45))}
 .env-caption{position:absolute;z-index:5;left:16px;right:16px;bottom:30px;display:block;text-align:center;transition:opacity .4s ease}
 .env-caption strong{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:31px;line-height:1.15;color:var(--brown)}
 .env-caption span{display:block;margin-top:7px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.3em;color:#8a6535}
@@ -412,8 +412,7 @@ section{padding-top:96px}
 .letter-stage.is-open .letter-envelope{visibility:hidden}
 @media(max-width:639px){
   .js-letter .letter-envelope{width:94%;aspect-ratio:1.42}
-  .env-seal{width:72px;height:72px}
-  .env-seal img{width:49px;height:49px}
+  .env-seal{width:84px;height:84px}
   .env-caption{bottom:20px}
   .env-caption strong{font-size:26px}
   .letter-stage.is-opening .letter-envelope{transform:translate(-50%,-44%)}
@@ -779,7 +778,7 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
           <img class="env-letter" src="images/founders-letter.jpg" alt="">
           <span class="env-pocket"></span>
           <span class="env-flap"></span>
-          <span class="env-seal"><img src="images/rivaahbox-logo-mark.jpg" alt=""></span>
+          <span class="env-seal"><img src="images/wax-seal.png" alt=""></span>
           <span class="env-caption"><strong>A letter for you</strong><span>Tap to read</span></span>
         </span>
       </button>
