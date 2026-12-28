@@ -265,13 +265,17 @@ section{padding-top:96px}
 /* bulk quote modal */
 .quote-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:80;display:none;align-items:center;justify-content:center}
 .quote-overlay.open{display:flex}
-.quote-modal{width:min(520px,100vw);max-height:92dvh;overflow-y:auto;background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.quote-modal{width:min(520px,100vw);max-width:100vw;max-height:92dvh;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .quote-modal .drawer-head{border-radius:20px 20px 0 0;position:sticky;top:0;z-index:1}
-.quote-form select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:16px;background:var(--bg);color:var(--text);min-height:46px}
-.quote-form .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quote-form select{width:100%;max-width:100%;min-width:0;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:16px;background:var(--bg);color:var(--text);min-height:46px}
+.quote-form .field-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.quote-form .field-row>*{min-width:0}
+.quote-modal::-webkit-scrollbar{display:none}
+.quote-form .place-btn{position:sticky;bottom:12px;z-index:2;box-shadow:0 12px 28px rgba(0,0,0,.4)}
 .quote-form .tier-hint{margin-top:6px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:17px;color:var(--accent);min-height:24px}
-.quote-row{display:grid;grid-template-columns:1fr 110px 40px;gap:10px;align-items:start;margin-bottom:10px}
+.quote-row{display:grid;grid-template-columns:minmax(0,1fr) 110px 40px;gap:10px;align-items:start;margin-bottom:10px}
 .quote-row .err{grid-column:1/-1;margin-top:0}
+.quote-row>*{min-width:0}
 .quote-row .q-qty{margin:0}
 .remove-row{width:40px;height:46px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--dim);font-size:18px;cursor:pointer;font-family:inherit}
 .remove-row:hover{color:var(--text);border-color:var(--accent)}
@@ -284,11 +288,14 @@ section{padding-top:96px}
 .quote-form .err.show{display:block}
 .quote-form .invalid{border-color:#c97b5a!important}
 @media(max-width:767px){
-  .quote-modal{width:100vw;height:100dvh;max-height:100dvh;border-radius:0;border:none}
+  .quote-modal{width:100%;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;border:none}
   .quote-modal .drawer-head{border-radius:0}
-  .quote-form .field-row{grid-template-columns:1fr 1fr;gap:10px}
-  .quote-row{grid-template-columns:1fr 40px}
+  .quote-form .field-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .quote-row{grid-template-columns:minmax(0,1fr) 40px}
   .quote-row .q-candle{grid-column:1/-1}
+}
+@media(max-width:480px){
+  .quote-form .field-row-stack{grid-template-columns:minmax(0,1fr)}
 }
 /* two col */
 .two-col{margin-top:48px;display:grid;grid-template-columns:1fr;gap:40px;align-items:center}
@@ -346,15 +353,17 @@ footer .small{margin-top:16px;font-size:12px;color:var(--dim)}
 /* cart drawer */
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:80;display:none}
 .overlay.open{display:block}
-.drawer{position:absolute;top:0;right:0;height:100%;width:min(448px,100vw);background:var(--surface);overflow-y:auto;box-shadow:-18px 0 45px rgba(0,0,0,.35)}
+.drawer{position:absolute;top:0;right:0;height:100%;width:min(448px,100vw);max-width:100vw;background:var(--surface);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;box-shadow:-18px 0 45px rgba(0,0,0,.35)}
+.drawer .drawer-head{position:sticky;top:0;z-index:1}
 .drawer-head{background:var(--brown);color:var(--cream);padding:20px;display:flex;justify-content:space-between;align-items:flex-start}
 .drawer-head h2{font-size:30px}
 .drawer-head .sub{font-size:11px;text-transform:uppercase;letter-spacing:.25em;color:rgba(239,223,207,.75);margin-top:4px}
 .close-x{width:40px;height:40px;border-radius:50%;border:1px solid rgba(239,223,207,.5);background:transparent;color:var(--cream);font-size:18px;cursor:pointer;flex-shrink:0}
-.drawer-body{padding:20px}
+.drawer-body{padding:20px;min-width:0}
+.drawer::-webkit-scrollbar{display:none}
 .cart-item{display:flex;gap:14px;align-items:center;border-bottom:1px solid var(--border);padding:14px 0}
 .cart-item img{width:76px;height:96px;object-fit:cover;border-radius:12px}
-.cart-item .info{flex:1}
+.cart-item .info{flex:1;min-width:0}
 .cart-item .info .nm{font-family:'Cormorant Garamond',Georgia,serif;font-size:20px}
 .cart-item .info .pr{font-size:13px;color:var(--dim)}
 .qty-stepper{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:999px;margin-top:8px}
@@ -365,7 +374,8 @@ footer .small{margin-top:16px;font-size:12px;color:var(--dim)}
 .totals div{display:flex;justify-content:space-between;padding:4px 0}
 .totals .note{font-size:13px;color:var(--dim);margin-top:8px}
 form label{display:block;margin:14px 0 4px;font-size:13px;color:var(--dim)}
-form input,form textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:16px;background:var(--bg);color:var(--text)}
+form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:16px;background:var(--bg);color:var(--text)}
+#checkoutForm .place-btn{position:sticky;bottom:12px;z-index:2;box-shadow:0 12px 28px rgba(0,0,0,.4)}
 .place-btn{white-space:nowrap;width:100%;min-height:48px;margin-top:20px;border-radius:999px;background:var(--brown);color:var(--cream);border:none;font-size:15px;cursor:pointer}
 .thankyou{text-align:center;padding:10px 0}
 .thankyou p{font-size:16px;margin:14px 0}
@@ -713,7 +723,7 @@ form input,form textarea{width:100%;padding:10px 12px;border:1px solid var(--bor
         <button class="add-candle-btn" id="addCandleBtn" type="button" onclick="addQuoteRow(true)">+ Add another candle</button>
         <div class="quote-total" id="quoteTotal"></div>
         <div class="tier-hint" id="tierHint"></div>
-        <div class="field-row">
+        <div class="field-row field-row-stack">
           <div>
             <label for="qOccasion">Occasion</label>
             <select id="qOccasion">
@@ -933,8 +943,9 @@ function openCart(){
   document.getElementById('thankView').style.display='none';
   renderCart();
   document.getElementById('cartOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
 }
-function closeCart(){document.getElementById('cartOverlay').classList.remove('open')}
+function closeCart(){document.getElementById('cartOverlay').classList.remove('open');document.body.style.overflow=''}
 document.getElementById('cartOverlay').addEventListener('click',e=>{if(e.target.id==='cartOverlay')closeCart()});
 function placeOrder(ev){
   ev.preventDefault();
@@ -1027,9 +1038,10 @@ function openQuote(){
   document.getElementById('quoteForm').style.display='block';
   document.getElementById('quoteThank').style.display='none';
   document.getElementById('quoteOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
   setTimeout(()=>{const sel=document.querySelector('#qRows .q-candle');if(sel)sel.focus()},50);
 }
-function closeQuote(){document.getElementById('quoteOverlay').classList.remove('open')}
+function closeQuote(){document.getElementById('quoteOverlay').classList.remove('open');document.body.style.overflow=''}
 document.getElementById('quoteOverlay').addEventListener('click',e=>{if(e.target.id==='quoteOverlay')closeQuote()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeQuote()});
 function quoteError(id,bad){
