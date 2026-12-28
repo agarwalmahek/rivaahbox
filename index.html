@@ -270,6 +270,16 @@ section{padding-top:96px}
 .quote-form select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:16px;background:var(--bg);color:var(--text);min-height:46px}
 .quote-form .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .quote-form .tier-hint{margin-top:6px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:17px;color:var(--accent);min-height:24px}
+.quote-row{display:grid;grid-template-columns:1fr 110px 40px;gap:10px;align-items:start;margin-bottom:10px}
+.quote-row .err{grid-column:1/-1;margin-top:0}
+.quote-row .q-qty{margin:0}
+.remove-row{width:40px;height:46px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--dim);font-size:18px;cursor:pointer;font-family:inherit}
+.remove-row:hover{color:var(--text);border-color:var(--accent)}
+.add-candle-btn{width:100%;min-height:46px;margin-top:2px;border:1px dashed var(--border);border-radius:8px;background:transparent;color:var(--accent);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
+.add-candle-btn:hover{border-color:var(--accent)}
+.add-candle-btn:disabled{opacity:.45;cursor:default}
+.quote-total{margin-top:14px;font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;color:var(--text)}
+.quote-total:empty{display:none}
 .quote-form .err{display:none;margin-top:4px;font-size:12.5px;color:#e5a58a}
 .quote-form .err.show{display:block}
 .quote-form .invalid{border-color:#c97b5a!important}
@@ -277,6 +287,8 @@ section{padding-top:96px}
   .quote-modal{width:100vw;height:100dvh;max-height:100dvh;border-radius:0;border:none}
   .quote-modal .drawer-head{border-radius:0}
   .quote-form .field-row{grid-template-columns:1fr 1fr;gap:10px}
+  .quote-row{grid-template-columns:1fr 40px}
+  .quote-row .q-candle{grid-column:1/-1}
 }
 /* two col */
 .two-col{margin-top:48px;display:grid;grid-template-columns:1fr;gap:40px;align-items:center}
@@ -696,13 +708,11 @@ form input,form textarea{width:100%;padding:10px 12px;border:1px solid var(--bor
     </div>
     <div class="drawer-body">
       <form class="quote-form" id="quoteForm" novalidate onsubmit="submitQuote(event)">
-        <label for="qCandle">Which candle?</label>
-        <select id="qCandle"></select>
-        <span class="err" id="errCandle">Please select a candle.</span>
-        <label for="qQty">Quantity (pieces)</label>
-        <input id="qQty" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 50" oninput="updateTierHint()">
+        <label>Which candles? <span style="color:var(--dim);font-weight:400">(add as many as you like)</span></label>
+        <div id="qRows"></div>
+        <button class="add-candle-btn" id="addCandleBtn" type="button" onclick="addQuoteRow(true)">+ Add another candle</button>
+        <div class="quote-total" id="quoteTotal"></div>
         <div class="tier-hint" id="tierHint"></div>
-        <span class="err" id="errQty">Please enter a quantity.</span>
         <div class="field-row">
           <div>
             <label for="qOccasion">Occasion</label>
@@ -941,12 +951,70 @@ function placeOrder(ev){
 }
 /* bulk quote form */
 let quoteSent=false;
+const QUOTE_MAX_ROWS=10;
+const quoteOptions='<option value="">Select a candle</option>'
+  +PRODUCTS.map(p=>`<option value="${p.name}">${p.name} (${p.hindi})</option>`).join('')
+  +'<option value="Custom / Not sure yet">Custom / Not sure yet</option>';
+function addQuoteRow(focusIt){
+  const wrap=document.getElementById('qRows');
+  if(wrap.children.length>=QUOTE_MAX_ROWS)return;
+  const row=document.createElement('div');
+  row.className='quote-row';
+  row.innerHTML=`<select class="q-candle" aria-label="Select a candle">${quoteOptions}</select>`
+    +'<input class="q-qty" type="number" min="1" step="1" inputmode="numeric" placeholder="Pieces" aria-label="Quantity in pieces">'
+    +'<button class="remove-row" type="button" aria-label="Remove this candle" onclick="removeQuoteRow(this)">\u00d7</button>'
+    +'<span class="err">Please select a candle and enter its quantity.</span>';
+  wrap.appendChild(row);
+  updateQuoteRows();
+  if(focusIt)row.querySelector('.q-candle').focus();
+}
+function removeQuoteRow(btn){
+  const wrap=document.getElementById('qRows');
+  if(wrap.children.length<=1)return;
+  btn.closest('.quote-row').remove();
+  updateQuoteRows();
+}
+function quoteRowsData(){
+  return [...document.querySelectorAll('#qRows .quote-row')].map(row=>({
+    row,
+    candle:row.querySelector('.q-candle').value,
+    qty:parseInt(row.querySelector('.q-qty').value,10)
+  }));
+}
+function tierFor(q){return q>=100?35:q>=50?25:q>=25?15:0}
+function updateQuoteRows(){
+  const rows=quoteRowsData();
+  rows.forEach(({row})=>{
+    row.querySelector('.remove-row').style.visibility=rows.length>1?'visible':'hidden';
+  });
+  const addBtn=document.getElementById('addCandleBtn');
+  addBtn.disabled=rows.length>=QUOTE_MAX_ROWS;
+  addBtn.textContent=rows.length>=QUOTE_MAX_ROWS?'Maximum 10 candles':'+ Add another candle';
+  const total=rows.reduce((sum,r)=>sum+(r.qty>=1?r.qty:0),0);
+  document.getElementById('quoteTotal').textContent=total?`Total: ${total} pieces`:'';
+  const hint=document.getElementById('tierHint');
+  if(!total){hint.textContent='';return}
+  const t=tierFor(total);
+  hint.textContent=t?`That\u2019s the ${t}% off tier \u2726`:'Bulk discount starts at 25 pieces \u2014 you can still send your enquiry.';
+}
+function resetQuoteForm(){
+  document.getElementById('quoteForm').reset();
+  document.getElementById('qRows').innerHTML='';
+  document.querySelectorAll('#quoteForm .invalid').forEach(el=>el.classList.remove('invalid'));
+  document.querySelectorAll('#quoteForm .err.show').forEach(el=>el.classList.remove('show'));
+  addQuoteRow(false);
+}
 (function(){
-  const sel=document.getElementById('qCandle');
-  sel.innerHTML='<option value="">Select a candle</option>'
-    +PRODUCTS.map(p=>`<option value="${p.name}">${p.name} (${p.hindi})</option>`).join('')
-    +'<option value="Custom / Not sure yet">Custom / Not sure yet</option>';
-  ['qCandle','qQty','qName','qPhone','qPin'].forEach(id=>{
+  addQuoteRow(false);
+  document.getElementById('qRows').addEventListener('input',e=>{
+    const row=e.target.closest('.quote-row');
+    if(row){
+      e.target.classList.remove('invalid');
+      row.querySelector('.err').classList.remove('show');
+    }
+    updateQuoteRows();
+  });
+  ['qName','qPhone','qPin'].forEach(id=>{
     document.getElementById(id).addEventListener('input',()=>{
       document.getElementById(id).classList.remove('invalid');
       const err=document.getElementById('err'+id.slice(1));
@@ -954,20 +1022,12 @@ let quoteSent=false;
     });
   });
 })();
-function tierFor(q){return q>=100?35:q>=50?25:q>=25?15:0}
-function updateTierHint(){
-  const q=parseInt(document.getElementById('qQty').value,10);
-  const hint=document.getElementById('tierHint');
-  if(!q||q<1){hint.textContent='';return}
-  const t=tierFor(q);
-  hint.textContent=t?`That\u2019s the ${t}% off tier \u2726`:'Bulk discount starts at 25 pieces \u2014 you can still send your enquiry.';
-}
 function openQuote(){
-  if(quoteSent){document.getElementById('quoteForm').reset();document.getElementById('tierHint').textContent='';quoteSent=false}
+  if(quoteSent){resetQuoteForm();quoteSent=false}
   document.getElementById('quoteForm').style.display='block';
   document.getElementById('quoteThank').style.display='none';
   document.getElementById('quoteOverlay').classList.add('open');
-  setTimeout(()=>document.getElementById('qCandle').focus(),50);
+  setTimeout(()=>{const sel=document.querySelector('#qRows .q-candle');if(sel)sel.focus()},50);
 }
 function closeQuote(){document.getElementById('quoteOverlay').classList.remove('open')}
 document.getElementById('quoteOverlay').addEventListener('click',e=>{if(e.target.id==='quoteOverlay')closeQuote()});
@@ -977,36 +1037,47 @@ function quoteError(id,bad){
   document.getElementById('err'+id.slice(1)).classList.toggle('show',bad);
   return bad;
 }
+function buildQuoteMessage(items,total,tier,fields){
+  const lines=items.map(([candle,qty])=>`\u2022 ${candle} \u2014 ${qty} pieces`);
+  lines.push(`Total: ${total} pieces${tier?` (${tier}% off tier)`:''}`);
+  if(fields.occasion)lines.push(`\u2022 Occasion: ${fields.occasion}`);
+  lines.push(`\u2022 Name: ${fields.name}`,`\u2022 Phone: ${fields.phone}`);
+  if(fields.city||fields.pin)lines.push(`\u2022 ${[fields.city&&('City: '+fields.city),fields.pin&&('PIN code: '+fields.pin)].filter(Boolean).join(' \u00b7 ')}`);
+  if(fields.date){
+    const d=new Date(fields.date+'T00:00:00');
+    lines.push(`\u2022 Needed by: ${d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}`);
+  }
+  if(fields.details)lines.push(`\u2022 Details: ${fields.details}`);
+  return `Hi Rivaah Box, I want a bulk quote:\n\n${lines.join('\n')}\n\nPlease share the total incl. Shipping.`;
+}
 function submitQuote(ev){
   ev.preventDefault();
   const val=id=>document.getElementById(id).value.trim();
-  const candle=val('qCandle'),qty=parseInt(val('qQty'),10),name=val('qName'),phone=val('qPhone'),pin=val('qPin');
+  const name=val('qName'),phone=val('qPhone'),pin=val('qPin');
   const digits=phone.replace(/\D/g,'');
   let firstBad=null;
+  const rows=quoteRowsData();
+  rows.forEach(({row,candle,qty})=>{
+    const badCandle=!candle,badQty=!(qty>=1);
+    row.querySelector('.q-candle').classList.toggle('invalid',badCandle);
+    row.querySelector('.q-qty').classList.toggle('invalid',badQty);
+    row.querySelector('.err').classList.toggle('show',badCandle||badQty);
+    if(!firstBad&&(badCandle||badQty))firstBad=row.querySelector(badCandle?'.q-candle':'.q-qty');
+  });
   const checks=[
-    ['qCandle',!candle],
-    ['qQty',!(qty>=1)],
     ['qName',!name],
     ['qPhone',digits.length<10||digits.length>13],
     ['qPin',pin!==''&&!/^\d{6}$/.test(pin)]
   ];
-  checks.forEach(([id,bad])=>{if(quoteError(id,bad)&&!firstBad)firstBad=id});
-  if(firstBad){document.getElementById(firstBad).focus();return}
-  const tier=tierFor(qty);
-  const lines=[
-    `\u2022 Candle: ${candle}`,
-    `\u2022 Quantity: ${qty} pieces${tier?` (${tier}% off tier)`:''}`
-  ];
-  if(val('qOccasion'))lines.push(`\u2022 Occasion: ${val('qOccasion')}`);
-  lines.push(`\u2022 Name: ${name}`,`\u2022 Phone: ${phone}`);
-  const city=val('qCity');
-  if(city||pin)lines.push(`\u2022 ${[city&&('City: '+city),pin&&('PIN code: '+pin)].filter(Boolean).join(' \u00b7 ')}`);
-  if(val('qDate')){
-    const d=new Date(val('qDate')+'T00:00:00');
-    lines.push(`\u2022 Needed by: ${d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}`);
-  }
-  if(val('qDetails'))lines.push(`\u2022 Details: ${val('qDetails')}`);
-  const msg=`Hi Rivaah Box, I want a bulk quote:\n\n${lines.join('\n')}\n\nPlease share the total incl. Shipping.`;
+  checks.forEach(([id,bad])=>{if(quoteError(id,bad)&&!firstBad)firstBad=document.getElementById(id)});
+  if(firstBad){firstBad.focus();return}
+  const merged=new Map();
+  rows.forEach(({candle,qty})=>merged.set(candle,(merged.get(candle)||0)+qty));
+  const items=[...merged.entries()];
+  const total=items.reduce((sum,[,qty])=>sum+qty,0);
+  const msg=buildQuoteMessage(items,total,tierFor(total),{
+    occasion:val('qOccasion'),name,phone,city:val('qCity'),pin,date:val('qDate'),details:val('qDetails')
+  });
   const url='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
   document.getElementById('qWaAgain').href=url;
   window.open(url,'_blank');
