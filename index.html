@@ -17,7 +17,7 @@ h1,h2,h3,.serif{font-family:'Cormorant Garamond','Playfair Display',Georgia,seri
 a{color:inherit}
 img{display:block;max-width:100%}
 button{font-family:inherit}
-main{max-width:1152px;margin:auto;padding:0 20px 64px}
+main{max-width:1152px;margin:auto;padding:0 20px 64px;position:relative;z-index:1}
 @media(min-width:640px){main{padding-left:32px;padding-right:32px}}
 /* header */
 header{position:sticky;top:0;z-index:30;background:var(--brown);color:var(--cream);box-shadow:0 8px 20px rgba(61,46,35,.18);padding-top:env(safe-area-inset-top)}
@@ -102,7 +102,7 @@ section{padding-top:96px}
 .hero{position:relative}
 .hero>*:not(.hero-decor){position:relative;z-index:1}
 .hero-decor{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(1320px,100vw);height:620px;pointer-events:none;z-index:0}
-.hero-glow{position:absolute;top:0;left:0;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(255,176,92,.20) 0%,rgba(205,169,106,.10) 38%,rgba(205,169,106,0) 68%);opacity:0;will-change:transform,opacity}
+.cursor-glow{position:fixed;top:0;left:0;width:460px;height:460px;pointer-events:none;z-index:0;border-radius:50%;background:radial-gradient(circle,rgba(255,176,92,.20) 0%,rgba(205,169,106,.10) 38%,rgba(205,169,106,0) 68%);opacity:0;will-change:transform,opacity}
 .hero-embers{position:absolute;inset:0;width:100%;height:100%}
 .float-card{position:absolute;will-change:transform}
 .float-inner{animation:hero-float 7s ease-in-out infinite;will-change:transform}
@@ -121,11 +121,11 @@ section{padding-top:96px}
 @media(max-width:767px){
   .hero-decor{height:560px}
   .float-card{display:none}
-  .hero-glow{width:340px;height:340px}
+  .cursor-glow{width:340px;height:340px}
 }
 @media(prefers-reduced-motion:reduce){
   .float-inner{animation:none;transform:rotate(var(--rot))}
-  .hero-glow,.hero-embers{display:none}
+  .cursor-glow,.hero-embers{display:none}
 }
 /* site-wide mouse tilt (desktop) */
 @media(hover:hover) and (pointer:fine){
@@ -386,6 +386,7 @@ form input,form textarea{width:100%;padding:10px 12px;border:1px solid var(--bor
 </style>
 </head>
 <body>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 <header>
   <div class="header-inner">
     <nav><a href="#home">Home</a><a href="#products">Our Products</a><a href="#customization">Customization</a></nav>
@@ -412,7 +413,6 @@ form input,form textarea{width:100%;padding:10px 12px;border:1px solid var(--bor
 <main>
 <section class="hero" id="home">
   <div class="hero-decor" aria-hidden="true">
-    <div class="hero-glow" id="heroGlow"></div>
     <canvas class="hero-embers" id="heroEmbers"></canvas>
     <div class="float-card fc-chandan" data-depth="14"><div class="float-inner"><img src="images/chandan.jpg" alt="" loading="eager"></div></div>
     <div class="float-card fc-sunehra" data-depth="20"><div class="float-inner"><img src="images/sunehra.jpg" alt="" loading="eager"></div></div>
@@ -968,14 +968,12 @@ updateReelArrows();refreshReelPlayback();
   const fine=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   if(reduced)return;
   const cards=[...decor.querySelectorAll('.float-card')];
-  const glow=document.getElementById('heroGlow');
   const canvas=document.getElementById('heroEmbers'),ctx=canvas.getContext('2d');
   let W=0,H=0,visible=true,raf=null;
-  let tx=0,ty=0,cx=0,cy=0,gx=0,gy=0,gtx=0,gty=0,glowOn=false,glowHalf=230;
+  let tx=0,ty=0,cx=0,cy=0;
   const DPR=Math.min(window.devicePixelRatio||1,1.5);
   function size(){
     const r=decor.getBoundingClientRect();W=r.width;H=r.height;
-    if(glow)glowHalf=glow.offsetWidth/2;
     canvas.width=W*DPR;canvas.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
   }
   const embers=Array.from({length:26},()=>spawn(true));
@@ -992,11 +990,6 @@ updateReelArrows();refreshReelPlayback();
       const d=+c.dataset.depth||12;
       c.style.transform=`translate3d(${(-cx*d).toFixed(2)}px,${(-cy*d*.7).toFixed(2)}px,0) rotateY(${(cx*5).toFixed(2)}deg) rotateX(${(-cy*4).toFixed(2)}deg)`;
     });
-    if(glow){
-      gx+=(gtx-gx)*.09;gy+=(gty-gy)*.09;
-      glow.style.transform=`translate3d(${(gx-glowHalf).toFixed(1)}px,${(gy-glowHalf).toFixed(1)}px,0)`;
-      glow.style.opacity=glowOn?(fine?'.85':'.55'):'0';
-    }
     ctx.clearRect(0,0,W,H);
     for(let i=0;i<embers.length;i++){
       const e=embers[i];e.y-=e.vy;e.sway+=e.ss;e.x+=Math.sin(e.sway)*.22;
@@ -1010,7 +1003,6 @@ updateReelArrows();refreshReelPlayback();
   }
   function start(){if(visible&&!raf)raf=requestAnimationFrame(frame)}
   size();
-  if(!fine){gtx=W/2;gty=Math.min(H*.38,240);gx=gtx;gy=gty;glowOn=true}
   start();
   window.addEventListener('resize',()=>{size()},{passive:true});
   new IntersectionObserver(en=>{
@@ -1018,21 +1010,46 @@ updateReelArrows();refreshReelPlayback();
     if(visible)start();else if(raf){cancelAnimationFrame(raf);raf=null}
   },{threshold:0}).observe(decor);
   function onPointer(e){
-    const r=hero.getBoundingClientRect(),dr=decor.getBoundingClientRect();
+    const r=hero.getBoundingClientRect();
     if(fine){
       tx=((e.clientX-r.left)/r.width-.5)*2;
       ty=((e.clientY-r.top)/Math.min(r.height,640)-.5)*2;
       ty=Math.max(-1,Math.min(1,ty));
     }
-    gtx=e.clientX-dr.left;gty=e.clientY-dr.top;glowOn=true;start();
+    start();
   }
   hero.addEventListener('pointermove',onPointer,{passive:true});
   hero.addEventListener('pointerdown',onPointer,{passive:true});
-  hero.addEventListener('pointerleave',()=>{
-    tx=0;ty=0;
-    if(fine)glowOn=false;
-    else{gtx=W/2;gty=Math.min(H*.38,240);glowOn=true}
-  });
+  hero.addEventListener('pointerleave',()=>{tx=0;ty=0});
+})();
+
+/* site-wide candle cursor glow */
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const glow=document.getElementById('cursorGlow');
+  if(!glow)return;
+  const fine=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let half=glow.offsetWidth/2,raf=null,on=false,op=0;
+  let gx=window.innerWidth/2,gy=Math.min(window.innerHeight*.38,240),gtx=gx,gty=gy;
+  function frame(){
+    raf=null;
+    gx+=(gtx-gx)*.09;gy+=(gty-gy)*.09;
+    op+=(((on?(fine?.85:.55):0))-op)*.12;
+    glow.style.transform=`translate3d(${(gx-half).toFixed(1)}px,${(gy-half).toFixed(1)}px,0)`;
+    glow.style.opacity=op.toFixed(3);
+    if(on||op>.01)raf=requestAnimationFrame(frame);
+    else glow.style.opacity='0';
+  }
+  function start(){if(!raf)raf=requestAnimationFrame(frame)}
+  if(!fine){on=true;start()}
+  window.addEventListener('pointermove',e=>{gtx=e.clientX;gty=e.clientY;on=true;start()},{passive:true});
+  window.addEventListener('pointerdown',e=>{gtx=e.clientX;gty=e.clientY;on=true;start()},{passive:true});
+  function ambient(){if(!fine){gtx=window.innerWidth/2;gty=Math.min(window.innerHeight*.38,240);on=true;start()}}
+  window.addEventListener('pointerup',ambient,{passive:true});
+  window.addEventListener('pointercancel',ambient,{passive:true});
+  document.documentElement.addEventListener('mouseleave',()=>{if(fine){on=false;start()}});
+  window.addEventListener('blur',()=>{if(fine){on=false;start()}});
+  window.addEventListener('resize',()=>{half=glow.offsetWidth/2;ambient()},{passive:true});
 })();
 
 /* site-wide mouse tilt */
