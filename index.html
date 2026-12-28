@@ -12,7 +12,7 @@
 :root{color-scheme:dark;--bg:#1d1611;--surface:#2a2019;--text:#f0e6d8;--dim:#b3a08a;--border:#453627;--accent:#cda96a;--on-accent:#241a12;--brown:#4b3621;--cream:#efdfcf}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:110px}
-body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:clip}
 h1,h2,h3,.serif{font-family:'Cormorant Garamond','Playfair Display',Georgia,serif;font-weight:500}
 a{color:inherit}
 img{display:block;max-width:100%}
@@ -98,6 +98,15 @@ section{padding-top:96px}
 .btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 28px;border-radius:999px;font-size:14px;text-decoration:none;cursor:pointer;border:1px solid transparent}
 .btn.primary{background:var(--brown);color:var(--cream)}
 .btn.outline{background:transparent;border-color:var(--accent);color:var(--text)}
+/* marquee strip */
+.marquee{margin:44px calc(50% - 50vw) 0;background:var(--cream);color:var(--brown);overflow:hidden;padding:10px 0}
+.marquee-track{display:flex;width:max-content;animation:marquee-scroll 55s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-group{display:flex;align-items:center;flex-shrink:0}
+.marquee-group span{white-space:nowrap;text-transform:uppercase;letter-spacing:.22em;font-size:11px;line-height:1}
+.marquee-group i{font-style:normal;color:var(--accent);font-size:9px;margin:0 22px;line-height:1}
+@keyframes marquee-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
 /* bestsellers */
 .bestsellers{margin-top:56px;text-align:center}
 .bestsellers h2{font-size:30px}
@@ -385,6 +394,9 @@ form input,form textarea{width:100%;padding:10px 12px;border:1px solid var(--bor
   <div class="cta-row">
     <a class="btn primary" href="#products">View our catalog</a>
     <a class="btn outline" href="#customization">Customise yours</a>
+  </div>
+  <div class="marquee" aria-label="Handcrafted Candles, Pan-India Delivery, Customisation Available, Pinterest Inspiration Recreated, Bulk and Wedding Gifting, A Gift. A Memory. A Ritual.">
+    <div class="marquee-track"><div class="marquee-group"><span>Handcrafted Candles</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>Customisation Available</span><i>✦</i><span>Pinterest Inspiration Recreated</span><i>✦</i><span>Bulk &amp; Wedding Gifting</span><i>✦</i><span>A Gift. A Memory. A Ritual.</span><i>✦</i><span>Handcrafted Candles</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>Customisation Available</span><i>✦</i><span>Pinterest Inspiration Recreated</span><i>✦</i><span>Bulk &amp; Wedding Gifting</span><i>✦</i><span>A Gift. A Memory. A Ritual.</span><i>✦</i></div><div class="marquee-group" aria-hidden="true"><span>Handcrafted Candles</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>Customisation Available</span><i>✦</i><span>Pinterest Inspiration Recreated</span><i>✦</i><span>Bulk &amp; Wedding Gifting</span><i>✦</i><span>A Gift. A Memory. A Ritual.</span><i>✦</i><span>Handcrafted Candles</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>Customisation Available</span><i>✦</i><span>Pinterest Inspiration Recreated</span><i>✦</i><span>Bulk &amp; Wedding Gifting</span><i>✦</i><span>A Gift. A Memory. A Ritual.</span><i>✦</i></div></div>
   </div>
   <div class="bestsellers">
     <h2>Our Bestsellers</h2>
