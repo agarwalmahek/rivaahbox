@@ -327,6 +327,76 @@ section{padding-top:96px}
 .side-text .para+.para{margin-top:16px}
 .xoxo{margin-top:24px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:20px}
 .motto{margin-top:12px;font-size:11px;text-transform:uppercase;letter-spacing:.3em;color:var(--dim)}
+
+/* founders interactive */
+.founder-cards{margin-top:48px;display:grid;grid-template-columns:1fr;gap:24px;max-width:860px;margin-left:auto;margin-right:auto}
+@media(min-width:640px){.founder-cards{grid-template-columns:1fr 1fr;gap:32px}}
+.flip-card{perspective:1400px;height:560px;cursor:pointer;outline:none}
+.flip-card:focus-visible .flip-inner{box-shadow:0 0 0 2px var(--accent)}
+.flip-inner{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.7,.25,1);transform-style:preserve-3d}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;overflow:hidden;border:1px solid var(--border);background:var(--surface)}
+.flip-front img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.flip-front .veil{position:absolute;inset:auto 0 0 0;padding:64px 24px 22px;background:linear-gradient(transparent,rgba(20,13,8,.88));text-align:center}
+.flip-front h3{font-size:38px;color:var(--cream);line-height:1.1}
+.flip-front .role{font-size:11px;text-transform:uppercase;letter-spacing:.3em;color:rgba(239,223,207,.8);margin-top:6px}
+.flip-hint{margin-top:14px;display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(205,169,106,.8);color:var(--cream);border-radius:999px;padding:7px 16px;font-size:12px;background:rgba(29,22,17,.45)}
+.flip-back{transform:rotateY(180deg);padding:28px 24px;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none}
+.flip-back::-webkit-scrollbar{display:none}
+.flip-back h3{font-size:32px;line-height:1.15}
+.flip-back .story{margin-top:12px;font-size:14px;line-height:1.65;color:var(--dim)}
+.flip-back .fav-title{margin-top:20px;font-size:11px;text-transform:uppercase;letter-spacing:.3em;color:var(--accent)}
+.fav-row{display:flex;align-items:center;gap:12px;margin-top:12px;text-align:left}
+.fav-row img{width:52px;height:64px;object-fit:cover;border-radius:12px;flex-shrink:0}
+.fav-row .fav-info{flex:1;min-width:0}
+.fav-row .fav-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;line-height:1.2}
+.fav-row .fav-name .hindi{font-size:13px;color:var(--dim)}
+.fav-row .fav-price{font-size:13px;color:var(--dim)}
+.fav-action{flex-shrink:0}
+.fav-action .add-btn{margin-top:0;min-height:40px;padding:8px 16px;font-size:13px}
+.fav-action .stepper{margin-top:0;min-height:40px}
+.fav-action .stepper button{width:32px;height:40px}
+.fav-action .stepper .qty{min-width:56px;font-size:12px}
+.flip-back .flip-hint{align-self:center;margin-top:auto;padding-top:7px;color:var(--dim);border-color:var(--border);background:transparent}
+@media(max-width:420px){.flip-card{height:540px}.fav-action .add-btn{padding:8px 12px;font-size:12px}.fav-row img{width:44px;height:56px}}
+.founders-sign{margin-top:36px;text-align:center;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:24px}
+.founders-sign .motto{margin-top:8px}
+.founders-story-link{margin-top:18px;text-align:center}
+.journey{margin:72px auto 0;max-width:860px}
+.journey h3,.ask-founders h3{text-align:center;font-size:34px}
+.journey .eyebrow,.ask-founders .eyebrow{text-align:center}
+.timeline{position:relative;margin-top:44px}
+.timeline:before{content:"";position:absolute;top:6px;bottom:6px;left:11px;width:1px;background:linear-gradient(var(--accent),rgba(205,169,106,.25))}
+.t-step{position:relative;padding:0 0 36px 44px;opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.t-step:last-child{padding-bottom:0}
+.t-step.in{opacity:1;transform:none}
+.t-step .dot{position:absolute;left:4px;top:8px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-shadow:0 0 0 5px rgba(205,169,106,.12),0 0 18px rgba(255,176,92,.35)}
+.t-step h4{font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:500;line-height:1.2}
+.t-step p{margin-top:6px;font-size:14px;line-height:1.65;color:var(--dim);max-width:520px}
+@media(min-width:760px){
+  .timeline:before{left:50%}
+  .t-step{width:50%;padding:0 48px 44px 0;text-align:right}
+  .t-step p{margin-left:auto}
+  .t-step:nth-child(even){margin-left:50%;padding:0 0 44px 48px;text-align:left}
+  .t-step:nth-child(even) p{margin-left:0}
+  .t-step .dot{left:auto;right:-8px}
+  .t-step:nth-child(even) .dot{left:-7px;right:auto}
+}
+.ask-founders{margin:72px auto 0;max-width:720px}
+.ask-box{margin-top:36px;border:1px solid var(--border);border-radius:24px;background:var(--surface);padding:22px}
+.ask-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.ask-chips button{border:1px solid rgba(205,169,106,.7);background:transparent;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:13px;color:var(--text);font-family:inherit}
+.ask-chips button:hover,.ask-chips button.on{background:var(--brown);color:var(--cream);border-color:var(--brown)}
+.ask-thread{margin-top:20px;display:none;flex-direction:column}
+.ask-thread.open{display:flex}
+.ask-q{align-self:flex-end;background:var(--brown);color:var(--cream);border-radius:18px 18px 4px 18px;padding:10px 16px;font-size:14px;max-width:85%}
+.ask-a{align-self:flex-start;background:var(--bg);border:1px solid var(--border);border-radius:18px 18px 18px 4px;padding:12px 16px;font-size:14px;line-height:1.65;margin-top:10px;max-width:92%}
+.ask-a .who{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:16px;color:var(--accent);margin-bottom:4px}
+.ask-founders .pills{margin-top:24px}
+@media(prefers-reduced-motion:reduce){
+  .flip-inner{transition:none}
+  .t-step{opacity:1;transform:none;transition:none}
+}
 /* blog */
 .blog-grid{margin-top:48px;display:grid;grid-template-columns:1fr;column-gap:32px;row-gap:48px}
 @media(min-width:640px){.blog-grid{grid-template-columns:1fr 1fr}}
@@ -598,20 +668,67 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
     <div class="eyebrow">The women behind Rivaah Box</div>
     <div class="divider"><span></span></div>
   </div>
-  <div class="two-col start">
-    <div class="stagger-imgs">
-      <img src="images/founders.jpg" alt="Mahek and Vanshika, founders of Rivaah Box">
-      <img src="images/founders-letter.jpg" alt="A letter from Mahek and Vanshika">
+  <div class="founder-cards">
+    <div class="flip-card" id="flipMahek" role="button" tabindex="0" aria-pressed="false" aria-label="Mahek, founder. Tap to know her favourites" onclick="flipCard(event,this)" onkeydown="flipKey(event,this)">
+      <div class="flip-inner">
+        <div class="flip-face flip-front">
+          <img src="images/mahek.jpg" alt="Mahek, founder of Rivaah Box">
+          <div class="veil"><h3>Mahek</h3><div class="role">Co-founder · Rivaah Box</div><span class="flip-hint">Tap to know me ↻</span></div>
+        </div>
+        <div class="flip-face flip-back">
+          <h3>Hi, I'm Mahek</h3>
+          <p class="story">One half of the hearts behind Rivaah Box. This brand was born from our love for thoughtful gestures, meaningful celebrations, and the little moments that become beautiful memories.</p>
+          <div class="fav-title">My favourites</div>
+          <div id="favMahek"></div>
+          <span class="flip-hint">Tap to flip back ↻</span>
+        </div>
+      </div>
     </div>
-    <div class="side-text">
-      <h3 class="founders-name">Mahek <span class="amp">&amp;</span> Vanshika</h3>
-      <div class="eyebrow">Two girls, one shared dream · From 9–5 to Rivaah Box</div>
-      <p class="para">We are the hearts behind Rivaah Box. This brand was born from our love for thoughtful gestures, meaningful celebrations, and the little moments that become beautiful memories.</p>
-      <p class="para">Every gift is thoughtfully curated and beautifully presented, with carefully chosen details that bring joy, warmth, and connection to life's special moments. Even our name carries that belief — Rivaah, a precious gift from God.</p>
-      <p class="para">Thank you for being here and supporting this dream. It truly means the world.</p>
-      <p class="xoxo">xoxo, Mahek &amp; Vanshika</p>
-      <div class="motto">Curated · Crafted · Cherished</div>
-      <div class="pills" style="margin-top:24px"><a href="https://www.instagram.com/p/DeUXIptE03T/" target="_blank" rel="noopener">See our story on Instagram ↗</a></div>
+    <div class="flip-card" id="flipVanshika" role="button" tabindex="0" aria-pressed="false" aria-label="Vanshika, founder. Tap to know her favourites" onclick="flipCard(event,this)" onkeydown="flipKey(event,this)">
+      <div class="flip-inner">
+        <div class="flip-face flip-front">
+          <img src="images/vanshika.jpg" alt="Vanshika, founder of Rivaah Box">
+          <div class="veil"><h3>Vanshika</h3><div class="role">Co-founder · Rivaah Box</div><span class="flip-hint">Tap to know me ↻</span></div>
+        </div>
+        <div class="flip-face flip-back">
+          <h3>Hi, I'm Vanshika</h3>
+          <p class="story">The other half of this dream. Every gift is thoughtfully curated and beautifully presented, with carefully chosen details that bring joy, warmth, and connection to life's special moments.</p>
+          <div class="fav-title">My favourites</div>
+          <div id="favVanshika"></div>
+          <span class="flip-hint">Tap to flip back ↻</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="founders-sign">xoxo, Mahek &amp; Vanshika<span class="motto" style="display:block">Curated · Crafted · Cherished</span></p>
+  <div class="pills founders-story-link"><a href="https://www.instagram.com/p/DeUXIptE03T/" target="_blank" rel="noopener">See our story on Instagram ↗</a></div>
+
+  <div class="journey">
+    <h3>Our Journey</h3>
+    <div class="eyebrow">Two girls, one shared dream</div>
+    <div class="timeline" id="journeyTimeline">
+      <div class="t-step"><span class="dot"></span><h4>The 9–5 days</h4><p>From 9–5 to Rivaah Box — two girls with one shared dream of building something of our own, made with love.</p></div>
+      <div class="t-step"><span class="dot"></span><h4>A shared dream</h4><p>This brand was born from our love for thoughtful gestures, meaningful celebrations, and the little moments that become beautiful memories.</p></div>
+      <div class="t-step"><span class="dot"></span><h4>Why “Rivaah”</h4><p>Even our name carries our belief — Rivaah, a precious gift from God. A gift. A memory. A ritual.</p></div>
+      <div class="t-step"><span class="dot"></span><h4>First shelves</h4><p>In November 2026, Rivaah Box found its first home on the shelves of Aakarshan Home Plus — our dream, out in the world.</p></div>
+      <div class="t-step"><span class="dot"></span><h4>Made for you</h4><p>Today we handcraft and customise candles for you — even recreating your Pinterest inspiration the Rivaah Box way — and deliver pan-India, right here on rivaahbox.in.</p></div>
+    </div>
+  </div>
+
+  <div class="ask-founders">
+    <h3>Ask Mahek &amp; Vanshika</h3>
+    <div class="eyebrow">Tap a question</div>
+    <div class="ask-box">
+      <div class="ask-chips" id="askChips"></div>
+      <div class="ask-thread" id="askThread" aria-live="polite">
+        <div class="ask-q" id="askQ"></div>
+        <div class="ask-a"><span class="who">Mahek &amp; Vanshika</span><span id="askA"></span></div>
+      </div>
+    </div>
+    <div class="pills">
+      <a href="https://www.instagram.com/rivaahbox/" target="_blank" rel="noopener">Instagram DM ↗</a>
+      <a href="https://wa.me/919587224746?text=Hi+Rivaah+Box" target="_blank" rel="noopener">WhatsApp ↗</a>
+      <a href="tel:+919587224746">Call us</a>
     </div>
   </div>
 </section>
@@ -914,6 +1031,7 @@ function toggleView(){listView=!listView;document.getElementById('viewToggle').t
 function renderAll(){
   document.getElementById('homeBest').innerHTML=PRODUCTS.filter(p=>p.best).map(bestCardHTML).join('');
   renderProducts();
+  renderFavourites();
 }
 function cartEntries(){
   return Object.entries(cart).map(([key,qty])=>{
@@ -1335,6 +1453,61 @@ updateReelArrows();refreshReelPlayback();
   },{passive:true});
   document.documentElement.addEventListener('mouseleave',()=>{reset(cur);cur=null});
 })();
+
+
+/* founders interactive: flip cards, favourites, journey, Q&A */
+function flipCard(e,el){
+  if(e.target.closest('button,a'))return;
+  el.classList.toggle('flipped');
+  el.setAttribute('aria-pressed',el.classList.contains('flipped')?'true':'false');
+}
+function flipKey(e,el){
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();flipCard(e,el)}
+}
+function favRowHTML(slug){
+  const p=bySlug(slug);if(!p)return'';
+  const key=p.colours?p.slug+':Pink':p.slug;
+  const qty=cart[key]||0;
+  const img=p.colours?'images/rangrez.jpg':'images/'+p.slug+'.jpg';
+  const note=p.colours?' · Pink':'';
+  return `<div class="fav-row"><img src="${img}" alt="${p.name} candle" loading="lazy"><div class="fav-info"><div class="fav-name">${p.name} <span class="hindi">(${p.hindi})</span></div><div class="fav-price">${inr(p.price)}${p.each?' each':''} + Shipping${note}</div></div><div class="fav-action">${actionHTML(p,key,qty)}</div></div>`;
+}
+function renderFavourites(){
+  const m=document.getElementById('favMahek'),v=document.getElementById('favVanshika');
+  if(m)m.innerHTML=['sunehra','gulnaar','chandan'].map(favRowHTML).join('');
+  if(v)v.innerHTML=['saanjh','rangrez','virasat'].map(favRowHTML).join('');
+}
+(function(){
+  const steps=document.querySelectorAll('.t-step');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){
+    steps.forEach(el=>el.classList.add('in'));return;
+  }
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.25});
+  steps.forEach(el=>io.observe(el));
+})();
+const FOUNDER_QA=[
+ {q:'Candle banana kaise shuru kiya?',a:'Hum dono ke liye ye ek shared dream tha — 9–5 se nikal kar kuch apna banana, jo dil se ho. Rivaah Box humari thoughtful gestures aur meaningful celebrations ke pyaar se shuru hua. Har candle haath se banti hai, taaki har gift ek memory ban jaye. 🕯️'},
+ {q:'Rivaah naam kyun?',a:'Rivaah ka matlab hai — a precious gift from God. Hum maante hain har gift sirf ek cheez nahi hota, woh ek memory hota hai, ek ritual hota hai. Isiliye hum kehte hain: A gift. A memory. A ritual.'},
+ {q:'Custom candle kaise banwayein?',a:'Bahut easy hai! Seen something you love on Pinterest? Share your inspiration with us and we\u2019ll recreate it the Rivaah Box way. Bas humein DM ya WhatsApp par apna idea bhejo — hum aapki requirement ke hisaab se customise kar denge.'},
+ {q:'Gift ke liye kaunsi candle best hai?',a:'Humare bestsellers hain Chandan, Sunehra aur Saanjh — ye teeno sabse zyada pasand ki jaati hain. Order karne ke liye DM us the candle name + PIN code for the total incl. Shipping, ya rivaahbox.in par add to cart kar lo. Hum pan-India deliver karte hain.'},
+ {q:'Bulk order hota hai kya?',a:'Haan, bilkul! Weddings, corporate aur return gifts ke liye bulk orders hote hain — 25–49 pieces par 15% off, 50–99 par 25% off, aur 100+ par 35% off (Shipping extra). Neeche Bulk section mein Get a Quote form hai, wahan se seedha WhatsApp par quote maang sakte ho.'}
+];
+let askTimer=null;
+function askFounder(i,btn){
+  document.querySelectorAll('#askChips button').forEach(b=>b.classList.remove('on'));
+  if(btn)btn.classList.add('on');
+  const thread=document.getElementById('askThread');
+  document.getElementById('askQ').textContent=FOUNDER_QA[i].q;
+  thread.classList.add('open');
+  const out=document.getElementById('askA');
+  clearInterval(askTimer);
+  const full=FOUNDER_QA[i].a;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){out.textContent=full;return}
+  out.textContent='';
+  let n=0;
+  askTimer=setInterval(()=>{n+=2;out.textContent=full.slice(0,n);if(n>=full.length)clearInterval(askTimer)},18);
+}
+document.getElementById('askChips').innerHTML=FOUNDER_QA.map((f,i)=>`<button type="button" onclick="askFounder(${i},this)">${f.q}</button>`).join('');
 
 /* mobile menu */
 function setMenu(open){
