@@ -227,7 +227,7 @@ section{padding-top:96px}
   .ceramics-hero p{max-width:1100px}.ceramics-hero p .intro-line{white-space:nowrap}
   .ceramic-teaser{max-width:920px}.ceramic-teaser p{max-width:840px}.ceramic-teaser p .intro-line{white-space:nowrap}
   .contact-italic{max-width:1100px;white-space:nowrap}
-  footer .custom{max-width:1100px}footer .custom .intro-line{white-space:nowrap}
+  footer .custom{max-width:960px;font-size:17.5px}footer .custom .intro-line{white-space:nowrap}
 }
 .toolbar{margin-top:40px;border-bottom:1px solid var(--border);padding-bottom:20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .toolbar input[type=search]{height:44px;border-radius:999px;background:var(--surface);border:1px solid var(--border);padding:0 16px;font-size:14px;font-family:inherit;color:var(--text);min-width:170px;flex:1}
@@ -646,12 +646,14 @@ section{padding-top:96px}
 .contact-block .label{margin-top:auto;padding-top:8px;font-size:11px;text-transform:uppercase;letter-spacing:.25em;color:var(--dim)}
 .contact-bulk{margin-top:56px}
 /* footer */
-footer{margin-top:96px;text-align:center}
+footer{margin:96px auto 0;max-width:960px;text-align:center}
 footer .tagline{margin-top:24px;color:var(--text)}
-footer .custom{margin:16px auto 0;max-width:512px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:18px}
+footer .custom{margin:16px auto 0;max-width:512px;padding:0 8px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:18px;line-height:1.55;text-wrap:balance}
 footer .small{margin-top:16px;font-size:12px;color:var(--dim)}
-.footer-nav{margin-top:32px;display:flex;flex-wrap:wrap;justify-content:center;column-gap:24px;row-gap:12px}
-.footer-nav a{font-size:11px;text-transform:uppercase;letter-spacing:.22em;color:var(--dim);text-decoration:none}
+.footer-nav{margin:32px auto 0;max-width:640px;display:flex;flex-wrap:wrap;justify-content:center;column-gap:24px;row-gap:12px}
+.footer-nav a{font-size:11px;text-transform:uppercase;letter-spacing:.22em;padding-left:.22em;color:var(--dim);text-decoration:none}
+footer .pills{justify-content:center}
+@media(max-width:767px){footer .custom{max-width:340px;font-size:17px}.footer-nav{max-width:340px;column-gap:18px}}
 /* cart drawer */
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:80;display:none}
 .overlay.open{display:block}
