@@ -299,11 +299,20 @@ section{padding-top:96px}
 @media(max-width:480px){.ceramics-hero{padding:52px 20px 46px}.ceramic-care{padding:42px 20px 38px}}
 @media(prefers-reduced-motion:reduce){.ceramic-step.will-reveal{opacity:1;transform:none;transition:none}}
 /* candles tab rich sections */
-.candles-crosslink{margin-top:52px;text-align:center;font-size:16px;color:var(--dim)}
+.candles-crosslink{margin-top:30px;text-align:center;font-size:16px;color:var(--dim)}
 .candles-crosslink a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(205,169,106,.55);padding-bottom:2px;white-space:nowrap}
 .candles-crosslink a:hover{color:var(--text)}
 @media(min-width:1024px){.candles-why .ceramic-step h3{font-size:20px;white-space:nowrap}}
 @media(max-width:480px){.candles-crosslink a{white-space:normal}}
+/* merged Why + How, after the catalog so products come first on phone */
+.candles-way{margin-top:76px;text-align:center;padding:52px 28px 48px;border:1px solid var(--border);border-radius:24px;background:radial-gradient(ellipse 72% 100% at 50% 0%,rgba(205,169,106,.14),transparent 70%),var(--surface)}
+.candles-way h2{font-size:36px;line-height:1.25}
+@media(min-width:640px){.candles-way h2{font-size:42px}}
+.candles-way .eyebrow{margin-top:10px}
+.candles-way-label{margin-top:42px;font-size:11px;text-transform:uppercase;letter-spacing:.32em;text-indent:.32em;color:var(--accent)}
+.candles-way .wax-why,.candles-way .ceramic-steps{margin-top:22px}
+.candles-way .ceramic-step{background:var(--bg)}
+@media(max-width:480px){.candles-way{margin-top:56px;padding:40px 18px 36px}}
 
 /* testimonials */
 .testimonials{margin-top:76px;text-align:center}
@@ -948,10 +957,18 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
     <div class="marquee ceramics-ribbon" aria-label="Handcrafted Candles, Customisation Available, Pinterest Inspiration Recreated, Bulk and Wedding Gifting, Pan-India Delivery, Made with Love">
       <div class="marquee-track"><div class="marquee-group"><span>Handcrafted Candles</span><i>✦</i><span>Customisation Available</span><i>✦</i><span>Pinterest Inspiration Recreated</span><i>✦</i><span>Bulk &amp; Wedding Gifting</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>Made with Love</span><i>✦</i><span>Handcrafted Candles</span><i>✦</i><span>Customisation Available</span><i>✦</i><span>Pinterest Inspiration Recreated</span><i>✦</i><span>Bulk &amp; Wedding Gifting</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>Made with Love</span><i>✦</i></div><div class="marquee-group" aria-hidden="true"><span>Handcrafted Candles</span><i>✦</i><span>Customisation Available</span><i>✦</i><span>Pinterest Inspiration Recreated</span><i>✦</i><span>Bulk &amp; Wedding Gifting</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>Made with Love</span><i>✦</i><span>Handcrafted Candles</span><i>✦</i><span>Customisation Available</span><i>✦</i><span>Pinterest Inspiration Recreated</span><i>✦</i><span>Bulk &amp; Wedding Gifting</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>Made with Love</span><i>✦</i></div></div>
     </div>
-    <div class="ceramic-story">
-      <h2>Why Our Candles</h2>
-      <div class="eyebrow">Made slowly, given gladly</div>
+    <p class="candles-crosslink">Looking for candles in ceramic? <a href="#products-ceramic-candles" onclick="return goProducts('ceramic-candles')">Explore Ceramics →</a></p>
+  <div class="toolbar">
+    <input type="search" id="search" placeholder="Search candles…" oninput="renderProducts()">
+    <button class="view-toggle" id="viewToggle" onclick="toggleView()">Clean list view</button>
+    <div class="filters" id="filters"></div>
+  </div>
+  <div id="catalog"></div>
+    <div class="candles-way">
+      <h2>The Rivaah Box Way</h2>
+      <div class="eyebrow">Why Our Candles · How They Are Made</div>
       <div class="divider"><span></span></div>
+      <div class="candles-way-label">Why our candles</div>
       <div class="wax-why candles-why">
         <div class="ceramic-step">
           <div class="spark" aria-hidden="true">✦</div>
@@ -974,11 +991,7 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
           <p>Customised for your occasion, colours and inspiration.</p>
         </div>
       </div>
-    </div>
-    <div class="ceramic-story">
-      <h2>How They Are Made</h2>
-      <div class="eyebrow">From melted wax to your home</div>
-      <div class="divider"><span></span></div>
+      <div class="candles-way-label">How they are made</div>
       <div class="ceramic-steps">
         <div class="ceramic-step">
           <div class="spark" aria-hidden="true">✦</div>
@@ -997,13 +1010,6 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
         </div>
       </div>
     </div>
-    <p class="candles-crosslink">Looking for candles in ceramic? <a href="#products-ceramic-candles" onclick="return goProducts('ceramic-candles')">Explore Ceramics →</a></p>
-  <div class="toolbar">
-    <input type="search" id="search" placeholder="Search candles…" oninput="renderProducts()">
-    <button class="view-toggle" id="viewToggle" onclick="toggleView()">Clean list view</button>
-    <div class="filters" id="filters"></div>
-  </div>
-  <div id="catalog"></div>
     <div class="ceramic-care">
       <h2>A Little Care, A Longer Glow</h2>
       <div class="eyebrow">For every Rivaah Box candle</div>
