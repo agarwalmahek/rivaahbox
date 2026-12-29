@@ -40,8 +40,8 @@ nav a:hover{color:var(--cream)}
 .drop-panel a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .drop-panel .d-title{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.22em;color:var(--cream)}
 .drop-panel .d-sub{display:block;margin-top:3px;font-size:11.5px;line-height:1.4;white-space:nowrap;color:rgba(239,223,207,.62)}
-#ceramic-designs,#ceramic-candles{scroll-margin-top:118px}
-@media(max-width:767px){#ceramic-designs,#ceramic-candles{scroll-margin-top:138px}}
+#ceramic-designs,#ceramic-candles,#waxPanel{scroll-margin-top:118px}
+@media(max-width:767px){#ceramic-designs,#ceramic-candles,#waxPanel{scroll-margin-top:138px}}
 @media(max-width:1023px){.nav-drop>a .chev{display:none}}
 .logo-dip{position:absolute;left:50%;bottom:0;transform:translate(-50%,50%);width:84px;height:84px;background:var(--brown);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 22px rgba(61,46,35,.28);z-index:2}
 .logo-dip img{height:44px;width:auto}
@@ -230,8 +230,11 @@ section{padding-top:96px}
 .product-tabs button{white-space:nowrap;min-height:44px;padding:10px 34px;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--dim);font-family:inherit;font-size:14px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .25s ease,color .25s ease}
 .product-tabs button.on{background:var(--accent);color:var(--on-accent)}
 .product-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media(max-width:480px){.product-tabs{width:100%}.product-tabs button{flex:1;padding:10px 12px;font-size:13px}}
-.ceramics-panel{margin-top:8px}
+@media(max-width:480px){.product-tabs{width:100%}.product-tabs button{flex:1;padding:10px 6px;font-size:11px;letter-spacing:.08em}}
+.ceramics-panel,.wax-panel{margin-top:8px}
+.wax-why{margin-top:40px;display:grid;grid-template-columns:1fr;gap:20px;text-align:center}
+@media(min-width:640px){.wax-why{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.wax-why{grid-template-columns:repeat(4,1fr)}}
 .coming-card{margin:36px auto 0;max-width:560px;text-align:center;padding:52px 28px;border:1px solid var(--border);border-radius:24px;background:radial-gradient(ellipse 70% 90% at 50% 0%,rgba(205,169,106,.16),transparent 70%),var(--surface)}
 .coming-card .spark{color:var(--accent);font-size:20px;letter-spacing:.6em;text-indent:.6em}
 .coming-card h3{margin-top:16px;font-size:30px}
@@ -665,6 +668,7 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
       <a href="#products-candles" role="menuitem" onclick="return goProducts('candles')"><span class="d-title">Candles</span><span class="d-sub">Handcrafted candles for gifting</span></a>
       <a href="#products-ceramic-candles" role="menuitem" onclick="return goProducts('ceramic-candles')"><span class="d-title">Ceramic Candles</span><span class="d-sub">Poured into ceramic, made to stay</span></a>
       <a href="#products-ceramics" role="menuitem" onclick="return goProducts('ceramics')"><span class="d-title">Ceramics</span><span class="d-sub">Ceramic designs, made to be kept</span></a>
+      <a href="#products-wax-sachets" role="menuitem" onclick="return goProducts('wax-sachets')"><span class="d-title">Wax Sachets</span><span class="d-sub">Fragrance without the flame</span></a>
     </span></span><a href="#customization">Customization</a></nav>
     <a class="logo-dip" href="#home" aria-label="Rivaah Box home"><img src="images/rivaahbox-logo-mark.jpg" alt="Rivaah Box"></a>
     <div class="header-right">
@@ -683,6 +687,7 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
     <a class="sub" href="#products-candles" onclick="return goProducts('candles')">Candles</a>
     <a class="sub" href="#products-ceramic-candles" onclick="return goProducts('ceramic-candles')">Ceramic Candles</a>
     <a class="sub" href="#products-ceramics" onclick="return goProducts('ceramics')">Ceramics</a>
+    <a class="sub" href="#products-wax-sachets" onclick="return goProducts('wax-sachets')">Wax Sachets</a>
     <a href="#customization" onclick="closeMenu()">Customization</a>
     <a href="#founders" onclick="closeMenu()">Founders</a>
     <a href="#blog" onclick="closeMenu()">Blog</a>
@@ -772,13 +777,14 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
 <section id="products">
   <div class="section-head">
     <h2>Our Products</h2>
-    <div class="eyebrow">Candles &amp; Ceramics</div>
+    <div class="eyebrow">Candles, Ceramics &amp; Wax Sachets</div>
     <div class="divider"><span></span></div>
   </div>
   <p class="products-intro">DM us the candle name + PIN code for the total incl. Shipping. We deliver pan-India.<br><br>Seen something you love on Pinterest? Share your inspiration with us and we'll recreate it the Rivaah Box way.<br>DM us to discuss your custom order.</p>
   <div class="product-tabs" role="tablist" aria-label="Product collections">
     <button type="button" role="tab" id="tabCandles" class="on" aria-selected="true" aria-controls="candlesPanel" onclick="setProductTab('candles')">Candles</button>
     <button type="button" role="tab" id="tabCeramics" aria-selected="false" aria-controls="ceramicsPanel" onclick="setProductTab('ceramics')">Ceramics</button>
+    <button type="button" role="tab" id="tabWax" aria-selected="false" aria-controls="waxPanel" onclick="setProductTab('wax')">Wax Sachets</button>
   </div>
   <div id="candlesPanel" role="tabpanel" aria-labelledby="tabCandles">
   <div class="toolbar">
@@ -864,6 +870,121 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
       <div class="pills">
         <a href="https://www.instagram.com/rivaahbox/" target="_blank" rel="noopener">Instagram DM ↗</a>
         <a href="https://wa.me/919587224746?text=Hi+Rivaah+Box%2C+please+tell+me+about+your+ceramics" target="_blank" rel="noopener">WhatsApp ↗</a>
+        <a href="tel:+919587224746">Call us</a>
+      </div>
+    </div>
+  </div>
+  <div id="waxPanel" class="wax-panel" role="tabpanel" aria-labelledby="tabWax" hidden>
+    <!-- Wax Sachets hero: add owner's wax sachet photo here when available -->
+    <div class="ceramics-hero">
+      <div class="spark" aria-hidden="true">✦ ✦ ✦</div>
+      <h2>Wax Sachets</h2>
+      <div class="eyebrow">FRAGRANCE, WITHOUT THE FLAME</div>
+      <div class="divider"><span></span></div>
+      <p>Scented wax ornaments with fragrance and botanicals, made to freshen the small spaces a candle cannot reach — wardrobes, drawers and linens.</p>
+    </div>
+    <div class="marquee ceramics-ribbon" aria-label="Flame-Free Fragrance, Wardrobes and Drawers, Handcrafted Wax Sachets, Pan-India Delivery, A Gift. A Memory. A Ritual.">
+      <div class="marquee-track"><div class="marquee-group"><span>Flame-Free Fragrance</span><i>✦</i><span>Wardrobes &amp; Drawers</span><i>✦</i><span>Handcrafted Wax Sachets</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>A Gift. A Memory. A Ritual.</span><i>✦</i><span>Flame-Free Fragrance</span><i>✦</i><span>Wardrobes &amp; Drawers</span><i>✦</i><span>Handcrafted Wax Sachets</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>A Gift. A Memory. A Ritual.</span><i>✦</i></div><div class="marquee-group" aria-hidden="true"><span>Flame-Free Fragrance</span><i>✦</i><span>Wardrobes &amp; Drawers</span><i>✦</i><span>Handcrafted Wax Sachets</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>A Gift. A Memory. A Ritual.</span><i>✦</i><span>Flame-Free Fragrance</span><i>✦</i><span>Wardrobes &amp; Drawers</span><i>✦</i><span>Handcrafted Wax Sachets</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>A Gift. A Memory. A Ritual.</span><i>✦</i></div></div>
+    </div>
+    <div class="ceramic-story">
+      <h2>Why Wax Sachets</h2>
+      <div class="eyebrow">A quieter kind of fragrance</div>
+      <div class="divider"><span></span></div>
+      <div class="wax-why">
+        <div class="ceramic-step">
+          <div class="spark" aria-hidden="true">✦</div>
+          <h3>No Flame, No Worry</h3>
+          <p>Fragrance for the places a lit candle should never go — inside wardrobes, drawers and linen shelves.</p>
+        </div>
+        <div class="ceramic-step">
+          <div class="spark" aria-hidden="true">✦</div>
+          <h3>Long-Lasting Aroma</h3>
+          <p>The scent releases slowly from the wax, so a small space stays gently fragrant day after day.</p>
+        </div>
+        <div class="ceramic-step">
+          <div class="spark" aria-hidden="true">✦</div>
+          <h3>Pretty, Not Plastic</h3>
+          <p>A decorative, eco-friendlier alternative to traditional air fresheners — made to be seen, not hidden.</p>
+        </div>
+        <div class="ceramic-step">
+          <div class="spark" aria-hidden="true">✦</div>
+          <h3>Made for Gifting</h3>
+          <p>Small, thoughtful and easy to love — lovely on their own, and perfect as return gifts too.</p>
+        </div>
+      </div>
+    </div>
+    <div class="ceramic-story">
+      <h2>How They Are Made</h2>
+      <div class="eyebrow">From melted wax to wardrobe</div>
+      <div class="divider"><span></span></div>
+      <div class="ceramic-steps">
+        <div class="ceramic-step">
+          <div class="spark" aria-hidden="true">✦</div>
+          <h3>Melted &amp; Scented</h3>
+          <p>Wax is melted slowly and blended with fragrance, so the scent runs right through every piece.</p>
+        </div>
+        <div class="ceramic-step">
+          <div class="spark" aria-hidden="true">✦</div>
+          <h3>Poured &amp; Decorated</h3>
+          <p>Each sachet is poured by hand and finished with botanicals placed one by one.</p>
+        </div>
+        <div class="ceramic-step">
+          <div class="spark" aria-hidden="true">✦</div>
+          <h3>Set &amp; Finished</h3>
+          <p>Left to set and cure, then finished by hand — ready to hang or tuck away.</p>
+        </div>
+      </div>
+    </div>
+    <div class="ceramic-story">
+      <h2>How to Use Them</h2>
+      <div class="eyebrow">Hang, tuck, enjoy</div>
+      <div class="divider"><span></span></div>
+      <div class="ceramic-steps">
+        <div class="ceramic-step">
+          <div class="spark" aria-hidden="true">✦</div>
+          <h3>Hang in the Wardrobe</h3>
+          <p>Hang one among your clothes and let the fragrance settle softly into the space.</p>
+        </div>
+        <div class="ceramic-step">
+          <div class="spark" aria-hidden="true">✦</div>
+          <h3>Tuck into Drawers</h3>
+          <p>Slip one into a drawer or between folded linens for a gentle scent every time you open it.</p>
+        </div>
+        <div class="ceramic-step">
+          <div class="spark" aria-hidden="true">✦</div>
+          <h3>How Long It Lasts</h3>
+          <p>The fragrance typically lasts around 4–8 weeks, depending on the size of the space and how warm it gets.</p>
+        </div>
+      </div>
+    </div>
+    <div id="waxCatalog"></div>
+    <div class="ceramic-care">
+      <h2>A Little Care, A Longer Scent</h2>
+      <div class="eyebrow">For wax sachets</div>
+      <div class="divider"><span></span></div>
+      <div class="ceramic-care-grid">
+        <div class="ceramic-care-item">
+          <div class="spark" aria-hidden="true">✦</div>
+          <h3>Away from Sun &amp; Heat</h3>
+          <p>Keep your sachet away from direct sunlight and heat, so the wax stays firm and the scent lasts.</p>
+        </div>
+        <div class="ceramic-care-item">
+          <div class="spark" aria-hidden="true">✦</div>
+          <h3>Mind Delicate Fabrics</h3>
+          <p>Avoid resting it directly on delicate fabric — hang it nearby or keep a layer between.</p>
+        </div>
+        <div class="ceramic-care-item">
+          <div class="spark" aria-hidden="true">✦</div>
+          <h3>When the Scent Fades</h3>
+          <p>Ask us — we will happily suggest how to enjoy your sachet for longer.</p>
+        </div>
+      </div>
+    </div>
+    <div class="ceramics-cta">
+      <p class="lead">Want to be the first to know when wax sachets arrive?</p>
+      <div class="pills">
+        <a href="https://www.instagram.com/rivaahbox/" target="_blank" rel="noopener">Instagram DM ↗</a>
+        <a href="https://wa.me/919587224746?text=Hi+Rivaah+Box%2C+please+tell+me+about+your+wax+sachets" target="_blank" rel="noopener">WhatsApp ↗</a>
         <a href="tel:+919587224746">Call us</a>
       </div>
     </div>
@@ -1205,8 +1326,9 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
 <script>
 const WA='919587224746';
 /* Add future ceramic products to PRODUCTS with type:'Ceramic Design' (empty pieces)
-   or type:'Ceramic Candle'. They will render as cards under Ceramics with Add to Cart,
-   and appear in the bulk quote list automatically. Image: images/<slug>.jpg */
+   or type:'Ceramic Candle', and wax sachets with type:'Wax Sachet'. They will render
+   as cards under their tab with Add to Cart, and appear in the bulk quote list
+   automatically. Image: images/<slug>.jpg */
 const PRODUCTS=[
 {name:'Chandan',hindi:'चंदन',slug:'chandan',type:'Wooden Jar',price:599,best:true,desc:'The first Rivaah Box creation, warm and handcrafted.',url:'https://www.instagram.com/p/DepVSUCzWij/'},
 {name:'Sunehra',hindi:'सुनहरा',slug:'sunehra',type:'Tin',price:1499,best:true,desc:'A golden glow for your most beautiful moments.',url:'https://www.instagram.com/p/Der0EgaTmg5/'},
@@ -1237,6 +1359,8 @@ const CERAMIC_CATS=[
  {type:'Ceramic Candle',title:'Ceramic Candles',coming:'Our candles, poured into ceramic — a vessel that stays with you long after the flame has finished.'}
 ];
 const isCeramic=p=>CERAMIC_CATS.some(c=>c.type===p.type);
+const isWax=p=>p.type==='Wax Sachet';
+const isNonCandle=p=>isCeramic(p)||isWax(p);
 let activeTab='candles';
 let activeFilter='Bestsellers', listView=false, rangrezColour='Pink';
 let cart={};
@@ -1267,7 +1391,7 @@ function cardHTML(p){
       <button class="arrow next" ${idx===p.colours.length-1?'disabled':''} onclick="stepColour(1)" aria-label="Next colour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
       <div class="dots">${p.colours.map(c=>`<span class="${c===rangrezColour?'on':''}" onclick="setColour('${c}')"></span>`).join('')}</div></div>`;
   }else{
-    photo=`<div class="photo">${p.best?'<span class="tag">Bestseller</span>':''}<img src="images/${p.slug}.jpg" alt="${p.name}${p.type==='Ceramic Design'?'':' candle'}" loading="lazy"></div>`;
+    photo=`<div class="photo">${p.best?'<span class="tag">Bestseller</span>':''}<img src="images/${p.slug}.jpg" alt="${p.name}${(p.type==='Ceramic Design'||p.type==='Wax Sachet')?'':' candle'}" loading="lazy"></div>`;
   }
   const chips=p.colours?`<div class="colour-label">Colour</div><div class="chips">${p.colours.map(c=>{const n=cart[p.slug+':'+c]||0;return `<button class="chip ${c===rangrezColour?'on':''}" onclick="setColour('${c}')"><span class="dot" style="background:${COLOUR_DOTS[c]}"></span>${c}${n?`<span class="n">${n}</span>`:''}</button>`}).join('')}</div>`:'';
   return `<article class="card">${photo}<div class="card-body">
@@ -1310,13 +1434,13 @@ function renderProducts(){
   const wrap=document.getElementById('catalog');
   wrap.className=listView?'list-view':'';
   if(q){
-    const hits=PRODUCTS.filter(p=>!isCeramic(p)&&(p.name+' '+(p.hindi||'')+' '+p.type).toLowerCase().includes(q));
+    const hits=PRODUCTS.filter(p=>!isNonCandle(p)&&(p.name+' '+(p.hindi||'')+' '+p.type).toLowerCase().includes(q));
     wrap.innerHTML=hits.length?(listView?`<div class="grid">${hits.map(listRowHTML).join('')}</div>`:`<div class="grid">${hits.map(cardHTML).join('')}</div>`):'<p style="text-align:center;color:var(--dim);margin-top:40px">No candles found. DM, WhatsApp or call us — we customise too.</p>';
     return;
   }
   if(activeFilter==='Bestsellers'){
     const render=listView?listRowHTML:cardHTML;
-    let html=`<div class="cat-title"><span class="diamond"></span><h2>Bestsellers</h2><span class="diamond"></span></div><div class="grid">${PRODUCTS.filter(p=>p.best&&!isCeramic(p)).map(render).join('')}</div>`;
+    let html=`<div class="cat-title"><span class="diamond"></span><h2>Bestsellers</h2><span class="diamond"></span></div><div class="grid">${PRODUCTS.filter(p=>p.best&&!isNonCandle(p)).map(render).join('')}</div>`;
     ['Glass Jar','Mould','Tea Light','Tin','Wooden Jar'].forEach(cat=>{
       html+=`<div class="cat-title"><span class="diamond"></span><h2>${cat} Candles</h2><span class="diamond"></span></div><div class="grid">${PRODUCTS.filter(p=>p.type===cat).map(render).join('')}</div>`;
     });
@@ -1337,29 +1461,42 @@ function renderCeramics(){
     return `<div class="cat-title" id="${cid}"><span class="diamond"></span><h2>${c.title}</h2><span class="diamond"></span></div>${body}`;
   }).join('');
 }
+function renderWax(){
+  const wrap=document.getElementById('waxCatalog');
+  if(!wrap)return;
+  const items=PRODUCTS.filter(p=>isWax(p));
+  const body=items.length
+    ?`<div class="grid">${items.map(cardHTML).join('')}</div>`
+    :`<div class="coming-card"><div class="spark">✦ ✦ ✦</div><h3>Coming Soon</h3><p>Handcrafted wax sachets are on their way — flame-free fragrance for your wardrobes, drawers and linens.</p></div>`;
+  wrap.innerHTML=`<div class="cat-title" id="wax-sachets"><span class="diamond"></span><h2>Wax Sachets</h2><span class="diamond"></span></div>${body}`;
+}
 function setProductTab(tab){
   activeTab=tab;
-  const candles=tab==='candles';
-  document.getElementById('candlesPanel').hidden=!candles;
-  document.getElementById('ceramicsPanel').hidden=candles;
-  const tc=document.getElementById('tabCandles'),tk=document.getElementById('tabCeramics');
-  tc.classList.toggle('on',candles);tk.classList.toggle('on',!candles);
-  tc.setAttribute('aria-selected',candles);tk.setAttribute('aria-selected',!candles);
-  if(!candles)renderCeramics();
+  const panels={candles:'candlesPanel',ceramics:'ceramicsPanel',wax:'waxPanel'};
+  const tabs={candles:'tabCandles',ceramics:'tabCeramics',wax:'tabWax'};
+  Object.keys(panels).forEach(k=>{
+    document.getElementById(panels[k]).hidden=k!==tab;
+    const t=document.getElementById(tabs[k]);
+    t.classList.toggle('on',k===tab);
+    t.setAttribute('aria-selected',k===tab);
+  });
+  if(tab==='ceramics')renderCeramics();
+  if(tab==='wax')renderWax();
 }
 function goCeramics(){
   setProductTab('ceramics');
   document.getElementById('products').scrollIntoView({behavior:'smooth'});
 }
 /* Our Products dropdown + mobile sub-options */
-const PRODUCT_HASHES={'#products-candles':'candles','#products-ceramic-candles':'ceramic-candles','#products-ceramics':'ceramics'};
+const PRODUCT_HASHES={'#products-candles':'candles','#products-ceramic-candles':'ceramic-candles','#products-ceramics':'ceramics','#products-wax-sachets':'wax-sachets'};
 function goProducts(kind,push){
-  setProductTab(kind==='candles'?'candles':'ceramics');
+  setProductTab(kind==='candles'?'candles':kind==='wax-sachets'?'wax':'ceramics');
   if(push!==false){try{history.pushState(null,'','#products-'+kind)}catch(e){}}
   closeDrop();closeMenu();
   const ae=document.activeElement;
   if(ae&&ae.closest&&ae.closest('#productsDrop'))ae.blur();
   const target=kind==='candles'?document.getElementById('products')
+    :kind==='wax-sachets'?document.getElementById('waxPanel')
     :document.getElementById(kind==='ceramic-candles'?'ceramic-candles':'ceramic-designs');
   requestAnimationFrame(()=>{if(target)target.scrollIntoView({behavior:'smooth'})});
   return false;
@@ -1409,6 +1546,7 @@ function renderAll(){
   document.getElementById('homeBest').innerHTML=PRODUCTS.filter(p=>p.best).map(bestCardHTML).join('');
   renderProducts();
   renderCeramics();
+  renderWax();
   renderFavourites();
 }
 function cartEntries(){
