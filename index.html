@@ -292,6 +292,44 @@ section{padding-top:96px}
 .candles-crosslink a:hover{color:var(--text)}
 @media(min-width:1024px){.candles-why .ceramic-step h3{font-size:20px;white-space:nowrap}}
 @media(max-width:480px){.candles-crosslink a{white-space:normal}}
+
+/* testimonials */
+.testimonials{margin-top:76px;text-align:center}
+.testimonials h2{font-size:36px;line-height:1.2}
+.testimonials .eyebrow{margin-top:10px}
+.testi-viewport{margin-top:36px;overflow:hidden;outline:none;cursor:grab;touch-action:pan-y;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.testi-viewport:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:24px}
+.testi-viewport.dragging{cursor:grabbing}
+.testi-track{display:flex;gap:24px;align-items:stretch;will-change:transform;transition:transform .65s cubic-bezier(.22,.8,.24,1)}
+.testi-viewport.dragging .testi-track{transition:none}
+.testi-card{flex:0 0 min(620px,72%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:44px 48px 40px;border:1px solid var(--border);border-radius:24px;background:radial-gradient(ellipse 75% 100% at 50% 0%,rgba(205,169,106,.16),transparent 72%),var(--surface);opacity:.38;transform:scale(.94);transition:opacity .55s ease,transform .55s ease,border-color .55s ease;user-select:none;-webkit-user-select:none}
+.testi-card.is-side{opacity:.55;cursor:pointer}
+.testi-card.is-active{opacity:1;transform:scale(1);border-color:rgba(205,169,106,.55);box-shadow:0 24px 48px rgba(0,0,0,.32),0 0 42px rgba(255,176,92,.08)}
+.testi-stars{color:var(--accent);font-size:17px;letter-spacing:.28em;line-height:1;text-indent:.28em}
+.testi-quote{margin-top:24px;min-height:calc(3*1.55em);display:flex;align-items:center;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:26px;line-height:1.55;color:var(--text)}
+.testi-name{margin-top:26px;font-family:'Cormorant Garamond',Georgia,serif;font-size:23px;line-height:1.2;color:var(--cream)}
+.testi-context{margin-top:7px;font-size:10.5px;text-transform:uppercase;letter-spacing:.28em;color:var(--dim)}
+.testi-controls{margin-top:28px;display:flex;align-items:center;justify-content:center;gap:22px}
+.testi-arrow{width:44px;height:44px;border-radius:50%;border:1px solid rgba(205,169,106,.55);background:transparent;color:var(--cream);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .25s ease,border-color .25s ease}
+.testi-arrow:hover{background:var(--brown);border-color:var(--accent)}
+.testi-arrow:focus-visible,.testi-dot:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.testi-arrow svg{width:18px;height:18px}
+.testi-dots{display:flex;align-items:center;gap:8px}
+.testi-dot{width:8px;height:8px;padding:0;border:none;border-radius:999px;background:rgba(179,160,138,.45);cursor:pointer;transition:width .35s ease,background .35s ease}
+.testi-dot.on{width:24px;background:var(--accent)}
+@media(max-width:767px){
+  .testimonials{margin-top:64px}
+  .testimonials h2{font-size:32px}
+  .testi-viewport{margin-top:30px;-webkit-mask-image:none;mask-image:none}
+  .testi-track{gap:16px}
+  .testi-card{flex-basis:min(520px,88%);padding:38px 26px 34px}
+  .testi-quote{font-size:23px;min-height:calc(5*1.5em);line-height:1.5}
+  .testi-controls{gap:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .testi-track,.testi-card,.testi-dot{transition:none}
+}
+
 .ceramic-teaser{margin:64px auto 0;max-width:760px;text-align:center;padding:48px 28px;border:1px solid var(--border);border-radius:24px;background:radial-gradient(ellipse 70% 100% at 50% 0%,rgba(205,169,106,.15),transparent 70%),var(--surface)}
 .ceramic-teaser h2{font-size:32px}
 .ceramic-teaser .eyebrow{margin-top:10px}
@@ -790,6 +828,72 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
       <div class="reel-card" data-reel="26" onclick="openReel(26)" role="button" aria-label="Play reel: Every gift tells a story"><div class="reel-media"><video muted loop playsinline preload="none" poster="reels/DbEE8t1zbaN.jpg" data-src="reels/preview/DbEE8t1zbaN.mp4"></video><div class="reel-play"><span>▶</span></div><span class="reel-expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></span><button class="reel-mute" onclick="toggleReelMute(event,26)" aria-label="Unmute reel: Every gift tells a story"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg></button></div><div class="reel-title">Every gift tells a story</div></div>
       </div>
       <button class="reels-arrow next" id="reelsNext" onclick="scrollReels(1)" aria-label="Scroll reels forward"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+    </div>
+  </div>
+
+  <div class="testimonials" id="testimonials">
+    <h2>Loved, Light by Light</h2>
+    <div class="eyebrow">From our customers</div>
+    <div class="divider"><span></span></div>
+    <div class="testi-viewport" id="testiViewport" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Customer reviews. Use left and right arrow keys to browse.">
+      <div class="testi-track" id="testiTrack">
+        <article class="testi-card" role="group" aria-roledescription="review" aria-label="1 of 7: Prince Mittal">
+          <div class="testi-stars" role="img" aria-label="Rated 5 out of 5">★★★★★</div>
+          <blockquote class="testi-quote">“Received the candle exactly how it is represented on the website — premium finish, and the whole room got scented within minutes.”</blockquote>
+          <div class="testi-name">Prince Mittal</div>
+          <div class="testi-context">Ordered 9 pieces</div>
+        </article>
+        <article class="testi-card" role="group" aria-roledescription="review" aria-label="2 of 7: Keerath">
+          <div class="testi-stars" role="img" aria-label="Rated 5 out of 5">★★★★★</div>
+          <blockquote class="testi-quote">“Ordered for in-laws' anniversary and everyone asked where it was from. The glow is so warm and calming.”</blockquote>
+          <div class="testi-name">Keerath</div>
+          <div class="testi-context">Chandan</div>
+        </article>
+        <article class="testi-card" role="group" aria-roledescription="review" aria-label="3 of 7: Anita Agarwal">
+          <div class="testi-stars" role="img" aria-label="Rated 5 out of 5">★★★★★</div>
+          <blockquote class="testi-quote">“Beautiful finish, no tunnelling at all. It looks as lovely unlit as it does lit.”</blockquote>
+          <div class="testi-name">Anita Agarwal</div>
+          <div class="testi-context">Sunehra</div>
+        </article>
+        <article class="testi-card" role="group" aria-roledescription="review" aria-label="4 of 7: Ritu Taneja">
+          <div class="testi-stars" role="img" aria-label="Rated 5 out of 5">★★★★★</div>
+          <blockquote class="testi-quote">“Customised exactly like the Pinterest photo I shared. They understood every little detail.”</blockquote>
+          <div class="testi-name">Ritu Taneja</div>
+          <div class="testi-context">Custom order</div>
+        </article>
+        <article class="testi-card" role="group" aria-roledescription="review" aria-label="5 of 7: Saba Anwar">
+          <div class="testi-stars" role="img" aria-label="Rated 5 out of 5">★★★★★</div>
+          <blockquote class="testi-quote">“My go-to for return gifts now. Elegant, handmade and always delivered on time.”</blockquote>
+          <div class="testi-name">Saba Anwar</div>
+          <div class="testi-context">Bulk order</div>
+        </article>
+        <article class="testi-card" role="group" aria-roledescription="review" aria-label="6 of 7: Rudresh Labh">
+          <div class="testi-stars" role="img" aria-label="Rated 5 out of 5">★★★★★</div>
+          <blockquote class="testi-quote">“Bought one for my desk, ended up ordering three more for home. Worth every rupee.”</blockquote>
+          <div class="testi-name">Rudresh Labh</div>
+          <div class="testi-context">Virasat</div>
+        </article>
+        <article class="testi-card" role="group" aria-roledescription="review" aria-label="7 of 7: Mushkan Shaw">
+          <div class="testi-stars" role="img" aria-label="Rated 5 out of 5">★★★★★</div>
+          <blockquote class="testi-quote">“The tulip design is stunning. It made my evening corner feel like a little ritual.”</blockquote>
+          <div class="testi-name">Mushkan Shaw</div>
+          <div class="testi-context">Gulnaar</div>
+        </article>
+      </div>
+    </div>
+    <noscript><style>.testi-viewport{overflow-x:auto}.testi-card{opacity:1;transform:none}</style></noscript>
+    <div class="testi-controls">
+      <button class="testi-arrow" id="testiPrev" type="button" aria-label="Previous review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="testi-dots" id="testiDots">
+        <button class="testi-dot" type="button" data-testi-dot="0" aria-label="Show review 1: Prince Mittal"></button>
+        <button class="testi-dot" type="button" data-testi-dot="1" aria-label="Show review 2: Keerath"></button>
+        <button class="testi-dot" type="button" data-testi-dot="2" aria-label="Show review 3: Anita Agarwal"></button>
+        <button class="testi-dot" type="button" data-testi-dot="3" aria-label="Show review 4: Ritu Taneja"></button>
+        <button class="testi-dot" type="button" data-testi-dot="4" aria-label="Show review 5: Saba Anwar"></button>
+        <button class="testi-dot" type="button" data-testi-dot="5" aria-label="Show review 6: Rudresh Labh"></button>
+        <button class="testi-dot" type="button" data-testi-dot="6" aria-label="Show review 7: Mushkan Shaw"></button>
+      </div>
+      <button class="testi-arrow" id="testiNext" type="button" aria-label="Next review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
     </div>
   </div>
 </section>
@@ -1832,7 +1936,7 @@ const POSTS=[
 {slug:'one-gift-many-little-rituals',t:'One gift, many little rituals',c:'Gifting',ph:'Made with Love',b:'Candles, ceramics and wax sachets, customised around your occasion and your inspiration.',m:'Seen something you love on Pinterest? Share your inspiration with us and we will recreate it the Rivaah Box way — customised around your occasion, your colours and the person you are gifting.\n\nAs our collection grows from candles to ceramics and wax sachets, a Rivaah Box gift can hold more than one little ritual: light for the evening, fragrance for the wardrobe, and a keepsake for the shelf.\n\nPlanning a wedding or corporate gifting? Bulk orders get 15% off on 25–49 pieces, 25% off on 50–99 and 35% off on 100+ pieces, Shipping extra. DM us the product name + PIN code for the total incl. Shipping.'},
 {slug:'the-story-behind-our-name',t:'The story behind our name',c:'Our Story',img:'images/founders.jpg',b:'Rivaah Box — a precious gift from God. How two girls turned a shared dream into Rivaah Box.',m:'We are Mahek and Vanshika. Rivaah Box began with our love for thoughtful gestures and meaningful celebrations. Every candle is handcrafted and named with feeling, because we believe a gift should carry a memory — and become a ritual.'}
 ];
-document.getElementById('blogGrid').innerHTML=POSTS.map(p=>`<article class="blog-card"><a class="blog-thumb" href="blog/${p.slug}/" aria-label="Read: ${p.t}">${p.img?`<img src="${p.img}" alt="${p.t} — Rivaah Box" loading="lazy">`:`<div class="blog-ph" aria-hidden="true"><span class="spark">✦</span><span class="word">${p.ph}</span><span class="soon">Coming soon</span></div>`}</a><div class="blog-cat">${p.c}</div><h3><a href="blog/${p.slug}/">${p.t}</a></h3><p class="excerpt">${p.b}</p><a class="read-more" href="blog/${p.slug}/">Read more</a></article>`).join('');
+document.getElementById('blogGrid').innerHTML=POSTS.map(p=>`<article class="blog-card"><a class="blog-thumb" href="blog/${p.slug}/" target="_blank" rel="noopener" aria-label="Read: ${p.t}">${p.img?`<img src="${p.img}" alt="${p.t} — Rivaah Box" loading="lazy">`:`<div class="blog-ph" aria-hidden="true"><span class="spark">✦</span><span class="word">${p.ph}</span><span class="soon">Coming soon</span></div>`}</a><div class="blog-cat">${p.c}</div><h3><a href="blog/${p.slug}/" target="_blank" rel="noopener">${p.t}</a></h3><p class="excerpt">${p.b}</p><a class="read-more" href="blog/${p.slug}/" target="_blank" rel="noopener">Read more</a></article>`).join('');
 const FAQS=[
 {q:'How do I order?',a:'Add candles to your cart and check out — your order opens on WhatsApp. Or DM us the candle name + PIN code for the total incl. Shipping.'},
 {q:'What are the prices?',a:'Prices are shown with every candle in Our Products, as ₹X + Shipping. Share your PIN code and we will confirm the final total incl. Shipping.'},
@@ -2211,6 +2315,107 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 window.addEventListener('resize',()=>{if(window.innerWidth>767)closeMenu()});
+
+/* testimonials carousel */
+(function(){
+  const viewport=document.getElementById('testiViewport');
+  const track=document.getElementById('testiTrack');
+  if(!viewport||!track)return;
+  const cards=[...track.querySelectorAll('.testi-card')];
+  const dots=[...document.querySelectorAll('[data-testi-dot]')];
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let index=0,timer=null,dragX=0,dragging=false,startX=0,startY=0,moved=false,suppressClick=false;
+  let hoverPause=false,focusPause=false,touchPause=false,inView=true;
+  function offsetFor(i){
+    const card=cards[i];
+    return -(card.offsetLeft-(viewport.clientWidth-card.offsetWidth)/2);
+  }
+  function render(animate=true){
+    track.style.transition=(!animate||reduced)?'none':'';
+    track.style.transform='translate3d('+(offsetFor(index)+dragX)+'px,0,0)';
+    cards.forEach((card,i)=>{
+      const dist=Math.min(Math.abs(i-index),cards.length-Math.abs(i-index));
+      card.classList.toggle('is-active',i===index);
+      card.classList.toggle('is-side',dist===1);
+      card.setAttribute('aria-hidden',i===index?'false':'true');
+    });
+    dots.forEach((dot,i)=>{
+      dot.classList.toggle('on',i===index);
+      if(i===index)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current');
+    });
+  }
+  function paused(){return reduced||hoverPause||focusPause||touchPause||dragging||document.hidden||!inView}
+  function stop(){if(timer){clearInterval(timer);timer=null}}
+  function start(){
+    stop();
+    if(paused())return;
+    timer=setInterval(()=>{if(!paused())go(index+1,false)},5000);
+  }
+  function go(i,restart=true){
+    index=(i+cards.length)%cards.length;
+    dragX=0;render(true);
+    if(restart)start();
+  }
+  document.getElementById('testiPrev').addEventListener('click',()=>go(index-1));
+  document.getElementById('testiNext').addEventListener('click',()=>go(index+1));
+  dots.forEach(dot=>dot.addEventListener('click',()=>go(Number(dot.dataset.testiDot))));
+  cards.forEach((card,i)=>card.addEventListener('click',()=>{
+    if(suppressClick||i===index)return;
+    go(i);
+  }));
+  viewport.addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft'){e.preventDefault();go(index-1)}
+    else if(e.key==='ArrowRight'){e.preventDefault();go(index+1)}
+    else if(e.key==='Home'){e.preventDefault();go(0)}
+    else if(e.key==='End'){e.preventDefault();go(cards.length-1)}
+  });
+  const controls=document.querySelector('.testi-controls');
+  [viewport,controls].forEach(el=>{
+    el.addEventListener('mouseenter',()=>{hoverPause=true;stop()});
+    el.addEventListener('mouseleave',()=>{hoverPause=false;start()});
+    el.addEventListener('focusin',()=>{focusPause=true;stop()});
+    el.addEventListener('focusout',e=>{
+      if(!viewport.contains(e.relatedTarget)&&!controls.contains(e.relatedTarget)){focusPause=false;start()}
+    });
+  });
+  viewport.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    dragging=true;moved=false;startX=e.clientX;startY=e.clientY;dragX=0;
+    touchPause=e.pointerType!=='mouse';
+    viewport.classList.add('dragging');stop();
+    try{viewport.setPointerCapture(e.pointerId)}catch(_){ }
+  });
+  viewport.addEventListener('pointermove',e=>{
+    if(!dragging)return;
+    const dx=e.clientX-startX,dy=e.clientY-startY;
+    if(Math.abs(dx)>6&&Math.abs(dx)>Math.abs(dy))moved=true;
+    if(moved){dragX=dx;render(false)}
+  });
+  function endDrag(e){
+    if(!dragging)return;
+    const dx=e.clientX-startX;
+    dragging=false;touchPause=false;viewport.classList.remove('dragging');
+    suppressClick=moved;
+    if(moved&&Math.abs(dx)>45)go(index+(dx<0?1:-1));
+    else{dragX=0;render(true);start()}
+    setTimeout(()=>{suppressClick=false},0);
+  }
+  viewport.addEventListener('pointerup',endDrag);
+  viewport.addEventListener('pointercancel',endDrag);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start()});
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(entries=>{
+      inView=entries[0].isIntersecting;
+      if(inView)start();else stop();
+    },{threshold:.25}).observe(viewport);
+  }
+  let resizeTimer=null;
+  window.addEventListener('resize',()=>{
+    clearTimeout(resizeTimer);
+    resizeTimer=setTimeout(()=>render(false),80);
+  });
+  render(false);start();
+})();
 </script>
 </body>
 </html>
