@@ -283,6 +283,15 @@ section{padding-top:96px}
 .ceramic-care-item .spark{color:var(--accent);font-size:14px}
 .ceramic-care-item h3{margin-top:10px;font-size:24px}
 .ceramic-care-item p{margin:8px auto 0;max-width:30ch;font-size:14px;line-height:1.7;color:var(--dim)}
+/* uniform card rows: equal heights, top-aligned, reserved 2-line descriptions on desktop */
+.ceramic-steps,.wax-why,.ceramic-tiles,.ceramic-care-grid{align-items:stretch}
+.ceramic-step{display:flex;flex-direction:column;align-items:center}
+.ceramic-step p{width:100%}
+@media(min-width:1024px){.wax-why .ceramic-step h3{font-size:25px;white-space:nowrap}}
+@media(min-width:768px){
+.ceramic-steps .ceramic-step p,.wax-why .ceramic-step p,.ceramic-tile p{min-height:calc(2*1.75em)}
+.ceramic-care-item p{min-height:calc(2*1.7em)}
+}
 @media(max-width:480px){.ceramics-hero{padding:52px 20px 46px}.ceramic-tile{padding:36px 22px 32px}.ceramic-care{padding:42px 20px 38px}}
 @media(prefers-reduced-motion:reduce){.ceramic-step.will-reveal{opacity:1;transform:none;transition:none}}
 .ceramic-teaser{margin:64px auto 0;max-width:760px;text-align:center;padding:48px 28px;border:1px solid var(--border);border-radius:24px;background:radial-gradient(ellipse 70% 100% at 50% 0%,rgba(205,169,106,.15),transparent 70%),var(--surface)}
@@ -811,13 +820,13 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
       <a class="ceramic-tile" href="#products-ceramics" onclick="return goProducts('ceramics')">
         <span class="spark" aria-hidden="true">✦</span>
         <h3>Ceramic Designs</h3>
-        <p>Empty pieces, ready for your shelves, your table, your rituals.</p>
+        <p>Empty ceramic pieces, ready for your shelves, your table and your rituals.</p>
         <span class="explore">Explore Designs ↓</span>
       </a>
       <a class="ceramic-tile" href="#products-ceramic-candles" onclick="return goProducts('ceramic-candles')">
         <span class="spark" aria-hidden="true">✦</span>
         <h3>Ceramic Candles</h3>
-        <p>Our candles, poured into ceramic — when the flame is done, the vessel stays.</p>
+        <p>Our candles poured into ceramic — when the flame ends, the vessel stays.</p>
         <span class="explore">Explore Candles ↓</span>
       </a>
     </div>
@@ -829,17 +838,17 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
         <div class="ceramic-step">
           <div class="spark" aria-hidden="true">✦</div>
           <h3>Shaped</h3>
-          <p>Every piece begins as soft clay, shaped slowly by hand — no two exactly alike.</p>
+          <p>Every piece begins as soft clay, shaped slowly by hand — no two alike.</p>
         </div>
         <div class="ceramic-step">
           <div class="spark" aria-hidden="true">✦</div>
           <h3>Fired</h3>
-          <p>Fire gives it strength; glaze gives it its quiet shine.</p>
+          <p>Fire gives the piece its strength, and glaze gives it a quiet, soft shine.</p>
         </div>
         <div class="ceramic-step">
           <div class="spark" aria-hidden="true">✦</div>
           <h3>Kept</h3>
-          <p>A ceramic candle is two gifts in one — light for now, a keepsake for after.</p>
+          <p>A ceramic candle is two gifts in one — light now, a keepsake for after.</p>
         </div>
       </div>
     </div>
@@ -852,17 +861,17 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
         <div class="ceramic-care-item">
           <div class="spark" aria-hidden="true">✦</div>
           <h3>Wash Gently</h3>
-          <p>Wash your ceramic by hand with mild soap and a soft cloth, then dry it well.</p>
+          <p>Wash your ceramic by hand with mild soap and a soft cloth, then dry well.</p>
         </div>
         <div class="ceramic-care-item">
           <div class="spark" aria-hidden="true">✦</div>
           <h3>Mind the Temperature</h3>
-          <p>Avoid sudden changes from hot to cold, so your piece stays strong and unmarked.</p>
+          <p>Avoid sudden changes from hot to cold, so it stays strong and unmarked.</p>
         </div>
         <div class="ceramic-care-item">
           <div class="spark" aria-hidden="true">✦</div>
           <h3>Keep &amp; Reuse</h3>
-          <p>When the candle finishes, clean the vessel and give it a second life at home.</p>
+          <p>When the candle finishes, clean the vessel and give it a second life.</p>
         </div>
       </div>
     </div>
@@ -895,22 +904,22 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
         <div class="ceramic-step">
           <div class="spark" aria-hidden="true">✦</div>
           <h3>No Flame, No Worry</h3>
-          <p>Fragrance for the places a lit candle should never go — inside wardrobes, drawers and linen shelves.</p>
+          <p>Fragrance for the places a lit candle should never go.</p>
         </div>
         <div class="ceramic-step">
           <div class="spark" aria-hidden="true">✦</div>
           <h3>Long-Lasting Aroma</h3>
-          <p>The scent releases slowly from the wax, so a small space stays gently fragrant day after day.</p>
+          <p>Scent releases slowly, keeping small spaces fragrant.</p>
         </div>
         <div class="ceramic-step">
           <div class="spark" aria-hidden="true">✦</div>
           <h3>Pretty, Not Plastic</h3>
-          <p>A decorative, eco-friendlier alternative to traditional air fresheners — made to be seen, not hidden.</p>
+          <p>A prettier, eco-friendlier choice than air fresheners.</p>
         </div>
         <div class="ceramic-step">
           <div class="spark" aria-hidden="true">✦</div>
           <h3>Made for Gifting</h3>
-          <p>Small, thoughtful and easy to love — lovely on their own, and perfect as return gifts too.</p>
+          <p>Small, thoughtful gifts — lovely as return gifts too.</p>
         </div>
       </div>
     </div>
@@ -922,12 +931,12 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
         <div class="ceramic-step">
           <div class="spark" aria-hidden="true">✦</div>
           <h3>Melted &amp; Scented</h3>
-          <p>Wax is melted slowly and blended with fragrance, so the scent runs right through every piece.</p>
+          <p>Wax is melted slowly and blended with fragrance, right through each piece.</p>
         </div>
         <div class="ceramic-step">
           <div class="spark" aria-hidden="true">✦</div>
           <h3>Poured &amp; Decorated</h3>
-          <p>Each sachet is poured by hand and finished with botanicals placed one by one.</p>
+          <p>Each sachet is poured by hand, with botanicals placed carefully one by one.</p>
         </div>
         <div class="ceramic-step">
           <div class="spark" aria-hidden="true">✦</div>
@@ -944,17 +953,17 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
         <div class="ceramic-step">
           <div class="spark" aria-hidden="true">✦</div>
           <h3>Hang in the Wardrobe</h3>
-          <p>Hang one among your clothes and let the fragrance settle softly into the space.</p>
+          <p>Hang one among your clothes and let fragrance settle softly around them.</p>
         </div>
         <div class="ceramic-step">
           <div class="spark" aria-hidden="true">✦</div>
           <h3>Tuck into Drawers</h3>
-          <p>Slip one into a drawer or between folded linens for a gentle scent every time you open it.</p>
+          <p>Tuck one into a drawer or folded linens for scent at every opening.</p>
         </div>
         <div class="ceramic-step">
           <div class="spark" aria-hidden="true">✦</div>
           <h3>How Long It Lasts</h3>
-          <p>The fragrance typically lasts around 4–8 weeks, depending on the size of the space and how warm it gets.</p>
+          <p>Fragrance typically lasts 4–8 weeks, depending on space and warmth.</p>
         </div>
       </div>
     </div>
@@ -967,17 +976,17 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
         <div class="ceramic-care-item">
           <div class="spark" aria-hidden="true">✦</div>
           <h3>Away from Sun &amp; Heat</h3>
-          <p>Keep your sachet away from direct sunlight and heat, so the wax stays firm and the scent lasts.</p>
+          <p>Keep away from direct sunlight and heat, so wax stays firm and scent lasts.</p>
         </div>
         <div class="ceramic-care-item">
           <div class="spark" aria-hidden="true">✦</div>
           <h3>Mind Delicate Fabrics</h3>
-          <p>Avoid resting it directly on delicate fabric — hang it nearby or keep a layer between.</p>
+          <p>Avoid resting it on delicate fabric — hang nearby or keep a layer between.</p>
         </div>
         <div class="ceramic-care-item">
           <div class="spark" aria-hidden="true">✦</div>
           <h3>When the Scent Fades</h3>
-          <p>Ask us — we will happily suggest how to enjoy your sachet for longer.</p>
+          <p>Ask us — we will happily suggest how to enjoy it a little longer.</p>
         </div>
       </div>
     </div>
