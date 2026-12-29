@@ -2344,17 +2344,18 @@ window.addEventListener('resize',()=>{if(window.innerWidth>767)closeMenu()});
       if(i===index)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current');
     });
   }
+  const AUTOPLAY_MS=8000;
   function paused(){return reduced||hoverPause||focusPause||touchPause||dragging||document.hidden||!inView}
-  function stop(){if(timer){clearInterval(timer);timer=null}}
+  function stop(){if(timer){clearTimeout(timer);timer=null}}
   function start(){
     stop();
     if(paused())return;
-    timer=setInterval(()=>{if(!paused())go(index+1,false)},5000);
+    timer=setTimeout(()=>{if(!paused())go(index+1,false)},AUTOPLAY_MS);
   }
-  function go(i,restart=true){
+  function go(i){
     index=(i+cards.length)%cards.length;
     dragX=0;render(true);
-    if(restart)start();
+    start(); /* next auto-scroll 8s after any move, manual or automatic */
   }
   document.getElementById('testiPrev').addEventListener('click',()=>go(index-1));
   document.getElementById('testiNext').addEventListener('click',()=>go(index+1));
@@ -2378,6 +2379,20 @@ window.addEventListener('resize',()=>{if(window.innerWidth>767)closeMenu()});
       if(!viewport.contains(e.relatedTarget)&&!controls.contains(e.relatedTarget)){focusPause=false;start()}
     });
   });
+  let wheelAcc=0,wheelLock=false,wheelReset=null;
+  viewport.addEventListener('wheel',e=>{
+    if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return; /* vertical page scroll untouched */
+    e.preventDefault();
+    if(wheelLock)return;
+    wheelAcc+=e.deltaX;
+    clearTimeout(wheelReset);
+    wheelReset=setTimeout(()=>{wheelAcc=0},180);
+    if(Math.abs(wheelAcc)>=40){
+      go(index+(wheelAcc>0?1:-1));
+      wheelAcc=0;wheelLock=true;
+      setTimeout(()=>{wheelLock=false},650);
+    }
+  },{passive:false});
   viewport.addEventListener('pointerdown',e=>{
     if(e.pointerType==='mouse'&&e.button!==0)return;
     dragging=true;moved=false;startX=e.clientX;startY=e.clientY;dragX=0;
