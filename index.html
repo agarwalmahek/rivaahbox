@@ -564,15 +564,27 @@ section{padding-top:96px}
   .t-step{opacity:1;transform:none;transition:none}
 }
 /* blog */
-.blog-grid{margin-top:48px;display:grid;grid-template-columns:1fr;column-gap:32px;row-gap:48px}
-@media(min-width:640px){.blog-grid{grid-template-columns:1fr 1fr}}
+.blog-grid{margin-top:40px;display:grid;grid-template-columns:repeat(2,1fr);column-gap:16px;row-gap:36px}
+@media(min-width:768px){.blog-grid{column-gap:24px;row-gap:44px}}
+@media(min-width:1024px){.blog-grid{grid-template-columns:repeat(4,1fr)}}
 .blog-card{display:flex;flex-direction:column;height:100%}
-.blog-card img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:20px;background:var(--surface)}
-.blog-card h3{margin-top:20px;font-size:30px}
-.blog-card p{margin-top:8px;margin-bottom:16px;font-size:14px;color:var(--dim)}
-.blog-card .more{display:none;margin-top:-8px}
+.blog-card img,.blog-ph{width:100%;aspect-ratio:16/10;border-radius:16px;background:var(--surface)}
+.blog-card img{object-fit:cover}
+.blog-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(205,169,106,.22),transparent 65%),linear-gradient(160deg,#3a2b1d,#241a12);border:1px solid var(--border);color:var(--accent)}
+.blog-ph .spark{font-size:15px}
+.blog-ph .word{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:24px;line-height:1.15;color:var(--text);padding:0 10px}
+.blog-ph .soon{font-size:9px;text-transform:uppercase;letter-spacing:.28em;color:var(--dim)}
+.blog-cat{margin-top:14px;font-size:10px;text-transform:uppercase;letter-spacing:.24em;color:var(--accent)}
+.blog-card h3{margin-top:6px;font-size:19px;line-height:1.25;min-height:2.5em}
+@media(min-width:768px){.blog-card h3{font-size:22px}}
+.blog-card p{margin-top:6px;margin-bottom:14px;font-size:12.5px;line-height:1.55;color:var(--dim)}
+@media(min-width:768px){.blog-card p{font-size:13px}}
+.blog-card .excerpt{min-height:4.65em}
+.blog-card .more{display:none;margin-top:-6px}
 .blog-card.open .more{display:block}
-.blog-card button{white-space:nowrap;margin-top:auto;align-self:flex-start;border-radius:999px;border:1px solid var(--accent);background:transparent;padding:8px 20px;font-size:12px;color:var(--text);cursor:pointer}
+.blog-card .more p{margin:0 0 10px}
+.blog-card .more p:last-child{margin-bottom:14px}
+.blog-card button{white-space:nowrap;margin-top:auto;align-self:flex-start;border-radius:999px;border:1px solid var(--accent);background:transparent;padding:7px 16px;font-size:11.5px;color:var(--text);cursor:pointer}
 /* contact */
 .contact-italic{margin:24px auto 0;max-width:448px;text-align:center;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:20px}
 .contact-body{margin-top:12px;text-align:center;font-size:14px;color:var(--dim)}
@@ -1221,7 +1233,7 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
 <section id="blog">
   <div class="section-head">
     <h2>Blog</h2>
-    <div class="eyebrow">Little notes on candlelight</div>
+    <div class="eyebrow">Little notes, made with love</div>
     <div class="divider"><span></span></div>
   </div>
   <div class="blog-grid" id="blogGrid"></div>
@@ -1811,13 +1823,16 @@ function submitQuote(ev){
   document.getElementById('quoteThank').style.display='block';
 }
 const POSTS=[
-{t:'Candle care, the gentle way',b:'Trim the wick, let the first burn melt to the edges, and keep your candle away from drafts.',m:'Before every burn, trim the wick to about 5 mm so the flame stays calm and clean. On the first burn, let the wax melt all the way to the edges — this prevents tunnelling and helps your candle last longer. Keep it away from fans and open windows, never leave a lit candle unattended, and snuff it out gently rather than blowing.'},
-{t:'Gifting with candlelight',b:'A candle says what a card sometimes cannot — here is how to choose one for someone you love.',m:'For a thank-you, pick something soft and floral. For a celebration, go golden and warm. For a new home, choose a jar candle they can light every evening. Add a handwritten note, and your gift becomes a memory they relive each time the flame is lit.'},
-{t:'How to choose your candle',b:'Mould, glass jar, tin, wooden jar or tea light — a simple guide to finding your glow.',m:'Mould candles are little sculptures, lovely for shelves and festive corners. Glass jars give a long, even glow for evenings. Tins travel well and suit desks and bedside tables. Wooden jars feel earthy and warm, and tea lights are perfect for setting many small pools of light across a table.'},
-{t:'The story behind our name',b:'Rivaah Box — a precious gift from God. How two girls turned a shared dream into Rivaah Box.',m:'We are Mahek and Vanshika. Rivaah Box began with our love for thoughtful gestures and meaningful celebrations. Every candle is handcrafted and named with feeling, because we believe a gift should carry a memory — and become a ritual.'}
+{t:'Candle care, the gentle way',c:'Candles',img:'images/saanjh.jpg',b:'Trim the wick, let the first burn melt to the edges, and keep your candle away from drafts.',m:'Before every burn, trim the wick to about 5 mm so the flame stays calm and clean. On the first burn, let the wax melt all the way to the edges — this prevents tunnelling and helps your candle last longer. Keep it away from fans and open windows, never leave a lit candle unattended, and snuff it out gently rather than blowing.'},
+{t:'Ceramics, made to be kept',c:'Ceramics',ph:'Ceramics',b:'Shaped slowly and glazed with care — ceramic pieces made to stay in your home for years.',m:'Every ceramic piece begins as soft clay, shaped slowly by hand — no two exactly alike. Fire gives it strength, and glaze gives it a quiet, soft shine.\n\nOur empty ceramic designs are made for your shelves, your table and your everyday rituals — pieces you reach for again and again, long after the occasion they were gifted for.\n\nCeramics are coming soon to Rivaah Box. DM us on Instagram or WhatsApp to be the first to know when they arrive.'},
+{t:'Fragrance without the flame',c:'Wax Sachets',ph:'Wax Sachets',b:'Flame-free fragrance for wardrobes and drawers, with botanicals placed one by one by hand.',m:'Wax sachets are scented wax ornaments infused with fragrance and botanicals. Hang one in your wardrobe or tuck one into a drawer or between folded linens, and the fragrance settles softly into the space.\n\nThe scent releases slowly and typically lasts around 4–8 weeks, depending on the size of the space and how warm it gets. Keep your sachet away from direct sunlight and heat, and avoid resting it directly on delicate fabric.\n\nWax sachets are coming soon to Rivaah Box — a pretty, flame-free alternative to traditional air fresheners, and a lovely little gift on their own.'},
+{t:'Gifting with candlelight',c:'Candles',img:'images/sunehra.jpg',b:'A candle says what a card sometimes cannot — here is how to choose one for someone you love.',m:'For a thank-you, pick something soft and floral. For a celebration, go golden and warm. For a new home, choose a jar candle they can light every evening. Add a handwritten note, and your gift becomes a memory they relive each time the flame is lit.'},
+{t:'When the flame ends, the vessel stays',c:'Ceramic Candles',ph:'Ceramic Candles',b:'A candle poured into ceramic gives you light today and a keepsake vessel for tomorrow.',m:'A ceramic candle is two gifts in one. First, the glow — our candle, poured into a ceramic vessel made to be kept. Then, when the flame is done, the vessel stays with you.\n\nWash it gently by hand and give it a second life on your shelf or table, holding the small things of everyday life. That is the quiet joy of ceramic: it does not end when the candle does.\n\nCeramic candles are coming soon to Rivaah Box. DM us on Instagram or WhatsApp to be the first to know when they arrive.'},
+{t:'How to choose your candle',c:'Candles',img:'images/rangrez.jpg',b:'Mould, glass jar, tin, wooden jar or tea light — a simple guide to finding your glow.',m:'Mould candles are little sculptures, lovely for shelves and festive corners. Glass jars give a long, even glow for evenings. Tins travel well and suit desks and bedside tables. Wooden jars feel earthy and warm, and tea lights are perfect for setting many small pools of light across a table.'},
+{t:'One gift, many little rituals',c:'Gifting',ph:'Made with Love',b:'Candles, ceramics and wax sachets, customised around your occasion and your inspiration.',m:'Seen something you love on Pinterest? Share your inspiration with us and we will recreate it the Rivaah Box way — customised around your occasion, your colours and the person you are gifting.\n\nAs our collection grows from candles to ceramics and wax sachets, a Rivaah Box gift can hold more than one little ritual: light for the evening, fragrance for the wardrobe, and a keepsake for the shelf.\n\nPlanning a wedding or corporate gifting? Bulk orders get 15% off on 25–49 pieces, 25% off on 50–99 and 35% off on 100+ pieces, Shipping extra. DM us the product name + PIN code for the total incl. Shipping.'},
+{t:'The story behind our name',c:'Our Story',img:'images/founders.jpg',b:'Rivaah Box — a precious gift from God. How two girls turned a shared dream into Rivaah Box.',m:'We are Mahek and Vanshika. Rivaah Box began with our love for thoughtful gestures and meaningful celebrations. Every candle is handcrafted and named with feeling, because we believe a gift should carry a memory — and become a ritual.'}
 ];
-const BLOG_IMGS=['images/saanjh.jpg','images/sunehra.jpg','images/rangrez.jpg','images/founders.jpg'];
-document.getElementById('blogGrid').innerHTML=POSTS.map((p,i)=>`<article class="blog-card" id="post${i}"><img src="${BLOG_IMGS[i]}" alt=""><h3>${p.t}</h3><p>${p.b}</p><p class="more">${p.m}</p><button onclick="const c=document.getElementById('post${i}');c.classList.toggle('open');this.textContent=c.classList.contains('open')?'Read less':'Read more'">Read more</button></article>`).join('');
+document.getElementById('blogGrid').innerHTML=POSTS.map((p,i)=>`<article class="blog-card" id="post${i}">${p.img?`<img src="${p.img}" alt="">`:`<div class="blog-ph" aria-hidden="true"><span class="spark">✦</span><span class="word">${p.ph}</span><span class="soon">Coming soon</span></div>`}<div class="blog-cat">${p.c}</div><h3>${p.t}</h3><p class="excerpt">${p.b}</p><div class="more">${p.m.split('\n\n').map(x=>`<p>${x}</p>`).join('')}</div><button onclick="const c=document.getElementById('post${i}');c.classList.toggle('open');this.textContent=c.classList.contains('open')?'Read less':'Read more'">Read more</button></article>`).join('');
 const FAQS=[
 {q:'How do I order?',a:'Add candles to your cart and check out — your order opens on WhatsApp. Or DM us the candle name + PIN code for the total incl. Shipping.'},
 {q:'What are the prices?',a:'Prices are shown with every candle in Our Products, as ₹X + Shipping. Share your PIN code and we will confirm the final total incl. Shipping.'},
