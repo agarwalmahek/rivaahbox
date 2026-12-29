@@ -304,15 +304,6 @@ section{padding-top:96px}
 .candles-crosslink a:hover{color:var(--text)}
 @media(min-width:1024px){.candles-why .ceramic-step h3{font-size:20px;white-space:nowrap}}
 @media(max-width:480px){.candles-crosslink a{white-space:normal}}
-/* merged Why + How, after the catalog so products come first on phone */
-.candles-way{margin-top:76px;text-align:center;padding:52px 28px 48px;border:1px solid var(--border);border-radius:24px;background:radial-gradient(ellipse 72% 100% at 50% 0%,rgba(205,169,106,.14),transparent 70%),var(--surface)}
-.candles-way h2{font-size:36px;line-height:1.25}
-@media(min-width:640px){.candles-way h2{font-size:42px}}
-.candles-way .eyebrow{margin-top:10px}
-.candles-way-label{margin-top:42px;font-size:11px;text-transform:uppercase;letter-spacing:.32em;text-indent:.32em;color:var(--accent)}
-.candles-way .wax-why,.candles-way .ceramic-steps{margin-top:22px}
-.candles-way .ceramic-step{background:var(--bg)}
-@media(max-width:480px){.candles-way{margin-top:56px;padding:40px 18px 36px}}
 
 /* testimonials */
 .testimonials{margin-top:76px;text-align:center}
@@ -964,11 +955,10 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
     <div class="filters" id="filters"></div>
   </div>
   <div id="catalog"></div>
-    <div class="candles-way">
-      <h2>The Rivaah Box Way</h2>
-      <div class="eyebrow">Why Our Candles · How They Are Made</div>
+    <div class="ceramic-story">
+      <h2>Why Our Candles</h2>
+      <div class="eyebrow">Made slowly, given gladly</div>
       <div class="divider"><span></span></div>
-      <div class="candles-way-label">Why our candles</div>
       <div class="wax-why candles-why">
         <div class="ceramic-step">
           <div class="spark" aria-hidden="true">✦</div>
@@ -991,7 +981,11 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
           <p>Customised for your occasion, colours and inspiration.</p>
         </div>
       </div>
-      <div class="candles-way-label">How they are made</div>
+    </div>
+    <div class="ceramic-story">
+      <h2>How They Are Made</h2>
+      <div class="eyebrow">From melted wax to your home</div>
+      <div class="divider"><span></span></div>
       <div class="ceramic-steps">
         <div class="ceramic-step">
           <div class="spark" aria-hidden="true">✦</div>
@@ -1045,6 +1039,7 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
     <div class="marquee ceramics-ribbon" aria-label="Handcrafted Ceramics, Ceramic Candles, Made to Be Kept, Pan-India Delivery, A Gift. A Memory. A Ritual.">
       <div class="marquee-track"><div class="marquee-group"><span>Handcrafted Ceramics</span><i>✦</i><span>Ceramic Candles</span><i>✦</i><span>Made to Be Kept</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>A Gift. A Memory. A Ritual.</span><i>✦</i><span>Handcrafted Ceramics</span><i>✦</i><span>Ceramic Candles</span><i>✦</i><span>Made to Be Kept</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>A Gift. A Memory. A Ritual.</span><i>✦</i></div><div class="marquee-group" aria-hidden="true"><span>Handcrafted Ceramics</span><i>✦</i><span>Ceramic Candles</span><i>✦</i><span>Made to Be Kept</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>A Gift. A Memory. A Ritual.</span><i>✦</i><span>Handcrafted Ceramics</span><i>✦</i><span>Ceramic Candles</span><i>✦</i><span>Made to Be Kept</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>A Gift. A Memory. A Ritual.</span><i>✦</i></div></div>
     </div>
+    <div id="ceramicsCatalog"></div>
     <div class="ceramic-story">
       <h2>The Ceramic Story</h2>
       <div class="eyebrow">From clay to keepsake</div>
@@ -1067,7 +1062,6 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
         </div>
       </div>
     </div>
-    <div id="ceramicsCatalog"></div>
     <div class="ceramic-care">
       <h2>A Little Care, A Long Life</h2>
       <div class="eyebrow">For ceramic designs &amp; ceramic candles</div>
@@ -1111,6 +1105,7 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
     <div class="marquee ceramics-ribbon" aria-label="Flame-Free Fragrance, Wardrobes and Drawers, Handcrafted Wax Sachets, Pan-India Delivery, A Gift. A Memory. A Ritual.">
       <div class="marquee-track"><div class="marquee-group"><span>Flame-Free Fragrance</span><i>✦</i><span>Wardrobes &amp; Drawers</span><i>✦</i><span>Handcrafted Wax Sachets</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>A Gift. A Memory. A Ritual.</span><i>✦</i><span>Flame-Free Fragrance</span><i>✦</i><span>Wardrobes &amp; Drawers</span><i>✦</i><span>Handcrafted Wax Sachets</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>A Gift. A Memory. A Ritual.</span><i>✦</i></div><div class="marquee-group" aria-hidden="true"><span>Flame-Free Fragrance</span><i>✦</i><span>Wardrobes &amp; Drawers</span><i>✦</i><span>Handcrafted Wax Sachets</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>A Gift. A Memory. A Ritual.</span><i>✦</i><span>Flame-Free Fragrance</span><i>✦</i><span>Wardrobes &amp; Drawers</span><i>✦</i><span>Handcrafted Wax Sachets</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>A Gift. A Memory. A Ritual.</span><i>✦</i></div></div>
     </div>
+    <div id="waxCatalog"></div>
     <div class="ceramic-story">
       <h2>Why Wax Sachets</h2>
       <div class="eyebrow">A quieter kind of fragrance</div>
@@ -1182,7 +1177,6 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
         </div>
       </div>
     </div>
-    <div id="waxCatalog"></div>
     <div class="ceramic-care">
       <h2>A Little Care, A Longer Scent</h2>
       <div class="eyebrow">For wax sachets</div>
