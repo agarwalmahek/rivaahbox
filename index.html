@@ -40,8 +40,8 @@ nav a:hover{color:var(--cream)}
 .drop-panel a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .drop-panel .d-title{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.22em;color:var(--cream)}
 .drop-panel .d-sub{display:block;margin-top:3px;font-size:11.5px;line-height:1.4;white-space:nowrap;color:rgba(239,223,207,.62)}
-#ceramic-designs,#ceramic-candles,#waxPanel{scroll-margin-top:118px}
-@media(max-width:767px){#ceramic-designs,#ceramic-candles,#waxPanel{scroll-margin-top:138px}}
+#ceramic-designs,#ceramic-candles,#waxPanel,#candlesPanel{scroll-margin-top:118px}
+@media(max-width:767px){#ceramic-designs,#ceramic-candles,#waxPanel,#candlesPanel{scroll-margin-top:138px}}
 @media(max-width:1023px){.nav-drop>a .chev{display:none}}
 .logo-dip{position:absolute;left:50%;bottom:0;transform:translate(-50%,50%);width:84px;height:84px;background:var(--brown);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 22px rgba(61,46,35,.28);z-index:2}
 .logo-dip img{height:44px;width:auto}
@@ -286,6 +286,12 @@ section{padding-top:96px}
 }
 @media(max-width:480px){.ceramics-hero{padding:52px 20px 46px}.ceramic-care{padding:42px 20px 38px}}
 @media(prefers-reduced-motion:reduce){.ceramic-step.will-reveal{opacity:1;transform:none;transition:none}}
+/* candles tab rich sections */
+.candles-crosslink{margin-top:52px;text-align:center;font-size:16px;color:var(--dim)}
+.candles-crosslink a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(205,169,106,.55);padding-bottom:2px;white-space:nowrap}
+.candles-crosslink a:hover{color:var(--text)}
+@media(min-width:1024px){.candles-why .ceramic-step h3{font-size:20px;white-space:nowrap}}
+@media(max-width:480px){.candles-crosslink a{white-space:normal}}
 .ceramic-teaser{margin:64px auto 0;max-width:760px;text-align:center;padding:48px 28px;border:1px solid var(--border);border-radius:24px;background:radial-gradient(ellipse 70% 100% at 50% 0%,rgba(205,169,106,.15),transparent 70%),var(--surface)}
 .ceramic-teaser h2{font-size:32px}
 .ceramic-teaser .eyebrow{margin-top:10px}
@@ -789,12 +795,94 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
     <button type="button" role="tab" id="tabWax" aria-selected="false" aria-controls="waxPanel" onclick="setProductTab('wax')">Wax Sachets</button>
   </div>
   <div id="candlesPanel" role="tabpanel" aria-labelledby="tabCandles">
+    <div class="ceramics-hero">
+      <div class="spark" aria-hidden="true">✦ ✦ ✦</div>
+      <h2>Candles</h2>
+      <div class="eyebrow">HAND-POURED, MADE WITH LOVE</div>
+      <div class="divider"><span></span></div>
+      <p>Small-batch candles for slow evenings, soft light and thoughtful gifting.</p>
+    </div>
+    <div class="marquee ceramics-ribbon" aria-label="Handcrafted Candles, Customisation Available, Pinterest Inspiration Recreated, Bulk and Wedding Gifting, Pan-India Delivery, Made with Love">
+      <div class="marquee-track"><div class="marquee-group"><span>Handcrafted Candles</span><i>✦</i><span>Customisation Available</span><i>✦</i><span>Pinterest Inspiration Recreated</span><i>✦</i><span>Bulk &amp; Wedding Gifting</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>Made with Love</span><i>✦</i><span>Handcrafted Candles</span><i>✦</i><span>Customisation Available</span><i>✦</i><span>Pinterest Inspiration Recreated</span><i>✦</i><span>Bulk &amp; Wedding Gifting</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>Made with Love</span><i>✦</i></div><div class="marquee-group" aria-hidden="true"><span>Handcrafted Candles</span><i>✦</i><span>Customisation Available</span><i>✦</i><span>Pinterest Inspiration Recreated</span><i>✦</i><span>Bulk &amp; Wedding Gifting</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>Made with Love</span><i>✦</i><span>Handcrafted Candles</span><i>✦</i><span>Customisation Available</span><i>✦</i><span>Pinterest Inspiration Recreated</span><i>✦</i><span>Bulk &amp; Wedding Gifting</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>Made with Love</span><i>✦</i></div></div>
+    </div>
+    <div class="ceramic-story">
+      <h2>Why Our Candles</h2>
+      <div class="eyebrow">Made slowly, given gladly</div>
+      <div class="divider"><span></span></div>
+      <div class="wax-why candles-why">
+        <div class="ceramic-step">
+          <div class="spark" aria-hidden="true">✦</div>
+          <h3>Poured With Patience</h3>
+          <p>Poured slowly by hand, in small batches made with love.</p>
+        </div>
+        <div class="ceramic-step">
+          <div class="spark" aria-hidden="true">✦</div>
+          <h3>A Scent for Every Mood</h3>
+          <p>From quiet evenings to celebrations — a scent for you.</p>
+        </div>
+        <div class="ceramic-step">
+          <div class="spark" aria-hidden="true">✦</div>
+          <h3>A Design for Every Corner</h3>
+          <p>Glass, mould, tin and wooden jars for every corner.</p>
+        </div>
+        <div class="ceramic-step">
+          <div class="spark" aria-hidden="true">✦</div>
+          <h3>Gifting, Made Personal</h3>
+          <p>Customised for your occasion, colours and inspiration.</p>
+        </div>
+      </div>
+    </div>
+    <div class="ceramic-story">
+      <h2>How They Are Made</h2>
+      <div class="eyebrow">From melted wax to your home</div>
+      <div class="divider"><span></span></div>
+      <div class="ceramic-steps">
+        <div class="ceramic-step">
+          <div class="spark" aria-hidden="true">✦</div>
+          <h3>Melted &amp; Scented</h3>
+          <p>Wax is melted slowly and blended with fragrance, right through each candle.</p>
+        </div>
+        <div class="ceramic-step">
+          <div class="spark" aria-hidden="true">✦</div>
+          <h3>Poured by Hand</h3>
+          <p>Each candle is poured by hand and finished carefully, one piece at a time.</p>
+        </div>
+        <div class="ceramic-step">
+          <div class="spark" aria-hidden="true">✦</div>
+          <h3>Cured &amp; Finished</h3>
+          <p>Left to cure and set, then checked and finished by hand before it is yours.</p>
+        </div>
+      </div>
+    </div>
+    <p class="candles-crosslink">Looking for candles in ceramic? <a href="#products-ceramic-candles" onclick="return goProducts('ceramic-candles')">Explore Ceramics →</a></p>
   <div class="toolbar">
     <input type="search" id="search" placeholder="Search candles…" oninput="renderProducts()">
     <button class="view-toggle" id="viewToggle" onclick="toggleView()">Clean list view</button>
     <div class="filters" id="filters"></div>
   </div>
   <div id="catalog"></div>
+    <div class="ceramic-care">
+      <h2>A Little Care, A Longer Glow</h2>
+      <div class="eyebrow">For every Rivaah Box candle</div>
+      <div class="divider"><span></span></div>
+      <div class="ceramic-care-grid">
+        <div class="ceramic-care-item">
+          <div class="spark" aria-hidden="true">✦</div>
+          <h3>First Burn Matters</h3>
+          <p>Let the first burn melt the wax right to the edges of the jar.</p>
+        </div>
+        <div class="ceramic-care-item">
+          <div class="spark" aria-hidden="true">✦</div>
+          <h3>Trim the Wick</h3>
+          <p>Trim the wick to about 5 mm before every burn for a clean flame.</p>
+        </div>
+        <div class="ceramic-care-item">
+          <div class="spark" aria-hidden="true">✦</div>
+          <h3>Not Too Long</h3>
+          <p>Burn for 3–4 hours at a time, then let the candle rest a while.</p>
+        </div>
+      </div>
+    </div>
   </div>
   <div id="ceramicsPanel" class="ceramics-panel" role="tabpanel" aria-labelledby="tabCeramics" hidden>
     <!-- Ceramics hero: add owner's ceramic photo here when available -->
@@ -1483,7 +1571,7 @@ function goProducts(kind,push){
   closeDrop();closeMenu();
   const ae=document.activeElement;
   if(ae&&ae.closest&&ae.closest('#productsDrop'))ae.blur();
-  const target=kind==='candles'?document.getElementById('products')
+  const target=kind==='candles'?document.getElementById('candlesPanel')
     :kind==='wax-sachets'?document.getElementById('waxPanel')
     :document.getElementById(kind==='ceramic-candles'?'ceramic-candles':'ceramic-designs');
   requestAnimationFrame(()=>{if(target)target.scrollIntoView({behavior:'smooth'})});
