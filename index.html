@@ -206,6 +206,24 @@ section{padding-top:96px}
 .filters button{height:40px;border-radius:999px;padding:0 14px;font-size:13px;white-space:nowrap;background:var(--surface);border:1px solid var(--border);color:var(--dim);cursor:pointer}
 @media(min-width:640px){.filters button{height:36px;font-size:12px}}
 .filters button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+/* candles / ceramics tabs + coming soon */
+.product-tabs{margin:36px auto 0;display:flex;justify-content:center;gap:6px;padding:6px;width:fit-content;max-width:100%;border:1px solid var(--border);border-radius:999px;background:var(--surface)}
+.product-tabs button{white-space:nowrap;min-height:44px;padding:10px 34px;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--dim);font-family:inherit;font-size:14px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .25s ease,color .25s ease}
+.product-tabs button.on{background:var(--accent);color:var(--on-accent)}
+.product-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:480px){.product-tabs{width:100%}.product-tabs button{flex:1;padding:10px 12px;font-size:13px}}
+.ceramics-panel{margin-top:8px}
+.coming-card{margin:36px auto 0;max-width:560px;text-align:center;padding:52px 28px;border:1px solid var(--border);border-radius:24px;background:radial-gradient(ellipse 70% 90% at 50% 0%,rgba(205,169,106,.16),transparent 70%),var(--surface)}
+.coming-card .spark{color:var(--accent);font-size:20px;letter-spacing:.6em;text-indent:.6em}
+.coming-card h3{margin-top:16px;font-size:30px}
+.coming-card p{margin:14px auto 0;max-width:420px;font-size:14.5px;line-height:1.75;color:var(--dim)}
+.ceramics-cta{margin-top:52px;text-align:center}
+.ceramics-cta .lead{font-size:17px;color:var(--text)}
+.ceramic-teaser{margin:64px auto 0;max-width:760px;text-align:center;padding:48px 28px;border:1px solid var(--border);border-radius:24px;background:radial-gradient(ellipse 70% 100% at 50% 0%,rgba(205,169,106,.15),transparent 70%),var(--surface)}
+.ceramic-teaser h2{font-size:32px}
+.ceramic-teaser .eyebrow{margin-top:10px}
+.ceramic-teaser p{margin:18px auto 0;max-width:520px;font-size:15px;line-height:1.8;color:var(--dim)}
+.ceramic-teaser .btn{margin-top:26px}
 .cat-title{margin-top:64px;display:flex;align-items:center;justify-content:center;gap:12px}
 .cat-title:first-child{margin-top:32px}
 @media(min-width:640px){.cat-title{gap:20px}}
@@ -637,6 +655,12 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
     <div class="eyebrow">Loved most</div>
     <div class="best-grid" id="homeBest"></div>
   </div>
+  <div class="ceramic-teaser">
+    <h2>Now in Ceramic</h2>
+    <div class="eyebrow">Coming soon</div>
+    <p>Handmade vessels, with and without the flame — ceramic designs to keep, and ceramic candles to light. Something beautiful is taking shape.</p>
+    <button class="btn outline" type="button" onclick="goCeramics()">Explore Ceramics</button>
+  </div>
   <div class="reels" id="reels">
     <h2>Our Reels</h2>
     <div class="eyebrow">From our Instagram</div>
@@ -678,16 +702,33 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
 <section id="products">
   <div class="section-head">
     <h2>Our Products</h2>
-    <div class="eyebrow">Handcrafted candles</div>
+    <div class="eyebrow">Candles &amp; Ceramics</div>
     <div class="divider"><span></span></div>
   </div>
   <p class="products-intro">DM us the candle name + PIN code for the total incl. Shipping. We deliver pan-India.<br><br>Seen something you love on Pinterest? Share your inspiration with us and we'll recreate it the Rivaah Box way.<br>DM us to discuss your custom order.</p>
+  <div class="product-tabs" role="tablist" aria-label="Product collections">
+    <button type="button" role="tab" id="tabCandles" class="on" aria-selected="true" aria-controls="candlesPanel" onclick="setProductTab('candles')">Candles</button>
+    <button type="button" role="tab" id="tabCeramics" aria-selected="false" aria-controls="ceramicsPanel" onclick="setProductTab('ceramics')">Ceramics</button>
+  </div>
+  <div id="candlesPanel" role="tabpanel" aria-labelledby="tabCandles">
   <div class="toolbar">
     <input type="search" id="search" placeholder="Search candles…" oninput="renderProducts()">
     <button class="view-toggle" id="viewToggle" onclick="toggleView()">Clean list view</button>
     <div class="filters" id="filters"></div>
   </div>
   <div id="catalog"></div>
+  </div>
+  <div id="ceramicsPanel" class="ceramics-panel" role="tabpanel" aria-labelledby="tabCeramics" hidden>
+    <div id="ceramicsCatalog"></div>
+    <div class="ceramics-cta">
+      <p class="lead">Want to be the first to know when ceramics arrive?</p>
+      <div class="pills">
+        <a href="https://www.instagram.com/rivaahbox/" target="_blank" rel="noopener">Instagram DM ↗</a>
+        <a href="https://wa.me/919587224746?text=Hi+Rivaah+Box%2C+please+tell+me+about+your+ceramics" target="_blank" rel="noopener">WhatsApp ↗</a>
+        <a href="tel:+919587224746">Call us</a>
+      </div>
+    </div>
+  </div>
   <div class="bulk">
     <div class="divider"><span></span></div>
     <h2>Bulk &amp; B2B Orders</h2>
@@ -1024,6 +1065,9 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
 
 <script>
 const WA='919587224746';
+/* Add future ceramic products to PRODUCTS with type:'Ceramic Design' (empty pieces)
+   or type:'Ceramic Candle'. They will render as cards under Ceramics with Add to Cart,
+   and appear in the bulk quote list automatically. Image: images/<slug>.jpg */
 const PRODUCTS=[
 {name:'Chandan',hindi:'चंदन',slug:'chandan',type:'Wooden Jar',price:599,best:true,desc:'The first Rivaah Box creation, warm and handcrafted.',url:'https://www.instagram.com/p/DepVSUCzWij/'},
 {name:'Sunehra',hindi:'सुनहरा',slug:'sunehra',type:'Tin',price:1499,best:true,desc:'A golden glow for your most beautiful moments.',url:'https://www.instagram.com/p/Der0EgaTmg5/'},
@@ -1048,6 +1092,12 @@ const PRODUCTS=[
 {name:'Maru',hindi:'मरु',slug:'maru',type:'Wooden Jar',price:499,desc:'Earthy, nature-rooted warmth with a touch of wilderness.',url:'https://www.instagram.com/p/DfpOGAsTdei/'}
 ];
 const CATS=['Bestsellers','Glass Jar','Mould','Tea Light','Tin','Wooden Jar'];
+const CERAMIC_CATS=[
+ {type:'Ceramic Design',title:'Ceramic Designs',coming:'Empty ceramic pieces, made to be kept — vessels and designs for your shelves, tables and quiet corners.'},
+ {type:'Ceramic Candle',title:'Ceramic Candles',coming:'Our candles, poured into ceramic — a vessel that stays with you long after the flame has finished.'}
+];
+const isCeramic=p=>CERAMIC_CATS.some(c=>c.type===p.type);
+let activeTab='candles';
 let activeFilter='Bestsellers', listView=false, rangrezColour='Pink';
 let cart={};
 try{cart=JSON.parse(localStorage.getItem('rivaah-cart-v1')||'{}')}catch(e){cart={}}
@@ -1077,11 +1127,11 @@ function cardHTML(p){
       <button class="arrow next" ${idx===p.colours.length-1?'disabled':''} onclick="stepColour(1)" aria-label="Next colour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
       <div class="dots">${p.colours.map(c=>`<span class="${c===rangrezColour?'on':''}" onclick="setColour('${c}')"></span>`).join('')}</div></div>`;
   }else{
-    photo=`<div class="photo">${p.best?'<span class="tag">Bestseller</span>':''}<img src="images/${p.slug}.jpg" alt="${p.name} candle" loading="lazy"></div>`;
+    photo=`<div class="photo">${p.best?'<span class="tag">Bestseller</span>':''}<img src="images/${p.slug}.jpg" alt="${p.name}${p.type==='Ceramic Design'?'':' candle'}" loading="lazy"></div>`;
   }
   const chips=p.colours?`<div class="colour-label">Colour</div><div class="chips">${p.colours.map(c=>{const n=cart[p.slug+':'+c]||0;return `<button class="chip ${c===rangrezColour?'on':''}" onclick="setColour('${c}')"><span class="dot" style="background:${COLOUR_DOTS[c]}"></span>${c}${n?`<span class="n">${n}</span>`:''}</button>`}).join('')}</div>`:'';
   return `<article class="card">${photo}<div class="card-body">
-    <h3>${p.name} <span class="hindi">(${p.hindi})</span></h3><p>${p.desc}</p>
+    <h3>${p.name}${p.hindi?` <span class="hindi">(${p.hindi})</span>`:''}</h3><p>${p.desc}</p>
     <div class="price">${inr(p.price)}${p.each?' each':''} + Shipping</div>
     ${chips}${actionHTML(p,key,qty)}${contactHTML(p.name)}
   </div></article>`;
@@ -1120,13 +1170,13 @@ function renderProducts(){
   const wrap=document.getElementById('catalog');
   wrap.className=listView?'list-view':'';
   if(q){
-    const hits=PRODUCTS.filter(p=>(p.name+' '+p.hindi+' '+p.type).toLowerCase().includes(q));
+    const hits=PRODUCTS.filter(p=>!isCeramic(p)&&(p.name+' '+(p.hindi||'')+' '+p.type).toLowerCase().includes(q));
     wrap.innerHTML=hits.length?(listView?`<div class="grid">${hits.map(listRowHTML).join('')}</div>`:`<div class="grid">${hits.map(cardHTML).join('')}</div>`):'<p style="text-align:center;color:var(--dim);margin-top:40px">No candles found. DM, WhatsApp or call us — we customise too.</p>';
     return;
   }
   if(activeFilter==='Bestsellers'){
     const render=listView?listRowHTML:cardHTML;
-    let html=`<div class="cat-title"><span class="diamond"></span><h2>Bestsellers</h2><span class="diamond"></span></div><div class="grid">${PRODUCTS.filter(p=>p.best).map(render).join('')}</div>`;
+    let html=`<div class="cat-title"><span class="diamond"></span><h2>Bestsellers</h2><span class="diamond"></span></div><div class="grid">${PRODUCTS.filter(p=>p.best&&!isCeramic(p)).map(render).join('')}</div>`;
     ['Glass Jar','Mould','Tea Light','Tin','Wooden Jar'].forEach(cat=>{
       html+=`<div class="cat-title"><span class="diamond"></span><h2>${cat} Candles</h2><span class="diamond"></span></div><div class="grid">${PRODUCTS.filter(p=>p.type===cat).map(render).join('')}</div>`;
     });
@@ -1135,10 +1185,36 @@ function renderProducts(){
     wrap.innerHTML=`<div class="cat-title"><span class="diamond"></span><h2>${activeFilter} Candles</h2><span class="diamond"></span></div><div class="grid">${PRODUCTS.filter(p=>p.type===activeFilter).map(listView?listRowHTML:cardHTML).join('')}</div>`;
   }
 }
+function renderCeramics(){
+  const wrap=document.getElementById('ceramicsCatalog');
+  if(!wrap)return;
+  wrap.innerHTML=CERAMIC_CATS.map(c=>{
+    const items=PRODUCTS.filter(p=>p.type===c.type);
+    const body=items.length
+      ?`<div class="grid">${items.map(cardHTML).join('')}</div>`
+      :`<div class="coming-card"><div class="spark">✦ ✦ ✦</div><h3>Coming Soon</h3><p>${c.coming}</p></div>`;
+    return `<div class="cat-title"><span class="diamond"></span><h2>${c.title}</h2><span class="diamond"></span></div>${body}`;
+  }).join('');
+}
+function setProductTab(tab){
+  activeTab=tab;
+  const candles=tab==='candles';
+  document.getElementById('candlesPanel').hidden=!candles;
+  document.getElementById('ceramicsPanel').hidden=candles;
+  const tc=document.getElementById('tabCandles'),tk=document.getElementById('tabCeramics');
+  tc.classList.toggle('on',candles);tk.classList.toggle('on',!candles);
+  tc.setAttribute('aria-selected',candles);tk.setAttribute('aria-selected',!candles);
+  if(!candles)renderCeramics();
+}
+function goCeramics(){
+  setProductTab('ceramics');
+  document.getElementById('products').scrollIntoView({behavior:'smooth'});
+}
 function toggleView(){listView=!listView;document.getElementById('viewToggle').textContent=listView?'Photo view':'Clean list view';renderProducts()}
 function renderAll(){
   document.getElementById('homeBest').innerHTML=PRODUCTS.filter(p=>p.best).map(bestCardHTML).join('');
   renderProducts();
+  renderCeramics();
   renderFavourites();
 }
 function cartEntries(){
@@ -1193,7 +1269,7 @@ function placeOrder(ev){
 let quoteSent=false;
 const QUOTE_MAX_ROWS=10;
 const quoteOptions='<option value="">Select a candle</option>'
-  +PRODUCTS.map(p=>`<option value="${p.name}">${p.name} (${p.hindi})</option>`).join('')
+  +PRODUCTS.map(p=>`<option value="${p.name}">${p.name}${p.hindi?' ('+p.hindi+')':''}</option>`).join('')
   +'<option value="Custom / Not sure yet">Custom / Not sure yet</option>';
 function addQuoteRow(focusIt){
   const wrap=document.getElementById('qRows');
