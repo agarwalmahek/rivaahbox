@@ -2344,7 +2344,7 @@ window.addEventListener('resize',()=>{if(window.innerWidth>767)closeMenu()});
       if(i===index)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current');
     });
   }
-  const AUTOPLAY_MS=8000;
+  const AUTOPLAY_MS=5000;
   function paused(){return reduced||hoverPause||focusPause||touchPause||dragging||document.hidden||!inView}
   function stop(){if(timer){clearTimeout(timer);timer=null}}
   function start(){
