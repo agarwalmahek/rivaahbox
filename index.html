@@ -219,6 +219,16 @@ section{padding-top:96px}
 .products-intro .intro-line{display:block}
 .products-intro .intro-gap{margin-top:22px}
 @media(min-width:1024px){.products-intro{max-width:1100px}.products-intro .intro-line{white-space:nowrap}}
+/* one-line intros on desktop, natural wrap on phone/tablet */
+.intro .intro-line,.ceramics-hero p .intro-line,.ceramic-teaser p .intro-line,footer .custom .intro-line{display:block}
+@media(min-width:1024px){
+  .intro{max-width:1100px}.intro .intro-line{white-space:nowrap}
+  .hero-custom{max-width:1100px}.hero-custom span{white-space:nowrap}
+  .ceramics-hero p{max-width:1100px}.ceramics-hero p .intro-line{white-space:nowrap}
+  .ceramic-teaser{max-width:920px}.ceramic-teaser p{max-width:840px}.ceramic-teaser p .intro-line{white-space:nowrap}
+  .contact-italic{max-width:1100px;white-space:nowrap}
+  footer .custom{max-width:1100px}footer .custom .intro-line{white-space:nowrap}
+}
 .toolbar{margin-top:40px;border-bottom:1px solid var(--border);padding-bottom:20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .toolbar input[type=search]{height:44px;border-radius:999px;background:var(--surface);border:1px solid var(--border);padding:0 16px;font-size:14px;font-family:inherit;color:var(--text);min-width:170px;flex:1}
 @media(min-width:640px){.toolbar input[type=search]{max-width:260px}}
@@ -767,7 +777,7 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
   <p class="tagline">A gift. A memory. A ritual.</p>
   <div class="eyebrow">Handcrafted for gifting</div>
   <div class="divider"><span></span></div>
-  <p class="intro">Curated · Crafted · Cherished — handcrafted pieces for your home and your gifting, delivered pan-India. Find us on Instagram at <a href="https://www.instagram.com/rivaahbox/" target="_blank" rel="noopener">@rivaahbox</a>.</p>
+  <p class="intro"><span class="intro-line">Curated · Crafted · Cherished — handcrafted pieces for your home and your gifting, delivered pan-India.</span><span class="intro-line">Find us on Instagram at <a href="https://www.instagram.com/rivaahbox/" target="_blank" rel="noopener">@rivaahbox</a>.</span></p>
   <div class="hero-custom">
     <span>Seen something you love on Pinterest? Share your inspiration with us and we'll recreate it the Rivaah Box way.</span>
     <span>DM us to discuss your custom order.</span>
@@ -793,7 +803,7 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
   <div class="ceramic-teaser">
     <h2>Now in Ceramic</h2>
     <div class="eyebrow">Coming soon</div>
-    <p>Handmade vessels, with and without the flame — ceramic designs to keep, and ceramic candles to light. Something beautiful is taking shape.</p>
+    <p><span class="intro-line">Handmade vessels, with and without the flame — ceramic designs to keep, and ceramic candles to light.</span><span class="intro-line">Something beautiful is taking shape.</span></p>
     <button class="btn outline" type="button" onclick="goCeramics()">Explore Ceramics</button>
   </div>
   <div class="reels" id="reels">
@@ -919,7 +929,7 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
       <h2>Candles</h2>
       <div class="eyebrow">HAND-POURED, MADE WITH LOVE</div>
       <div class="divider"><span></span></div>
-      <p>Small-batch candles for slow evenings, soft light and thoughtful gifting.</p>
+      <p><span class="intro-line">Small-batch candles for slow evenings, soft light and thoughtful gifting.</span></p>
     </div>
     <div class="marquee ceramics-ribbon" aria-label="Handcrafted Candles, Customisation Available, Pinterest Inspiration Recreated, Bulk and Wedding Gifting, Pan-India Delivery, Made with Love">
       <div class="marquee-track"><div class="marquee-group"><span>Handcrafted Candles</span><i>✦</i><span>Customisation Available</span><i>✦</i><span>Pinterest Inspiration Recreated</span><i>✦</i><span>Bulk &amp; Wedding Gifting</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>Made with Love</span><i>✦</i><span>Handcrafted Candles</span><i>✦</i><span>Customisation Available</span><i>✦</i><span>Pinterest Inspiration Recreated</span><i>✦</i><span>Bulk &amp; Wedding Gifting</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>Made with Love</span><i>✦</i></div><div class="marquee-group" aria-hidden="true"><span>Handcrafted Candles</span><i>✦</i><span>Customisation Available</span><i>✦</i><span>Pinterest Inspiration Recreated</span><i>✦</i><span>Bulk &amp; Wedding Gifting</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>Made with Love</span><i>✦</i><span>Handcrafted Candles</span><i>✦</i><span>Customisation Available</span><i>✦</i><span>Pinterest Inspiration Recreated</span><i>✦</i><span>Bulk &amp; Wedding Gifting</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>Made with Love</span><i>✦</i></div></div>
@@ -1010,7 +1020,7 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
       <h2>Ceramics</h2>
       <div class="eyebrow">SHAPED BY HAND, MADE TO STAY</div>
       <div class="divider"><span></span></div>
-      <p>Vessels that hold a flame today, and your everyday moments tomorrow.</p>
+      <p><span class="intro-line">Vessels that hold a flame today, and your everyday moments tomorrow.</span></p>
     </div>
     <div class="marquee ceramics-ribbon" aria-label="Handcrafted Ceramics, Ceramic Candles, Made to Be Kept, Pan-India Delivery, A Gift. A Memory. A Ritual.">
       <div class="marquee-track"><div class="marquee-group"><span>Handcrafted Ceramics</span><i>✦</i><span>Ceramic Candles</span><i>✦</i><span>Made to Be Kept</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>A Gift. A Memory. A Ritual.</span><i>✦</i><span>Handcrafted Ceramics</span><i>✦</i><span>Ceramic Candles</span><i>✦</i><span>Made to Be Kept</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>A Gift. A Memory. A Ritual.</span><i>✦</i></div><div class="marquee-group" aria-hidden="true"><span>Handcrafted Ceramics</span><i>✦</i><span>Ceramic Candles</span><i>✦</i><span>Made to Be Kept</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>A Gift. A Memory. A Ritual.</span><i>✦</i><span>Handcrafted Ceramics</span><i>✦</i><span>Ceramic Candles</span><i>✦</i><span>Made to Be Kept</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>A Gift. A Memory. A Ritual.</span><i>✦</i></div></div>
@@ -1076,7 +1086,7 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
       <h2>Wax Sachets</h2>
       <div class="eyebrow">FRAGRANCE, WITHOUT THE FLAME</div>
       <div class="divider"><span></span></div>
-      <p>Scented wax ornaments with fragrance and botanicals, made to freshen the small spaces a candle cannot reach — wardrobes, drawers and linens.</p>
+      <p><span class="intro-line">Scented wax ornaments with fragrance and botanicals, made to freshen</span><span class="intro-line">the small spaces a candle cannot reach — wardrobes, drawers and linens.</span></p>
     </div>
     <div class="marquee ceramics-ribbon" aria-label="Flame-Free Fragrance, Wardrobes and Drawers, Handcrafted Wax Sachets, Pan-India Delivery, A Gift. A Memory. A Ritual.">
       <div class="marquee-track"><div class="marquee-group"><span>Flame-Free Fragrance</span><i>✦</i><span>Wardrobes &amp; Drawers</span><i>✦</i><span>Handcrafted Wax Sachets</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>A Gift. A Memory. A Ritual.</span><i>✦</i><span>Flame-Free Fragrance</span><i>✦</i><span>Wardrobes &amp; Drawers</span><i>✦</i><span>Handcrafted Wax Sachets</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>A Gift. A Memory. A Ritual.</span><i>✦</i></div><div class="marquee-group" aria-hidden="true"><span>Flame-Free Fragrance</span><i>✦</i><span>Wardrobes &amp; Drawers</span><i>✦</i><span>Handcrafted Wax Sachets</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>A Gift. A Memory. A Ritual.</span><i>✦</i><span>Flame-Free Fragrance</span><i>✦</i><span>Wardrobes &amp; Drawers</span><i>✦</i><span>Handcrafted Wax Sachets</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>A Gift. A Memory. A Ritual.</span><i>✦</i></div></div>
@@ -1352,7 +1362,7 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
     <div class="eyebrow">We would love to hear from you</div>
     <div class="divider"><span></span></div>
   </div>
-  <p class="contact-italic">DM us the candle name + PIN code for the total incl. Shipping.</p>
+  <p class="contact-italic">DM us the product name + PIN code for the total incl. Shipping.</p>
   <p class="contact-body">We deliver pan-India.</p>
   <div class="contact-blocks">
     <a class="contact-block" href="https://www.instagram.com/rivaahbox/" target="_blank" rel="noopener"><div class="value">@rivaahbox</div><div class="label">Instagram DM</div></a>
@@ -1379,7 +1389,7 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
 <footer>
   <div class="divider"><span></span></div>
   <p class="tagline">A gift. A memory. A ritual.</p>
-  <p class="custom">Seen something you love on Pinterest? Share your inspiration with us and we'll recreate it the Rivaah Box way.<br>DM us to discuss your custom order.</p>
+  <p class="custom"><span class="intro-line">Seen something you love on Pinterest? Share your inspiration with us and we'll recreate it the Rivaah Box way.</span><span class="intro-line">DM us to discuss your custom order.</span></p>
   <p class="small">Handcrafted for gifting · Pan-India delivery</p>
   <nav class="footer-nav">
     <a href="#home">Home</a><a href="#products">Our Products</a><a href="#customization">Customization</a>
@@ -1941,7 +1951,7 @@ const POSTS=[
 ];
 document.getElementById('blogGrid').innerHTML=POSTS.map(p=>`<article class="blog-card"><a class="blog-thumb" href="blog/${p.slug}/" target="_blank" rel="noopener" aria-label="Read: ${p.t}">${p.img?`<img src="${p.img}" alt="${p.t} — Rivaah Box" loading="lazy">`:`<div class="blog-ph" aria-hidden="true"><span class="spark">✦</span><span class="word">${p.ph}</span><span class="soon">Coming soon</span></div>`}</a><div class="blog-cat">${p.c}</div><h3><a href="blog/${p.slug}/" target="_blank" rel="noopener">${p.t}</a></h3><p class="excerpt">${p.b}</p><a class="read-more" href="blog/${p.slug}/" target="_blank" rel="noopener">Read more</a></article>`).join('');
 const FAQS=[
-{q:'How do I order?',a:'Add candles to your cart and check out — your order opens on WhatsApp. Or DM us the candle name + PIN code for the total incl. Shipping.'},
+{q:'How do I order?',a:'Add products to your cart and check out — your order opens on WhatsApp. Or DM us the product name + PIN code for the total incl. Shipping.'},
 {q:'What are the prices?',a:'Prices are shown with every candle in Our Products, as ₹X + Shipping. Share your PIN code and we will confirm the final total incl. Shipping.'},
 {q:'Do you deliver pan-India?',a:'Yes, we deliver pan-India. Shipping depends on your PIN code, so we confirm the final total before you pay.'},
 {q:'Do you customise candles?',a:'Yes, we customise based on your requirements — even Pinterest inspiration! Share your idea and we will recreate it the Rivaah Box way.'},
@@ -2281,7 +2291,7 @@ const FOUNDER_QA=[
  {q:'How did you start making candles?',a:'For both of us, it was a shared dream — to step away from the 9–5 and build something of our own, straight from the heart. Rivaah Box began with our love for thoughtful gestures and meaningful celebrations. Every candle is handcrafted, so that every gift becomes a memory. 🕯️'},
  {q:'Why the name Rivaah Box?',a:'Rivaah means a precious gift from God. We believe a gift is never just a thing — it is a memory, a ritual. That is why we say: A gift. A memory. A ritual.'},
  {q:'How do I get a custom candle made?',a:'It is very easy! Seen something you love on Pinterest? Share your inspiration with us and we\u2019ll recreate it the Rivaah Box way. Simply send us your idea on DM or WhatsApp, and we will customise it to your requirements.'},
- {q:'Which candle is best for gifting?',a:'Our bestsellers are Chandan, Sunehra and Saanjh — these three are loved the most. To order, DM us the candle name + PIN code for the total incl. Shipping, or add to cart on rivaahbox.in. We deliver pan-India.'},
+ {q:'Which candle is best for gifting?',a:'Our bestsellers are Chandan, Sunehra and Saanjh — these three are loved the most. To order, DM us the product name + PIN code for the total incl. Shipping, or add to cart on rivaahbox.in. We deliver pan-India.'},
  {q:'Do you take bulk orders?',a:'Yes, absolutely! We take bulk orders for weddings, corporate gifting and return gifts — 15% off on 25–49 pieces, 25% off on 50–99, and 35% off on 100+ (Shipping extra). Use the Get a Quote form in the Bulk section below to request a quote directly on WhatsApp.'}
 ];
 let askTimer=null;
