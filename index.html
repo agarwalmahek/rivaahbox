@@ -148,8 +148,8 @@ section{padding-top:96px}
 }
 /* site-wide mouse tilt (desktop) */
 @media(hover:hover) and (pointer:fine){
-  .best-card,.card,.list-row,.stagger-imgs img,.blog-card,.tier,.contact-block,.ceramic-tile{transition:transform .45s cubic-bezier(.2,.8,.25,1)}
-  .best-card.is-tilting,.card.is-tilting,.list-row.is-tilting,.stagger-imgs img.is-tilting,.blog-card.is-tilting,.tier.is-tilting,.contact-block.is-tilting,.ceramic-tile.is-tilting{transition:transform .12s ease-out;will-change:transform;position:relative;z-index:2}
+  .best-card,.card,.list-row,.stagger-imgs img,.blog-card,.tier,.contact-block{transition:transform .45s cubic-bezier(.2,.8,.25,1)}
+  .best-card.is-tilting,.card.is-tilting,.list-row.is-tilting,.stagger-imgs img.is-tilting,.blog-card.is-tilting,.tier.is-tilting,.contact-block.is-tilting{transition:transform .12s ease-out;will-change:transform;position:relative;z-index:2}
   .best-card.is-tilting img,.card.is-tilting .photo,.blog-card.is-tilting img,.stagger-imgs img.is-tilting{box-shadow:0 24px 44px rgba(0,0,0,.42),0 0 34px rgba(255,176,92,.10)}
 }
 /* marquee strip */
@@ -241,7 +241,7 @@ section{padding-top:96px}
 .coming-card p{margin:14px auto 0;max-width:420px;font-size:14.5px;line-height:1.75;color:var(--dim)}
 .ceramics-cta{margin-top:52px;text-align:center}
 .ceramics-cta .lead{font-size:17px;color:var(--text)}
-/* rich ceramics section: hero, ribbon, tiles, story, care */
+/* rich ceramics section: hero, ribbon, story, care */
 .ceramics-hero{position:relative;overflow:hidden;margin-top:40px;text-align:center;padding:64px 28px 58px;border:1px solid var(--border);border-radius:24px;background:radial-gradient(ellipse 72% 95% at 50% 0%,rgba(205,169,106,.2),transparent 70%),var(--surface)}
 .ceramics-hero:before{content:"";position:absolute;left:50%;top:-190px;width:380px;height:380px;transform:translateX(-50%);border:1px solid rgba(205,169,106,.28);border-radius:50%;pointer-events:none}
 .ceramics-hero:after{content:"";position:absolute;left:50%;top:-150px;width:300px;height:300px;transform:translateX(-50%);border:1px solid rgba(205,169,106,.16);border-radius:50%;pointer-events:none}
@@ -253,14 +253,6 @@ section{padding-top:96px}
 .ceramics-hero p{margin:22px auto 0;max-width:560px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:20px;line-height:1.6;color:var(--dim)}
 .ceramics-ribbon{margin-top:32px}
 @media(max-width:480px){.ceramics-ribbon{margin-top:24px}}
-.ceramic-tiles{margin-top:48px;display:grid;grid-template-columns:1fr;gap:20px}
-@media(min-width:640px){.ceramic-tiles{grid-template-columns:repeat(2,1fr)}}
-.ceramic-tile{display:flex;flex-direction:column;align-items:center;height:100%;text-align:center;padding:42px 30px 36px;border:1px solid var(--border);border-radius:24px;background:radial-gradient(ellipse 80% 90% at 50% 0%,rgba(205,169,106,.13),transparent 70%),var(--surface);text-decoration:none;color:var(--text)}
-.ceramic-tile .spark{color:var(--accent);font-size:16px}
-.ceramic-tile h3{margin-top:14px;font-size:32px;line-height:1.2}
-.ceramic-tile p{margin-top:12px;max-width:34ch;font-size:14.5px;line-height:1.75;color:var(--dim)}
-.ceramic-tile .explore{margin-top:auto;padding-top:24px;font-size:11px;text-transform:uppercase;letter-spacing:.28em;color:var(--accent)}
-.ceramic-tile:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .ceramic-story{margin-top:76px;text-align:center}
 .ceramic-story h2{font-size:36px;line-height:1.25}
 @media(min-width:640px){.ceramic-story h2{font-size:42px}}
@@ -284,15 +276,15 @@ section{padding-top:96px}
 .ceramic-care-item h3{margin-top:10px;font-size:24px}
 .ceramic-care-item p{margin:8px auto 0;max-width:30ch;font-size:14px;line-height:1.7;color:var(--dim)}
 /* uniform card rows: equal heights, top-aligned, reserved 2-line descriptions on desktop */
-.ceramic-steps,.wax-why,.ceramic-tiles,.ceramic-care-grid{align-items:stretch}
+.ceramic-steps,.wax-why,.ceramic-care-grid{align-items:stretch}
 .ceramic-step{display:flex;flex-direction:column;align-items:center}
 .ceramic-step p{width:100%}
 @media(min-width:1024px){.wax-why .ceramic-step h3{font-size:25px;white-space:nowrap}}
 @media(min-width:768px){
-.ceramic-steps .ceramic-step p,.wax-why .ceramic-step p,.ceramic-tile p{min-height:calc(2*1.75em)}
+.ceramic-steps .ceramic-step p,.wax-why .ceramic-step p{min-height:calc(2*1.75em)}
 .ceramic-care-item p{min-height:calc(2*1.7em)}
 }
-@media(max-width:480px){.ceramics-hero{padding:52px 20px 46px}.ceramic-tile{padding:36px 22px 32px}.ceramic-care{padding:42px 20px 38px}}
+@media(max-width:480px){.ceramics-hero{padding:52px 20px 46px}.ceramic-care{padding:42px 20px 38px}}
 @media(prefers-reduced-motion:reduce){.ceramic-step.will-reveal{opacity:1;transform:none;transition:none}}
 .ceramic-teaser{margin:64px auto 0;max-width:760px;text-align:center;padding:48px 28px;border:1px solid var(--border);border-radius:24px;background:radial-gradient(ellipse 70% 100% at 50% 0%,rgba(205,169,106,.15),transparent 70%),var(--surface)}
 .ceramic-teaser h2{font-size:32px}
@@ -815,20 +807,6 @@ form input,form textarea{width:100%;max-width:100%;min-width:0;padding:10px 12px
     </div>
     <div class="marquee ceramics-ribbon" aria-label="Handcrafted Ceramics, Ceramic Candles, Made to Be Kept, Pan-India Delivery, A Gift. A Memory. A Ritual.">
       <div class="marquee-track"><div class="marquee-group"><span>Handcrafted Ceramics</span><i>✦</i><span>Ceramic Candles</span><i>✦</i><span>Made to Be Kept</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>A Gift. A Memory. A Ritual.</span><i>✦</i><span>Handcrafted Ceramics</span><i>✦</i><span>Ceramic Candles</span><i>✦</i><span>Made to Be Kept</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>A Gift. A Memory. A Ritual.</span><i>✦</i></div><div class="marquee-group" aria-hidden="true"><span>Handcrafted Ceramics</span><i>✦</i><span>Ceramic Candles</span><i>✦</i><span>Made to Be Kept</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>A Gift. A Memory. A Ritual.</span><i>✦</i><span>Handcrafted Ceramics</span><i>✦</i><span>Ceramic Candles</span><i>✦</i><span>Made to Be Kept</span><i>✦</i><span>Pan-India Delivery</span><i>✦</i><span>A Gift. A Memory. A Ritual.</span><i>✦</i></div></div>
-    </div>
-    <div class="ceramic-tiles">
-      <a class="ceramic-tile" href="#products-ceramics" onclick="return goProducts('ceramics')">
-        <span class="spark" aria-hidden="true">✦</span>
-        <h3>Ceramic Designs</h3>
-        <p>Empty ceramic pieces, ready for your shelves, your table and your rituals.</p>
-        <span class="explore">Explore Designs ↓</span>
-      </a>
-      <a class="ceramic-tile" href="#products-ceramic-candles" onclick="return goProducts('ceramic-candles')">
-        <span class="spark" aria-hidden="true">✦</span>
-        <h3>Ceramic Candles</h3>
-        <p>Our candles poured into ceramic — when the flame ends, the vessel stays.</p>
-        <span class="explore">Explore Candles ↓</span>
-      </a>
     </div>
     <div class="ceramic-story">
       <h2>The Ceramic Story</h2>
@@ -1948,7 +1926,7 @@ updateReelArrows();refreshReelPlayback();
 (function(){
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   if(!window.matchMedia('(hover: hover) and (pointer: fine)').matches)return;
-  const SEL='.best-card,.card,.list-row,.stagger-imgs img,.blog-card,.tier,.contact-block,.ceramic-tile';
+  const SEL='.best-card,.card,.list-row,.stagger-imgs img,.blog-card,.tier,.contact-block';
   let cur=null,raf=null,last=null;
   function reset(el){
     if(!el)return;
