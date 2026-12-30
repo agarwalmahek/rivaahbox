@@ -885,6 +885,28 @@ main,header,footer,section{max-width:100%}
   .hero h1,.tagline,.intro,.hero-custom{max-width:100%;overflow-wrap:break-word}
   .best-card .add-btn{padding:10px 4px}
 }
+/* phone hero declutter (mobile only, desktop unchanged) */
+@media(max-width:767px){
+  .hero{padding-top:34px;padding-bottom:8px}
+  .hero h1{font-size:40px}
+  .hero .tagline{margin-top:8px;font-size:17.5px}
+  .hero .eyebrow{margin-top:14px}
+  .hero .divider{margin-top:20px;max-width:260px}
+  .hero .intro{margin-top:18px;max-width:340px;font-size:13px;line-height:1.6}
+  .hero .intro .intro-line:last-child{display:none}
+  .hero-custom{display:none}
+  .hero .pills{flex-wrap:nowrap;gap:6px;margin-top:18px}
+  .hero .pills a{min-height:34px;padding:7px 11px;font-size:11px}
+  .hero .cta-row{margin-top:22px;padding-bottom:76px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;max-width:400px;margin-left:auto;margin-right:auto}
+  .hero .cta-row .btn{min-height:46px;padding:12px 8px;font-size:13.5px}
+  .hero .marquee{margin-top:0}
+  .hero-embers{opacity:.45}
+}
+@media(max-width:380px){
+  .hero h1{font-size:37px}
+  .hero .pills a{padding:7px 9px;font-size:10.5px}
+  .hero .cta-row .btn{font-size:13px}
+}
 </style>
 </head>
 <body>
