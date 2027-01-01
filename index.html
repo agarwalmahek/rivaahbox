@@ -2512,33 +2512,74 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 window.addEventListener('resize',()=>{if(window.innerWidth>767)closeMenu()});
 
-/* testimonials carousel */
+/* testimonials carousel — seamless infinite ring.
+   Two clones at each end ([second-last, last, …reviews…, first, second])
+   so the previous review is always visible on the left and the next on
+   the right, even for the first/last review. Crossing an end animates
+   onto a clone, then snaps (no transition) to the identical real card,
+   so the loop never jumps or sweeps backwards. */
 (function(){
   const viewport=document.getElementById('testiViewport');
   const track=document.getElementById('testiTrack');
   if(!viewport||!track)return;
+  const realCards=[...track.querySelectorAll('.testi-card')];
+  const n=realCards.length;
+  if(!n)return;
+  function cloneOf(card){
+    const c=card.cloneNode(true);
+    c.classList.add('is-clone');
+    c.setAttribute('aria-hidden','true');
+    c.removeAttribute('role');
+    c.removeAttribute('aria-roledescription');
+    c.removeAttribute('aria-label');
+    return c;
+  }
+  const headClones=[cloneOf(realCards[n-2]),cloneOf(realCards[n-1])];
+  const tailClones=[cloneOf(realCards[0]),cloneOf(realCards[1])];
+  headClones.forEach(c=>track.insertBefore(c,track.firstChild));
+  tailClones.forEach(c=>track.appendChild(c));
   const cards=[...track.querySelectorAll('.testi-card')];
   const dots=[...document.querySelectorAll('[data-testi-dot]')];
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let index=0,timer=null,dragX=0,dragging=false,startX=0,startY=0,moved=false,suppressClick=false;
+  /* pos = index into extended track; real review i sits at pos i+2.
+     pos 1 = clone of last review, pos n+2 = clone of first review. */
+  let pos=2,timer=null,snapTimer=null,dragX=0,dragging=false,startX=0,startY=0,moved=false,suppressClick=false;
   let hoverPause=false,focusPause=false,touchPause=false,inView=true;
-  function offsetFor(i){
-    const card=cards[i];
+  function logical(){return ((pos-2)%n+n)%n}
+  function offsetFor(p){
+    const card=cards[p];
     return -(card.offsetLeft-(viewport.clientWidth-card.offsetWidth)/2);
   }
   function render(animate=true){
     track.style.transition=(!animate||reduced)?'none':'';
-    track.style.transform='translate3d('+(offsetFor(index)+dragX)+'px,0,0)';
+    track.style.transform='translate3d('+(offsetFor(pos)+dragX)+'px,0,0)';
+    const idx=logical();
     cards.forEach((card,i)=>{
-      const dist=Math.min(Math.abs(i-index),cards.length-Math.abs(i-index));
-      card.classList.toggle('is-active',i===index);
-      card.classList.toggle('is-side',dist===1);
-      card.setAttribute('aria-hidden',i===index?'false':'true');
+      card.classList.toggle('is-active',i===pos);
+      card.classList.toggle('is-side',Math.abs(i-pos)===1);
+      if(!card.classList.contains('is-clone'))
+        card.setAttribute('aria-hidden',(i-2)===idx?'false':'true');
     });
     dots.forEach((dot,i)=>{
-      dot.classList.toggle('on',i===index);
-      if(i===index)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current');
+      dot.classList.toggle('on',i===idx);
+      if(i===idx)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current');
     });
+  }
+  /* If sitting on an end clone, jump to the identical real card.
+     Neighbours are identical too (second clone each side), so the
+     snap is invisible. */
+  function normalize(){
+    if(pos===1)pos=n+1;
+    else if(pos===n+2)pos=2;
+    else return;
+    render(false);
+    void track.offsetHeight; /* flush before next animated move */
+  }
+  function scheduleSnap(){
+    clearTimeout(snapTimer);
+    if(pos!==1&&pos!==n+2)return;
+    if(reduced){normalize();return}
+    snapTimer=setTimeout(normalize,700);
   }
   const AUTOPLAY_MS=5000;
   function paused(){return reduced||hoverPause||focusPause||touchPause||dragging||document.hidden||!inView}
@@ -2546,25 +2587,34 @@ window.addEventListener('resize',()=>{if(window.innerWidth>767)closeMenu()});
   function start(){
     stop();
     if(paused())return;
-    timer=setTimeout(()=>{if(!paused())go(index+1,false)},AUTOPLAY_MS);
+    timer=setTimeout(()=>{if(!paused())step(1)},AUTOPLAY_MS);
   }
-  function go(i){
-    index=(i+cards.length)%cards.length;
-    dragX=0;render(true);
-    start(); /* next auto-scroll 8s after any move, manual or automatic */
+  function step(dir){
+    clearTimeout(snapTimer);
+    normalize();
+    pos+=dir;dragX=0;render(true);scheduleSnap();
+    start(); /* next auto-scroll 5s after any move, manual or automatic */
   }
-  document.getElementById('testiPrev').addEventListener('click',()=>go(index-1));
-  document.getElementById('testiNext').addEventListener('click',()=>go(index+1));
-  dots.forEach(dot=>dot.addEventListener('click',()=>go(Number(dot.dataset.testiDot))));
+  function goTo(i){
+    clearTimeout(snapTimer);
+    normalize();
+    pos=((i%n)+n)%n+2;dragX=0;render(true);scheduleSnap();
+    start();
+  }
+  document.getElementById('testiPrev').addEventListener('click',()=>step(-1));
+  document.getElementById('testiNext').addEventListener('click',()=>step(1));
+  dots.forEach(dot=>dot.addEventListener('click',()=>goTo(Number(dot.dataset.testiDot))));
   cards.forEach((card,i)=>card.addEventListener('click',()=>{
-    if(suppressClick||i===index)return;
-    go(i);
+    if(suppressClick||i===pos)return;
+    if(i===pos-1)step(-1);
+    else if(i===pos+1)step(1);
+    else goTo(i-2);
   }));
   viewport.addEventListener('keydown',e=>{
-    if(e.key==='ArrowLeft'){e.preventDefault();go(index-1)}
-    else if(e.key==='ArrowRight'){e.preventDefault();go(index+1)}
-    else if(e.key==='Home'){e.preventDefault();go(0)}
-    else if(e.key==='End'){e.preventDefault();go(cards.length-1)}
+    if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}
+    else if(e.key==='ArrowRight'){e.preventDefault();step(1)}
+    else if(e.key==='Home'){e.preventDefault();goTo(0)}
+    else if(e.key==='End'){e.preventDefault();goTo(n-1)}
   });
   const controls=document.querySelector('.testi-controls');
   [viewport,controls].forEach(el=>{
@@ -2584,13 +2634,14 @@ window.addEventListener('resize',()=>{if(window.innerWidth>767)closeMenu()});
     clearTimeout(wheelReset);
     wheelReset=setTimeout(()=>{wheelAcc=0},180);
     if(Math.abs(wheelAcc)>=40){
-      go(index+(wheelAcc>0?1:-1));
+      step(wheelAcc>0?1:-1);
       wheelAcc=0;wheelLock=true;
       setTimeout(()=>{wheelLock=false},650);
     }
   },{passive:false});
   viewport.addEventListener('pointerdown',e=>{
     if(e.pointerType==='mouse'&&e.button!==0)return;
+    clearTimeout(snapTimer);normalize();
     dragging=true;moved=false;startX=e.clientX;startY=e.clientY;dragX=0;
     touchPause=e.pointerType!=='mouse';
     viewport.classList.add('dragging');stop();
@@ -2607,8 +2658,8 @@ window.addEventListener('resize',()=>{if(window.innerWidth>767)closeMenu()});
     const dx=e.clientX-startX;
     dragging=false;touchPause=false;viewport.classList.remove('dragging');
     suppressClick=moved;
-    if(moved&&Math.abs(dx)>45)go(index+(dx<0?1:-1));
-    else{dragX=0;render(true);start()}
+    if(moved&&Math.abs(dx)>45)step(dx<0?1:-1);
+    else{dragX=0;render(true);scheduleSnap();start()}
     setTimeout(()=>{suppressClick=false},0);
   }
   viewport.addEventListener('pointerup',endDrag);
